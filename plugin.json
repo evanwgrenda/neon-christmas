@@ -1,0 +1,21 @@
+{
+  "name": "neon-christmas",
+  "displayName": "Neon Christmas",
+  "version": "0.1.0",
+  "description": "25-day autonomous AI software factory: Obsidian-native Second Brain hooks, anti-slop repo scaffolder (neon-genesis), daily shipper (neon-ship), and LinkedIn/X/Instagram formatter (neon-social).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Evan Grenda",
+    "url": "https://github.com/evanwgrenda"
+  },
+  "homepage": "https://github.com/evanwgrenda/neon-christmas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evanwgrenda/neon-christmas.git"
+  },
+  "suggestedPrompts": [
+    "Run neon-genesis on my next idea in memory/ideas/ and scaffold a new daily repo",
+    "Run neon-ship to validate today's build, evolve the Obsidian Second Brain, and sync Mission Control",
+    "Generate today's LinkedIn post, X thread, and 1080x1350 Instagram neon carousel with neon-social"
+  ]
+}

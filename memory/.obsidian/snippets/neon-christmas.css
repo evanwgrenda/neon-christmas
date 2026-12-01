@@ -1,0 +1,41 @@
+/* Neon Christmas — Obsidian Warm-Amber Glass Tube Theme Snippet
+ * Tokens synced with TASTE.md
+ */
+.theme-dark {
+  --background-primary: #070301;
+  --background-primary-alt: #0d0704;
+  --background-secondary: #100905;
+  --background-secondary-alt: #160D08;
+  --background-modifier-border: rgba(255, 122, 26, 0.22);
+  --background-modifier-border-hover: rgba(255, 122, 26, 0.55);
+  --text-normal: #EAE0D5;
+  --text-muted: #8C7365;
+  --text-faint: #5C493E;
+  --text-accent: #FF7A1A;
+  --text-accent-hover: #FFF3D6;
+  --interactive-accent: #FF7A1A;
+  --interactive-accent-hover: #FF9442;
+  --code-background: #160D08;
+  --tag-background: rgba(255, 122, 26, 0.14);
+  --tag-color: #FFF3D6;
+}
+
+.theme-dark .inline-title,
+.theme-dark .markdown-rendered h1,
+.theme-dark .HyperMD-header-1 {
+  color: #FFF3D6;
+  text-shadow:
+    0 0 6px rgba(255, 122, 26, 0.75),
+    0 0 18px rgba(255, 122, 26, 0.4),
+    0 0 36px rgba(184, 56, 0, 0.3);
+}
+
+.theme-dark .markdown-rendered h2,
+.theme-dark .HyperMD-header-2 {
+  color: #FF7A1A;
+}
+
+.theme-dark blockquote {
+  border-left: 2px solid rgba(255, 122, 26, 0.75);
+  background: rgba(22, 13, 8, 0.85);
+}

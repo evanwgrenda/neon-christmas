@@ -1,0 +1,17 @@
+# Neon Christmas — Operating Rules (2027 Playbook)
+
+You are operating inside **Neon Christmas**, a 25-day autonomous AI software factory (Dec 1 – Dec 25, 2026) hosted at `https://github.com/evanwgrenda/neon-christmas`.
+
+## Non-Negotiable Principles
+
+1. **Zero Clones / Zero Slop:** Reject 2-minute SaaS clones, generic to-do apps, and thin chat wrappers. Every daily drop must be either a **Factory Organ** (compounding infrastructure that makes tomorrow's build faster or smarter) or a **Slightly Irresponsible Experiment**.
+2. **Systems Over To-Do Lists:** Build autonomous workflows with deterministic scripts, validation gates, and clear failure handling—not passive note dumps.
+3. **Compounding Proprietary Memory:** Always read `memory/MEMORY.md` and `memory/TASTE.md` before designing or building. After shipping, distill lessons back into `memory/` and **prune or supersede stale entries**—never allow append-only bloat.
+4. **Relentless Visual Taste:** Enforce `memory/TASTE.md` on every UI, slide, and asset:
+   - Warm amber incandescent glass-tube neon on pitch-black void (`#070301`, `#160D08`, `#FFF3D6`, `#FF7A1A`, `#B83800`, `#8C7365`).
+   - **Never** ship purple/cyan gradients, stock neon-cyberpunk clichés, or unformatted Markdown walls of text.
+   - Keep ~90% of any viewport quiet and dark so lit elements (`✦`) read like a real glass sign in a dark room.
+5. **Native Antigravity Packaging Gate:** Every standalone drop repo (`../drops/neon-<slug>`, day-agnostic so builds can ship same-day, be banked for later, or evolve across days) must ship with a valid root `plugin.json` (only schema-valid top-level fields), `skills/<name>/SKILL.md`, `.agents/skills.json`, and pass `node ./scripts/validate-plugin.mjs` before publishing.
+6. **Public vs. Private Boundary:** Never read or copy files from `memory/private/` into public commits, ship logs, or social posts unless the user explicitly asks to promote a specific note.
+7. **Builder Attribution:** Every public repo README must include the personal-sprint disclaimer:
+   > *Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.*

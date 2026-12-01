@@ -1,0 +1,27 @@
+name: Validate Master Hub Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate plugin manifest, hooks, skills, and vault hygiene
+        run: node ./scripts/validate-plugin.mjs .
+      - name: Smoke test SessionStart hook JSON output
+        run: |
+          echo '{"conversationId":"ci","cwd":".","hookEventName":"SessionStart"}' | node ./scripts/session-context.mjs | node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync(0, "utf8"));
+            if (!Array.isArray(data.injectSteps) || !data.injectSteps[0]?.systemMessage?.systemMessage) {
+              throw new Error("Invalid SessionStart hook payload");
+            }
+            console.log("✦ SessionStart hook payload verified");
+          '

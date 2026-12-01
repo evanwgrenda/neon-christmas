@@ -1,0 +1,3 @@
+✦ Public Repo (neon-christmas): https://github.com/evanwgrenda/neon-christmas
+✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-christmas
+✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas

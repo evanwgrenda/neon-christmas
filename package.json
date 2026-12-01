@@ -1,0 +1,17 @@
+{
+  "name": "neon-christmas",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Neon Christmas Master Hub: 25 days of merry building with Antigravity and Gemini 4 Neon (multi-drop + banked buffer).",
+  "scripts": {
+    "validate": "node ./scripts/validate-plugin.mjs .",
+    "sync": "node ./scripts/sync-hub.mjs",
+    "scaffold": "node ./scripts/scaffold-day.mjs",
+    "assign": "node ./scripts/assign-drop.mjs",
+    "social": "node ./scripts/render-social.mjs",
+    "hook:session": "node ./scripts/session-context.mjs",
+    "mission-control": "node ./scripts/serve-mission-control.mjs",
+    "deploy": "node ./scripts/sync-hub.mjs && gcloud run deploy neon-mission-control --source . --project neon-christmas-2026 --region us-west1 --allow-unauthenticated"
+  }
+}

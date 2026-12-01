@@ -1,0 +1,37 @@
+<p align="center">
+  <img src="./assets/logo.svg" alt="Neon Christmas Spark" width="72" height="72" />
+</p>
+
+<h1 align="center">✦ {{TITLE}}</h1>
+
+<p align="center">
+  <strong>{{TAGLINE}}</strong><br />
+  <em>Part of <a href="{{HUB_URL}}">Neon Christmas</a> ({{DAY_LABEL}}) · 25 days of merry building with Antigravity & Gemini 4 Neon</em>
+</p>
+
+---
+
+## ✦ Install as an Antigravity Plugin
+
+```bash
+{{INSTALL_CMD}}
+```
+
+Or clone and open directly in Antigravity (`.agents/skills.json` automatically discovers `./skills`):
+
+```bash
+git clone {{REPO_URL}}.git
+cd {{REPO_NAME}}
+```
+
+## ✦ Architecture & Spec
+
+See [`SPEC.md`](./SPEC.md) for the full design, anti-slop gate, and verification checklist.
+
+## ✦ Part of the 25-Day Factory
+
+Track all drops, the public Obsidian Second Brain, and Mission Control at [`evanwgrenda/neon-christmas`]({{HUB_URL}}).
+
+---
+
+> *Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.*

@@ -1,0 +1,20 @@
+✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 𝗶𝘀 𝗹𝗶𝘃𝗲.
+Master Hub + Obsidian Second Brain + Social Factory — open-sourced and plug-and-play.
+
+Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.
+
+𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:
+✦ Master Hub Repo (evanwgrenda/neon-christmas): Native Antigravity plugin with zero-duplication .agents/skills.json wiring, strict plugin.json, always-on rules/AGENTS.md, custom incandescent SVG logo, and a golden template (templates/daily-repo/) for Days 2–25.
+✦ Self-Updating Obsidian Second Brain (memory/): Open memory/ directly as an Obsidian vault with a warm-amber glass-tube CSS snippet, HOME.md MOC, capped MEMORY.md, TASTE.md, DECISIONS.md (ADR-001–004), BACKLOG.md, seeded ideas/, atomic patterns/, and a gitignored memory/private/ scratchpad. Wired to Antigravity via a live SessionStart hook (hooks.json → scripts/session-context.mjs).
+✦ 3 Core Factory Skills: neon-genesis (Anti-Slop Gate + daily repo scaffolder), neon-ship (validation + GitHub release + Second Brain evolution + Hub sync), and neon-social (LinkedIn/X/Instagram formatter & visual renderer).
+✦ Zero-Build Mission Control v1 (mission-control/): Warm-amber dark-void dashboard featuring the 25-Node Switchboard (✧ → ✦), live Obsidian Second Brain browser, and visual Social Pack previewer (LinkedIn fold check, X thread cards, and Instagram carousel slides).
+
+𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:
+Zero-duplication Antigravity packaging: Keeping skills at root skills/ and pointing .agents/skills.json at skills makes one repo work natively both as a local workspace and via agy plugin install.
+
+𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:
+agy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json, hooks.json, and SKILL.md rules locally and auto-invoke agy plugin validate --strict whenever installed.
+
+Drop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic

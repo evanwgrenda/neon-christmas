@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ Neon Christmas — Mission Control</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="Neon Christmas spark" class="brand-logo" />
+        <div>
+          <div class="brand-kicker">MISSION CONTROL · DEC 01 – 25, 2026</div>
+          <h1 class="brand-title neon-text">NEON CHRISTMAS</h1>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" id="telemetryStrip">
+        <div class="telemetry-pill neon-border">
+          <span class="t-label">DAYS LIT</span>
+          <span class="t-value neon-text" id="statLit">01 / 25</span>
+        </div>
+        <div class="telemetry-pill">
+          <span class="t-label">DROPS SHIPPED</span>
+          <span class="t-value" id="statDrops">01</span>
+        </div>
+        <div class="telemetry-pill">
+          <span class="t-label">BANKED BUFFER</span>
+          <span class="t-value" id="statBanked">00</span>
+        </div>
+        <div class="telemetry-pill">
+          <span class="t-label">SECOND BRAIN</span>
+          <span class="t-value" id="statVault">—</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mode-nav" role="tablist" aria-label="Mission Control Views">
+      <button class="mode-tab active" data-view="switchboard" role="tab" aria-selected="true">
+        <span class="tab-spark">✦</span> 25-Day Switchboard
+      </button>
+      <button class="mode-tab" data-view="vault" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Obsidian Second Brain
+      </button>
+      <button class="mode-tab" data-view="social" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Social Pack Studio
+      </button>
+      <div class="nav-spacer"></div>
+      <a class="hub-link" id="hubRepoLink" href="https://github.com/evanwgrenda/neon-christmas" target="_blank" rel="noreferrer">
+        github.com/evanwgrenda/neon-christmas ↗
+      </a>
+    </nav>
+
+    <!-- VIEW 1: 25-NODE SWITCHBOARD + BANKED BUFFER -->
+    <main class="view active" id="view-switchboard">
+      <div class="switchboard-layout">
+        <div class="switchboard-main">
+          <section class="grid-panel">
+            <div class="panel-header">
+              <div>
+                <div class="section-eyebrow">ADVENT FACTORY MATRIX · MULTI-DROP ENABLED</div>
+                <h2 class="section-title">25 Calendar Nodes · Unlimited Daily Drops</h2>
+              </div>
+              <div class="filter-pills" id="actFilters">
+                <button class="filter-pill active" data-act="all">All (25)</button>
+                <button class="filter-pill" data-act="Act I">Act I</button>
+                <button class="filter-pill" data-act="Act II">Act II</button>
+                <button class="filter-pill" data-act="Act III">Act III</button>
+                <button class="filter-pill" data-act="Act IV">Act IV</button>
+              </div>
+            </div>
+
+            <div class="progress-rail" aria-label="Sprint progress">
+              <div class="progress-fill" id="progressFill" style="width: 4%"></div>
+            </div>
+
+            <div class="node-grid" id="nodeGrid"></div>
+          </section>
+
+          <section class="banked-panel" id="bankedPanel"></section>
+        </div>
+
+        <aside class="inspector-panel" id="dayInspector" aria-live="polite"></aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: OBSIDIAN SECOND BRAIN -->
+    <main class="view" id="view-vault">
+      <div class="vault-layout">
+        <aside class="vault-sidebar">
+          <div class="panel-header compact">
+            <div>
+              <div class="section-eyebrow">PUBLIC OBSIDIAN VAULT</div>
+              <h2 class="section-title">memory/</h2>
+            </div>
+            <span class="privacy-chip" title="memory/private/ is gitignored and never bundled">private/ excluded</span>
+          </div>
+
+          <input
+            type="search"
+            id="vaultSearch"
+            class="search-input"
+            placeholder="Filter notes, tags, or [[links]]..."
+            autocomplete="off"
+          />
+
+          <div class="filter-pills wrap" id="vaultFilters"></div>
+          <div class="vault-list" id="vaultList"></div>
+        </aside>
+
+        <article class="vault-reader" id="vaultReader"></article>
+      </div>
+    </main>
+
+    <!-- VIEW 3: SOCIAL PACK STUDIO -->
+    <main class="view" id="view-social">
+      <div class="social-header">
+        <div>
+          <div class="section-eyebrow">DAILY ROLLUPS &amp; PER-DROP SPOTLIGHTS</div>
+          <h2 class="section-title">LinkedIn Fold · X Thread · Instagram 4:5 Carousel</h2>
+        </div>
+        <div class="social-controls">
+          <label class="mono-label" for="socialPackSelect">PACK</label>
+          <select id="socialPackSelect" class="neon-select"></select>
+          <span class="badge badge-live" id="packModeBadge">DAILY ROLLUP</span>
+          <span class="approval-pill" id="approvalBadge">PENDING APPROVAL</span>
+        </div>
+      </div>
+
+      <div class="social-grid" id="socialStudio"></div>
+    </main>
+
+    <footer class="footer">
+      <span>Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.</span>
+      <span class="mono-dim" id="syncedTimestamp">SYNCED —</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/hub-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

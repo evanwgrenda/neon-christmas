@@ -1,0 +1,21 @@
+{
+  "name": "{{REPO_NAME}}",
+  "displayName": "{{TITLE}}",
+  "version": "0.1.0",
+  "description": "Neon Christmas ({{DAY_LABEL}}): {{TAGLINE}}",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Evan Grenda",
+    "url": "https://github.com/{{OWNER}}"
+  },
+  "homepage": "{{REPO_URL}}",
+  "repository": {
+    "type": "git",
+    "url": "{{REPO_URL}}.git"
+  },
+  "suggestedPrompts": [
+    "Run the {{SKILL_NAME}} skill and walk me through the workflow",
+    "Validate and test {{TITLE}} in dry-run mode",
+    "Explain the architecture and extension points of {{REPO_NAME}}"
+  ]
+}

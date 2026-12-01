@@ -1,0 +1,654 @@
+{
+  "project": "Neon Christmas",
+  "tagline": "25 days of merry building with Antigravity and Gemini 4 Neon",
+  "owner": "evanwgrenda",
+  "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
+  "startDate": "2026-12-01",
+  "updatedAt": "2026-12-01T13:05:00-08:00",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "act": "Act I: The Nervous System",
+      "theme": "Master Hub, Obsidian Second Brain & Social Asset Factory",
+      "status": "shipped",
+      "dropIds": [
+        "neon-christmas"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "act": "Act I: The Nervous System",
+      "theme": "Direct Social Publishing & Approval Gates",
+      "status": "unlit",
+      "dropIds": [
+        "social-shipper"
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "act": "Act I: The Nervous System",
+      "theme": "Live Audience Queue & Anti-Slop Bouncer",
+      "status": "unlit",
+      "dropIds": [
+        "neon-queue"
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "act": "Act I: The Nervous System",
+      "theme": "Adversarial 1M-Context Reverse-Prompt Audit",
+      "status": "unlit",
+      "dropIds": [
+        "neon-mirror"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "act": "Act I: The Nervous System",
+      "theme": "Plugin Supply-Chain Red-Teaming",
+      "status": "unlit",
+      "dropIds": [
+        "neon-bouncer"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-06",
+      "act": "Act I: The Nervous System",
+      "theme": "Cross-Repo Second Brain Context Routing",
+      "status": "unlit",
+      "dropIds": [
+        "brain-router"
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "act": "Act I: The Nervous System",
+      "theme": "Async Overnight /swarm Build Loop",
+      "status": "unlit",
+      "dropIds": [
+        "night-shift"
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "act": "Act II: The Workforce",
+      "theme": "Audience Comment Scouting",
+      "status": "unlit",
+      "dropIds": [
+        "comment-scout"
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "act": "Act II: The Workforce",
+      "theme": "Multi-Agent Ship Crew Plugin",
+      "status": "unlit",
+      "dropIds": [
+        "ship-crew"
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "act": "Act II: The Workforce",
+      "theme": "Gmail MCP Quota & Retry Circuit Breaker",
+      "status": "unlit",
+      "dropIds": [
+        "neon-mcp-meter"
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-11",
+      "act": "Act II: The Workforce",
+      "theme": "Multimodal Visual Taste Judge",
+      "status": "unlit",
+      "dropIds": [
+        "taste-judge"
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "act": "Act II: The Workforce",
+      "theme": "3-Tier Local/Hydrogen/Neon Model Router",
+      "status": "unlit",
+      "dropIds": [
+        "token-router"
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "act": "Act II: The Workforce",
+      "theme": "Audience Queue Drop #1",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "act": "Act II: The Workforce",
+      "theme": "Audience Queue Drop #2",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 15,
+      "date": "2026-12-15",
+      "act": "Act III: Real-World Agency",
+      "theme": "SMS Parking Ticket Vision & Anti-Scam Gate",
+      "status": "unlit",
+      "dropIds": [
+        "ticket-killer"
+      ]
+    },
+    {
+      "day": 16,
+      "date": "2026-12-16",
+      "act": "Act III: Real-World Agency",
+      "theme": "Single-Use Card Checkout & Receipt Agent",
+      "status": "unlit",
+      "dropIds": [
+        "ticket-killer-pay"
+      ]
+    },
+    {
+      "day": 17,
+      "date": "2026-12-17",
+      "act": "Act III: Real-World Agency",
+      "theme": "Pay-Per-Run Micro-Agent Gateway",
+      "status": "unlit",
+      "dropIds": [
+        "paid-agent-gateway"
+      ]
+    },
+    {
+      "day": 18,
+      "date": "2026-12-18",
+      "act": "Act III: Real-World Agency",
+      "theme": "Raspberry Pi Talking Neon Desk Buddy",
+      "status": "unlit",
+      "dropIds": [
+        "pi-neon-desk-buddy"
+      ]
+    },
+    {
+      "day": 19,
+      "date": "2026-12-19",
+      "act": "Act III: Real-World Agency",
+      "theme": "Physical Ship Switch & Amber Star Sign",
+      "status": "unlit",
+      "dropIds": [
+        "pi-ship-switch"
+      ]
+    },
+    {
+      "day": 20,
+      "date": "2026-12-20",
+      "act": "Act III: Real-World Agency",
+      "theme": "Talking Pi Anti-Slop Desk Ornament",
+      "status": "unlit",
+      "dropIds": [
+        "pi-desk-critic"
+      ]
+    },
+    {
+      "day": 21,
+      "date": "2026-12-21",
+      "act": "Act III: Real-World Agency",
+      "theme": "Audience Hardware / Agent Wildcard",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 22,
+      "date": "2026-12-22",
+      "act": "Act IV: The Christmas Finale",
+      "theme": "Endurance Trial I: Self-Selected Build",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 23,
+      "date": "2026-12-23",
+      "act": "Act IV: The Christmas Finale",
+      "theme": "Endurance Trial II: Self-Red-Teamed Ship",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 24,
+      "date": "2026-12-24",
+      "act": "Act IV: The Christmas Finale",
+      "theme": "Christmas Eve Full Autonomy Rehearsal",
+      "status": "unlit",
+      "dropIds": []
+    },
+    {
+      "day": 25,
+      "date": "2026-12-25",
+      "act": "Act IV: The Christmas Finale",
+      "theme": "Autonomous Christmas Drop + create-neon-studio",
+      "status": "unlit",
+      "dropIds": [
+        "create-neon-studio"
+      ]
+    }
+  ],
+  "drops": [
+    {
+      "id": "neon-christmas",
+      "slug": "neon-christmas",
+      "day": 1,
+      "featured": true,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Master Hub + Obsidian Second Brain + Social Factory",
+      "tagline": "Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.",
+      "repoName": "neon-christmas",
+      "repoUrl": "https://github.com/evanwgrenda/neon-christmas",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-christmas",
+      "shipLog": "memory/ship-logs/day-01-neon-christmas.md",
+      "shippedAt": "2026-12-01",
+      "highlights": [
+        "Zero-duplication Antigravity plugin + SessionStart memory hook",
+        "Public Obsidian vault at memory/ with warm-amber neon CSS snippet",
+        "Zero-build Mission Control v1 switchboard + vault reader + social preview",
+        "Deterministic LinkedIn fold formatter, X thread builder, and 1080x1350 IG neon carousel renderer"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "social-shipper",
+      "slug": "social-shipper",
+      "day": 2,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Neon Social Shipper",
+      "tagline": "Direct LinkedIn REST, X v2, and Instagram Graph API publisher with dry-run & human approval gates.",
+      "repoName": "neon-social-shipper",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-queue",
+      "slug": "neon-queue",
+      "day": 3,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "The Neon Queue",
+      "tagline": "Live audience voting board + Anti-Slop Bouncer + Public Rejection Log.",
+      "repoName": "neon-queue",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-mirror",
+      "slug": "neon-mirror",
+      "day": 4,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Neon Mirror",
+      "tagline": "Adversarial reverse-prompt auditor ingesting the full 1M-context Second Brain & audience signals.",
+      "repoName": "neon-mirror",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-bouncer",
+      "slug": "neon-bouncer",
+      "day": 5,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Neon Bouncer",
+      "tagline": "Local Antigravity plugin supply-chain red-teamer rendering a warm-amber terminal Nutrition Label.",
+      "repoName": "neon-bouncer",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "brain-router",
+      "slug": "brain-router",
+      "day": 6,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Second Brain Context Router",
+      "tagline": "Cross-repo SessionStart context slicer + local-model diff watcher.",
+      "repoName": "neon-brain-router",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "night-shift",
+      "slug": "night-shift",
+      "day": 7,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Async Night-Shift Loop",
+      "tagline": "Overnight /swarm runner pulling #1 from The Neon Queue into a morning PR.",
+      "repoName": "neon-night-shift",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "comment-scout",
+      "slug": "comment-scout",
+      "day": 8,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Comment Scout",
+      "tagline": "Harvests LinkedIn, X, and IG comments into structured Obsidian idea seeds.",
+      "repoName": "neon-comment-scout",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "ship-crew",
+      "slug": "ship-crew",
+      "day": 9,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "3-Agent Ship Crew",
+      "tagline": "Architect + Builder + Anti-Slop Reviewer packaged as one multi-agent Antigravity plugin.",
+      "repoName": "neon-ship-crew",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-mcp-meter",
+      "slug": "neon-mcp-meter",
+      "day": 10,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Neon MCP Meter",
+      "tagline": "Weighted Gmail MCP quota guard & HTTP-200 retry-loop circuit breaker.",
+      "repoName": "neon-mcp-meter",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "taste-judge",
+      "slug": "taste-judge",
+      "day": 11,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Multimodal Taste Judge",
+      "tagline": "Automated screenshot capture + Gemini 4 Neon visual audit against TASTE.md.",
+      "repoName": "neon-taste-judge",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "token-router",
+      "slug": "token-router",
+      "day": 12,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "3-Tier Hybrid Token Router",
+      "tagline": "Routes Local Grinder, Gemini 4 Hydrogen, and Gemini 4 Neon workloads with live telemetry.",
+      "repoName": "neon-token-router",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "ticket-killer",
+      "slug": "ticket-killer",
+      "day": 15,
+      "featured": true,
+      "status": "unlit",
+      "category": "paid-agent",
+      "title": "Ticket Killer (Vision & Anti-Scam Gate)",
+      "tagline": "Text a parking ticket photo -> Gemini 4 Neon parses citation -> verifies official .gov portal.",
+      "repoName": "neon-ticket-killer",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "ticket-killer-pay",
+      "slug": "ticket-killer-pay",
+      "day": 16,
+      "featured": true,
+      "status": "unlit",
+      "category": "paid-agent",
+      "title": "Ticket Killer (Single-Use Card & Receipt)",
+      "tagline": "Mints exact-amount Privacy.com virtual card, pays via Playwright, texts back PDF receipt.",
+      "repoName": "neon-ticket-killer-pay",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "paid-agent-gateway",
+      "slug": "paid-agent-gateway",
+      "day": 17,
+      "featured": true,
+      "status": "unlit",
+      "category": "paid-agent",
+      "title": "Pay-Per-Run Agent Gateway",
+      "tagline": "Metered storefront for autonomous micro-agents anyone can actually pay to execute.",
+      "repoName": "neon-paid-agent-gateway",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "pi-neon-desk-buddy",
+      "slug": "pi-neon-desk-buddy",
+      "day": 18,
+      "featured": true,
+      "status": "unlit",
+      "category": "hardware",
+      "title": "Raspberry Pi Talking Neon Desk Buddy",
+      "tagline": "Physical talking AI desk object powered by Raspberry Pi + Gemini Live API.",
+      "repoName": "neon-pi-desk-buddy",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "pi-ship-switch",
+      "slug": "pi-ship-switch",
+      "day": 19,
+      "featured": true,
+      "status": "unlit",
+      "category": "hardware",
+      "title": "Physical Ship Switch & Amber Star Sign",
+      "tagline": "Tactile Raspberry Pi desk switch that triggers neon-ship and lights physical LEDs on new GitHub stars.",
+      "repoName": "neon-pi-ship-switch",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "pi-desk-critic",
+      "slug": "pi-desk-critic",
+      "day": 20,
+      "featured": true,
+      "status": "unlit",
+      "category": "hardware",
+      "title": "Talking Pi Anti-Slop Desk Ornament",
+      "tagline": "Roasts your latest git diff out loud whenever you try to commit boring boilerplate.",
+      "repoName": "neon-pi-desk-critic",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "create-neon-studio",
+      "slug": "create-neon-studio",
+      "day": 25,
+      "featured": true,
+      "status": "unlit",
+      "category": "factory-organ",
+      "title": "Autonomous Christmas Drop + create-neon-studio",
+      "tagline": "100% hands-off Christmas Day build + npx create-neon-studio master fork starter kit.",
+      "repoName": "create-neon-studio",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "",
+      "shippedAt": "",
+      "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    }
+  ]
+}

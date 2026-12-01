@@ -1,0 +1,36 @@
+{
+  "mode": "daily",
+  "day": 1,
+  "dropCount": 1,
+  "dropSlugs": [
+    "neon-christmas"
+  ],
+  "label": "Day 01 · Daily Rollup",
+  "generatedAt": "2026-12-01T21:10:59.866Z",
+  "approvalStatus": "pending_approval",
+  "linkedin": {
+    "totalChars": 2244,
+    "hookChars": 151,
+    "limit": 210,
+    "passesFold": true,
+    "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 𝗶𝘀 𝗹𝗶𝘃𝗲.\nMaster Hub + Obsidian Second Brain + Social Factory — open-sourced and plug-and-play."
+  },
+  "x": {
+    "tweetCount": 5,
+    "allWithinLimit": true,
+    "tweet1CleanOfUrls": true
+  },
+  "instagram": {
+    "slideCount": 5,
+    "dimensions": "1080x1350",
+    "renderEngine": "Google Chrome",
+    "files": [
+      "instagram/slide-01.jpg",
+      "instagram/slide-02.jpg",
+      "instagram/slide-03.jpg",
+      "instagram/slide-04.jpg",
+      "instagram/slide-05.jpg",
+      "hero-1200x628.png"
+    ]
+  }
+}

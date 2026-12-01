@@ -1,0 +1,35 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node & Python
+node_modules/
+npm-debug.log*
+.venv/
+__pycache__/
+*.pyc
+
+# Obsidian local workspace state (keep snippets & shared settings committed)
+memory/.obsidian/workspace.json
+memory/.obsidian/workspace-mobile.json
+memory/.obsidian/graph.json
+memory/.obsidian/plugins/
+memory/.obsidian/cache/
+memory/.trash/
+
+# Private Second Brain scratchpad (never committed to public Hub)
+memory/private/*
+!memory/private/.gitkeep
+
+# Temporary build/render artifacts
+.tmp/
+*.tmp

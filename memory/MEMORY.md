@@ -1,0 +1,37 @@
+---
+type: memory
+title: Institutional Memory
+status: live
+updated: 2026-12-01
+line_budget: 300
+tags:
+  - neon-christmas
+  - memory
+---
+
+# ✦ MEMORY — Compounding Builder Knowledge
+
+> **Anti-Entropy Rule:** Keep this file under **300 lines**. Replace outdated facts in place rather than stacking duplicates. When any single topic exceeds ~15 lines, extract an atomic note under `patterns/` and leave a concise pointer + `[[wikilink]]`.
+
+## Antigravity & Plugin Packaging
+- **Zero-duplication layout** (`[[day-01-neon-christmas]]`, `[[patterns/antigravity-plugins]]`): `agy plugin install <github-url>` discovers components at repo root (`plugin.json`, `skills/<name>/SKILL.md`, `rules/AGENTS.md`, `hooks.json`). Point `.agents/skills.json` at `{"entries":[{"path":"skills"}]}` so local workspace loading and remote plugin installation share the exact same files.
+- **Strict `plugin.json` fields** (`[[day-01-neon-christmas]]`): Only top-level fields (`name`, `displayName`, `version`, `description`, `logo`, `suggestedPrompts`, `author`, `homepage`, `repository`, `disabled`) are honored; unknown keys are silently dropped.
+- **Lifecycle hooks** (`[[day-01-neon-christmas]]`): `hooks.json` must live at the plugin root (not inside `hooks/`). Handlers receive camelCase JSON on stdin and must return valid JSON on stdout (`injectSteps` with nested `systemMessage.systemMessage` for `SessionStart`). Always wrap hook scripts in `try/catch` returning `{}` on failure so a bad parse never breaks session startup.
+- **Local validation fallback** (`[[day-01-neon-christmas]]`): `agy` CLI may not be on `PATH` in every shell; `scripts/validate-plugin.mjs` runs a strict local schema/frontmatter/secret validator and delegates to `agy plugin validate --strict` whenever `agy` is available.
+
+## Architecture & Multi-Repo Discipline
+- **No Git submodules + multi-drop architecture** (`[[day-01-neon-christmas]]`, `[[DECISIONS]]`): Keep day-agnostic standalone drop repos (`evanwgrenda/neon-<slug>`) in sibling folder `../drops/neon-<slug>/` and index them declaratively in `registry/days.json` (`days[]` + `drops[]`). Supports 1..N drops per day plus a `banked` release buffer (`npm run assign`). Regenerate the Hub `README.md` switchboard and Mission Control deterministically via `npm run sync`.
+- **Public vs. private vault boundary** (`[[day-01-neon-christmas]]`): `memory/` is a public Obsidian vault; `memory/private/` is gitignored and strictly excluded from commits, hooks, and social drafts.
+
+## Social & Distribution Realities (2026)
+- **LinkedIn** (`[[day-01-neon-christmas]]`): Personal publishing (`POST /rest/posts`, scope `w_member_social`) is self-serve (60-day token). Avoid raw Markdown `**bold**` (renders literally); keep hooks under ~210 chars to punch above the `...more` fold.
+- **X (Twitter)** (`[[day-01-neon-christmas]]`): Official v2 API (`POST /2/tweets`, OAuth 2.0 PKCE) is pay-per-use credits (~\$0.015 text vs ~\$0.20 when a tweet includes a URL). Keep URLs out of Tweet 1 (place repo links in the closing reply) and never automate X via browser scraping.
+- **Instagram** (`[[day-01-neon-christmas]]`): Graph API requires a Business/Creator account linked to a Facebook Page + publicly reachable HTTPS JPEG/video URLs (`POST /media` → `POST /media_publish`). Personal publishing works in Meta Dev Mode without App Review. Render `1080×1350` (4:5 portrait) JPEGs natively via headless Chrome + `sips`.
+
+## 3-Tier Hybrid Model Stack
+- **Local Grinder (Unlimited):** Indexing diffs, vault lint checks, repetitive test loops, private summarization.
+- **Gemini 4 Hydrogen (Fast Executor):** Routine multi-file edits, boilerplate wiring, fast refactors.
+- **Gemini 4 Neon (`high`/`xhigh` Architect & Verifier):** System architecture, hard debugging, multimodal UI taste reviews, security/red-team audits.
+
+## Hard & Soft Edges Observed
+- *Day 1 (`[[day-01-neon-christmas]]`):* macOS ships `/Applications/Google Chrome.app` and `/usr/bin/sips` out of the box—enabling crisp zero-npm-dependency `1080×1350` Instagram neon slides and `1200×628` hero cards straight from HTML/CSS glass-tube glow templates.
