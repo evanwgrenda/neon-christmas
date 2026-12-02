@@ -14,8 +14,8 @@
     "url": "{{REPO_URL}}.git"
   },
   "suggestedPrompts": [
+    "Interview me and set up {{TITLE}} for my own GitHub, environment, and deploy target",
     "Run the {{SKILL_NAME}} skill and walk me through the workflow",
-    "Validate and test {{TITLE}} in dry-run mode",
-    "Explain the architecture and extension points of {{REPO_NAME}}"
+    "Validate and test {{TITLE}} in dry-run mode"
   ]
 }

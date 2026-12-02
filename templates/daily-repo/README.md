@@ -11,6 +11,12 @@
 
 ---
 
+## ✦ Fork & Guided Setup (60-Second Interview)
+
+1. **Fork & clone** this repo, then open it in **Google Antigravity** (or any Agent Skills-compatible IDE/CLI).
+2. Prompt: **`"Set this up for me"`**
+3. The built-in [`setup-{{SLUG}}`](./skills/setup-{{SLUG}}/SKILL.md) skill will interview you and automatically configure your handles, environment variables, and deploy target.
+
 ## ✦ Install as an Antigravity Plugin
 
 ```bash

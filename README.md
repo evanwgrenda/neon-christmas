@@ -73,6 +73,16 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 
 ---
 
+## ✦ Fork & Guided Setup (60-Second Interview)
+
+Want to run your own AI software factory? You don't need to manually hunt down hardcoded handles, GCP projects, or domains:
+
+1. **Fork & clone** this repo, then open it in **Google Antigravity** (or any Agent Skills-compatible IDE/CLI).
+2. Prompt: **`"Interview me and set this up for my own stack"`**
+3. The built-in [`setup-neon-studio`](./skills/setup-neon-studio/SKILL.md) skill will ask you 5 quick questions (GitHub handle, sprint length, cloud/hosting target, brand colors, clean slate vs. examples), automatically rewrite every config, validate the plugin, and help you deploy.
+
+---
+
 ## ✦ Quick Install
 
 ### Install as a Native Antigravity Plugin
