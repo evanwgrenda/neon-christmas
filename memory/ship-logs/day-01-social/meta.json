@@ -7,7 +7,7 @@
     "la-flood-tracker"
   ],
   "label": "Day 01 · Daily Rollup (2 drops)",
-  "generatedAt": "2026-12-02T00:25:54.727Z",
+  "generatedAt": "2026-12-02T02:32:59.249Z",
   "approvalStatus": "pending_approval",
   "linkedin": {
     "totalChars": 1407,
@@ -22,7 +22,7 @@
     "tweet1CleanOfUrls": true
   },
   "instagram": {
-    "slideCount": 5,
+    "slideCount": 6,
     "dimensions": "1080x1350",
     "renderEngine": "Google Chrome",
     "files": [
@@ -31,6 +31,7 @@
       "instagram/slide-03.jpg",
       "instagram/slide-04.jpg",
       "instagram/slide-05.jpg",
+      "instagram/slide-06.jpg",
       "hero-1200x628.png"
     ]
   }
