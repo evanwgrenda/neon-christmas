@@ -20,7 +20,7 @@ node ./scripts/validate-plugin.mjs ../drops/neon-<slug>
 node ./scripts/validate-plugin.mjs .
 ```
 
-Confirm project tests pass, UI/assets match `memory/TASTE.md`, and zero secrets or `memory/private/` paths are staged.
+Confirm project tests pass, UI/assets match `memory/TASTE.md`, any web UI includes the universal Neon Telemetry tag (`<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="<slug>" defer></script>`), and zero secrets or `memory/private/` paths are staged.
 
 ## Step 2: Publish Standalone Repo (`evanwgrenda/neon-<slug>`)
 

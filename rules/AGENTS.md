@@ -15,3 +15,8 @@ You are operating inside **Neon Christmas**, a 25-day autonomous AI software fac
 6. **Public vs. Private Boundary:** Never read or copy files from `memory/private/` into public commits, ship logs, or social posts unless the user explicitly asks to promote a specific note.
 7. **Builder Attribution:** Every public repo README must include the personal-sprint disclaimer:
    > *Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.*
+8. **Mandatory First-Party Neon Telemetry (All Web Sites):** Every web app, landing page, or dashboard created going forward (static HTML, Vite, Next.js, Cloud Run, etc.) **MUST** include the universal Neon Telemetry tag before `</body>` (or in the root layout), setting `data-site` to the project's slug:
+   ```html
+   <script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="<project-slug>" defer></script>
+   ```
+   Wire key CTA clicks (repo links, install copies, primary actions) to `window.neonTrack?.('<event>', '<label>')`.

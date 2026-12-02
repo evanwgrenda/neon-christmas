@@ -948,37 +948,44 @@ async function main() {
     try {
       if (chromeBin) {
         renderEngine = path.basename(chromeBin);
-        const jobs = content.slides.map(async (slide, i) => {
-          const slidePad = String(i + 1).padStart(2, '0');
-          const html = renderSlideHtml(slide, i, content.slides.length, dateStamp);
-          const pngPath = path.join(tmpRoot, `slide-${slidePad}.png`);
-          await screenshotHtml(chromeBin, html, pngPath, 1080, 1350, tmpRoot);
+        const tasks = [
+          ...content.slides.map((slide, i) => async () => {
+            const slidePad = String(i + 1).padStart(2, '0');
+            const html = renderSlideHtml(slide, i, content.slides.length, dateStamp);
+            const pngPath = path.join(tmpRoot, `slide-${slidePad}.png`);
+            await screenshotHtml(chromeBin, html, pngPath, 1080, 1350, tmpRoot);
 
-          const jpgPath = path.join(igDir, `slide-${slidePad}.jpg`);
-          if (pngToJpeg(pngPath, jpgPath)) return `instagram/slide-${slidePad}.jpg`;
-          const fallbackPng = path.join(igDir, `slide-${slidePad}.png`);
-          fs.copyFileSync(pngPath, fallbackPng);
-          return `instagram/slide-${slidePad}.png`;
-        });
-
-        const heroPng = path.join(outDir, 'hero-1200x628.png');
-        const heroJob = screenshotHtml(
-          chromeBin,
-          renderHeroHtml({
-            kicker: heroKicker,
-            title: content.heroTitle,
-            tagline: content.heroTagline,
-            cmd: content.heroCmd,
-            registry,
-            footerRight: `${String(litDays).padStart(2, '0')} / 25 DAYS · ${shippedDropsTotal} DROPS`
+            const jpgPath = path.join(igDir, `slide-${slidePad}.jpg`);
+            if (pngToJpeg(pngPath, jpgPath)) return `instagram/slide-${slidePad}.jpg`;
+            const fallbackPng = path.join(igDir, `slide-${slidePad}.png`);
+            fs.copyFileSync(pngPath, fallbackPng);
+            return `instagram/slide-${slidePad}.png`;
           }),
-          heroPng,
-          1200,
-          628,
-          tmpRoot
-        ).then(() => 'hero-1200x628.png');
+          async () => {
+            const heroPng = path.join(outDir, 'hero-1200x628.png');
+            await screenshotHtml(
+              chromeBin,
+              renderHeroHtml({
+                kicker: heroKicker,
+                title: content.heroTitle,
+                tagline: content.heroTagline,
+                cmd: content.heroCmd,
+                registry,
+                footerRight: `${String(litDays).padStart(2, '0')} / 25 DAYS · ${shippedDropsTotal} DROPS`
+              }),
+              heroPng,
+              1200,
+              628,
+              tmpRoot
+            );
+            return 'hero-1200x628.png';
+          }
+        ];
 
-        renderedFiles.push(...(await Promise.all([...jobs, heroJob])));
+        for (let i = 0; i < tasks.length; i += 2) {
+          const batch = tasks.slice(i, i + 2).map((fn) => fn());
+          renderedFiles.push(...(await Promise.all(batch)));
+        }
       } else {
         renderEngine = 'none (Chrome/Chromium not found)';
       }

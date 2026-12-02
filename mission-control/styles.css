@@ -1107,7 +1107,7 @@ html, body {
 
 .carousel-thumbs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
   gap: 8px;
 }
 

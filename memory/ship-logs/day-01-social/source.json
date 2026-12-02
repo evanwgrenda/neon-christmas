@@ -1,0 +1,75 @@
+{
+  "slides": [
+    {
+      "kicker": "NEON CHRISTMAS · DEC 01 – 25, 2026",
+      "badge": "25 DAYS OF BUILDING IN PUBLIC",
+      "title": "Neon Christmas",
+      "subtitle": "I'm building something new every day in December with Google Antigravity & Gemini 4 Neon — and bringing everyone along with me. Every drop ships with a public GitHub repo, a plug-and-play skill, and what actually worked or broke.",
+      "layout": "cover"
+    },
+    {
+      "kicker": "02 / WHAT'S ON THE WORKBENCH",
+      "title": "25 Days. Zero Slop. All Open-Source.",
+      "items": [
+        {
+          "head": "COMPOUNDING SECOND BRAIN",
+          "body": "A public Obsidian vault wired into Antigravity hooks so Day 25's agent is objectively smarter than Day 1's."
+        },
+        {
+          "head": "AUTONOMOUS SHIPPING FACTORY",
+          "body": "Idea log → anti-slop gate → GitHub repo → formatted LinkedIn, X & Instagram drops."
+        },
+        {
+          "head": "PAID REAL-WORLD AGENTS",
+          "body": "Agents you can actually pay to run end-to-end — starting with an SMS parking-ticket payer."
+        },
+        {
+          "head": "RASPBERRY PI HARDWARE",
+          "body": "Talking AI desk objects powered by Gemini Live API and live GitHub telemetry."
+        }
+      ],
+      "layout": "list"
+    },
+    {
+      "kicker": "03 / DAY 01 · ×2 DROPS SHIPPED",
+      "title": "What Went Live Today",
+      "items": [
+        {
+          "head": "NEON-CHRISTMAS (MASTER HUB)",
+          "body": "Obsidian Second Brain, Antigravity plugin & hooks, live Cloud Run Mission Control, and this neon slide factory."
+        },
+        {
+          "head": "NEON-LA-FLOOD-TRACKER",
+          "body": "Real-time Los Angeles flooding and storm-impact tracker built live on Day 1."
+        },
+        {
+          "head": "BANKED BUFFER (2 READY)",
+          "body": "Antigravity Chrome plugin + new personal website already built and queued for upcoming days."
+        }
+      ],
+      "layout": "list"
+    },
+    {
+      "kicker": "04 / UNDER THE HOOD",
+      "title": "1 Hub + Day-Agnostic Drops",
+      "code": "neon-christmas/\n├── plugin.json           # Native Antigravity manifest\n├── hooks.json            # SessionStart Second Brain loader\n├── skills/               # neon-genesis · neon-ship · neon-social\n├── .agents/skills.json   # Zero-duplication local discovery\n├── memory/               # Public Obsidian Vault (private/ ignored)\n├── registry/days.json    # Multi-drop days[] + drops[] + banked\n└── mission-control/      # Live Cloud Run dashboard + Firestore telemetry",
+      "caption": "Zero Git submodules. Every standalone repo lives in ../drops/neon-<slug> and installs with one command.",
+      "layout": "code"
+    },
+    {
+      "kicker": "05 / HONEST FIELD NOTES",
+      "title": "What Worked vs. Hard Edges",
+      "worked": "Zero-duplication Antigravity packaging: keeping skills at root skills/ and pointing .agents/skills.json at ./skills makes one repo work both locally and via agy plugin install.",
+      "edge": "Hit GCP's 5-project personal billing limit mid-deploy (freed a slot and shipped to Cloud Run in us-west1) + discovered X's API charges ~13x more for tweets containing URLs.",
+      "layout": "split"
+    },
+    {
+      "kicker": "06 / FORK & RUN IT",
+      "title": "Clone the Factory. Make It Yours.",
+      "repo": "github.com/evanwgrenda/neon-christmas",
+      "command": "agy plugin install https://github.com/evanwgrenda/neon-christmas",
+      "nextUp": "Day 02: Direct LinkedIn, X & Instagram API Shipper",
+      "layout": "cta"
+    }
+  ]
+}

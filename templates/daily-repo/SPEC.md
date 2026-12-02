@@ -21,6 +21,7 @@
 - [ ] Smoke/unit tests pass
 - [ ] `node ../../neon-christmas/scripts/validate-plugin.mjs .` passes with 0 errors
 - [ ] Visual/UX output checked against `memory/TASTE.md`
+- [ ] If web UI: includes `<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="{{SLUG}}" defer></script>`
 - [ ] Zero secrets or `.env` files tracked
 
 ## 5. Hard & Soft Edges to Test

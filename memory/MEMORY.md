@@ -35,6 +35,7 @@ tags:
 
 ## Google Cloud Infrastructure (`neon-christmas-2026`, `us-west1`)
 - **Live Mission Control:** `https://neon-mission-control-162693327679.us-west1.run.app` (Cloud Run, scales to zero, deploy via `npm run deploy`).
+- **Universal First-Party Telemetry (Mandatory on ALL future sites):** Include `<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="<slug>" defer></script>` on every web site/app built going forward (streams to Firestore `(default)` in `us-west1` and renders in Mission Control's Live Telemetry tab).
 - **Public Social Media Bucket:** `gs://neon-christmas-2026-media` (`allUsers:objectViewer`, ready for Day 2 Instagram Graph API HTTPS JPEG hosting).
 - **Enabled APIs:** Cloud Run, Cloud Build, Artifact Registry, Cloud Storage, Firestore, Secret Manager, Cloud Scheduler.
 
