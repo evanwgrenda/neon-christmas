@@ -33,5 +33,10 @@ tags:
 - **Gemini 4 Hydrogen (Fast Executor):** Routine multi-file edits, boilerplate wiring, fast refactors.
 - **Gemini 4 Neon (`high`/`xhigh` Architect & Verifier):** System architecture, hard debugging, multimodal UI taste reviews, security/red-team audits.
 
+## Google Cloud Infrastructure (`neon-christmas-2026`, `us-west1`)
+- **Live Mission Control:** `https://neon-mission-control-162693327679.us-west1.run.app` (Cloud Run, scales to zero, deploy via `npm run deploy`).
+- **Public Social Media Bucket:** `gs://neon-christmas-2026-media` (`allUsers:objectViewer`, ready for Day 2 Instagram Graph API HTTPS JPEG hosting).
+- **Enabled APIs:** Cloud Run, Cloud Build, Artifact Registry, Cloud Storage, Firestore, Secret Manager, Cloud Scheduler.
+
 ## Hard & Soft Edges Observed
 - *Day 1 (`[[day-01-neon-christmas]]`):* macOS ships `/Applications/Google Chrome.app` and `/usr/bin/sips` out of the box—enabling crisp zero-npm-dependency `1080×1350` Instagram neon slides and `1200×628` hero cards straight from HTML/CSS glass-tube glow templates.
