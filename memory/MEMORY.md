@@ -20,7 +20,7 @@ tags:
 - **Local validation fallback** (`[[day-01-neon-christmas]]`): `agy` CLI may not be on `PATH` in every shell; `scripts/validate-plugin.mjs` runs a strict local schema/frontmatter/secret validator and delegates to `agy plugin validate --strict` whenever `agy` is available.
 
 ## Architecture & Multi-Repo Discipline
-- **No Git submodules + multi-drop architecture** (`[[day-01-neon-christmas]]`, `[[DECISIONS]]`): Keep day-agnostic standalone drop repos (`evanwgrenda/neon-<slug>`) in sibling folder `../drops/neon-<slug>/` and index them declaratively in `registry/days.json` (`days[]` + `drops[]`). Supports 1..N drops per day plus a `banked` release buffer (`npm run assign`). Regenerate the Hub `README.md` switchboard and Mission Control deterministically via `npm run sync`.
+- **No Git submodules + multi-drop architecture** (`[[day-01-neon-christmas]]`, `[[DECISIONS]]`): Keep `/Users/volpicel/AGY/` clean with no root `.git`. All standalone drops live in `/Users/volpicel/AGY/drops/neon-<slug>/` (plus `drops/personal-website`, `drops/larain`), reference clones in `/Users/volpicel/AGY/scratch/`, and `/Users/volpicel/AGY/.agents/plugins.json` auto-loads `neon-christmas` (hooks, rules, skills) in every new Antigravity chat. Index all drops declaratively in `registry/days.json` (`days[]` + `drops[]`) via `npm run sync`.
 - **Public vs. private vault boundary** (`[[day-01-neon-christmas]]`): `memory/` is a public Obsidian vault; `memory/private/` is gitignored and strictly excluded from commits, hooks, and social drafts.
 
 ## Social & Distribution Realities (2026)
@@ -36,6 +36,7 @@ tags:
 ## Google Cloud Infrastructure (`neon-christmas-2026`, `us-west1`)
 - **Live Mission Control:** `https://neon-mission-control-162693327679.us-west1.run.app` (Cloud Run, scales to zero, deploy via `npm run deploy`).
 - **Universal First-Party Telemetry (Mandatory on ALL future sites):** Include `<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="<slug>" defer></script>` on every web site/app built going forward (streams to Firestore `(default)` in `us-west1` and renders in Mission Control's Live Telemetry tab).
+- **Cloud Run Region Rule (`us-west1`) & Cloud DNS (`grenda-ai`):** Always deploy Cloud Run services to `us-west1` (not `us-west2`, which rejects `DomainMapping`). Primary zone `grenda-ai` (`grenda.ai.`) lives in Google Cloud DNS on `neon-christmas-2026` (`ns-cloud-b1..b4.googledomains.com`), so new subdomains (`<slug>.grenda.ai` → `ghs.googlehosted.com.`) can be created automatically via `gcloud dns record-sets create` + Cloud Run `DomainMapping`. Mapped: `neon.grenda.ai` → `neon-mission-control`, `larain.grenda.ai` → `larain`.
 - **Public Social Media Bucket:** `gs://neon-christmas-2026-media` (`allUsers:objectViewer`, ready for Day 2 Instagram Graph API HTTPS JPEG hosting).
 - **Enabled APIs:** Cloud Run, Cloud Build, Artifact Registry, Cloud Storage, Firestore, Secret Manager, Cloud Scheduler.
 

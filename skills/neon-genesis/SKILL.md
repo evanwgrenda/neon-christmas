@@ -1,10 +1,10 @@
 ---
 name: neon-genesis
 description: >-
-  Anti-slop idea gate, specification author, and standalone drop repo scaffolder for Neon Christmas.
-  Use when starting a new build (whether attaching multiple drops to today's day node or banking ahead
-  in the release buffer), vetting an idea from memory/ideas/, or scaffolding a fresh day-agnostic
-  GitHub repository and Antigravity plugin at ../drops/neon-<slug>/.
+  Start a new project, app, agent, or Neon Christmas drop cleanly. Activate automatically whenever the user
+  starts a new conversation saying "let's build X", "start a new project", "create an app/site/plugin",
+  or vets an idea from memory/ideas/. Handles Anti-Slop gating, Obsidian Second Brain linking,
+  folder/repo scaffolding inside /Users/volpicel/AGY/drops/neon-<slug>/, and registry registration.
 ---
 
 # `neon-genesis` — Anti-Slop Spec & Standalone Drop Scaffolder
