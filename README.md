@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://neon-mission-control-162693327679.us-west1.run.app"><strong>✦ Live Mission Control</strong></a> ·
+  <a href="https://neon.grenda.ai"><strong>✦ Live Mission Control</strong></a> ·
   <a href="#-the-25-day-switchboard">25-Day Switchboard</a> ·
   <a href="#-quick-install">Install Plugin</a> ·
   <a href="#-obsidian-second-brain">Obsidian Second Brain</a>

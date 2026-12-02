@@ -39,7 +39,7 @@ See [`SPEC.md`](./SPEC.md) for the full design, anti-slop gate, and verification
 For any web UI in this drop, paste the universal 1-line Neon Telemetry tag before `</body>` to stream visits into Mission Control:
 
 ```html
-<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="{{REPO_NAME}}" defer></script>
+<script src="https://neon.grenda.ai/t.js" data-site="{{REPO_NAME}}" defer></script>
 ```
 
 ## ✦ Part of the 25-Day Factory

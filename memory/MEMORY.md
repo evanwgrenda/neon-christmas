@@ -34,8 +34,8 @@ tags:
 - **Gemini 4 Neon (`high`/`xhigh` Architect & Verifier):** System architecture, hard debugging, multimodal UI taste reviews, security/red-team audits.
 
 ## Google Cloud Infrastructure (`neon-christmas-2026`, `us-west1`)
-- **Live Mission Control:** `https://neon-mission-control-162693327679.us-west1.run.app` (Cloud Run, scales to zero, deploy via `npm run deploy`).
-- **Universal First-Party Telemetry (Mandatory on ALL future sites):** Include `<script src="https://neon-mission-control-162693327679.us-west1.run.app/t.js" data-site="<slug>" defer></script>` on every web site/app built going forward (streams to Firestore `(default)` in `us-west1` and renders in Mission Control's Live Telemetry tab).
+- **Live Mission Control:** `https://neon.grenda.ai` (Cloud Run, scales to zero, deploy via `npm run deploy`).
+- **Universal First-Party Telemetry (Mandatory on ALL future sites):** Include `<script src="https://neon.grenda.ai/t.js" data-site="<slug>" defer></script>` on every web site/app built going forward (streams to Firestore `(default)` in `us-west1` and renders in Mission Control's Live Telemetry tab).
 - **Cloud Run Region Rule (`us-west1`) & Cloud DNS (`grenda-ai`):** Always deploy Cloud Run services to `us-west1` (not `us-west2`, which rejects `DomainMapping`). Primary zone `grenda-ai` (`grenda.ai.`) lives in Google Cloud DNS on `neon-christmas-2026` (`ns-cloud-b1..b4.googledomains.com`), so new subdomains (`<slug>.grenda.ai` → `ghs.googlehosted.com.`) can be created automatically via `gcloud dns record-sets create` + Cloud Run `DomainMapping`. Mapped: `neon.grenda.ai` → `neon-mission-control`, `larain.grenda.ai` → `larain`.
 - **Public Social Media Bucket:** `gs://neon-christmas-2026-media` (`allUsers:objectViewer`, ready for Day 2 Instagram Graph API HTTPS JPEG hosting).
 - **Enabled APIs:** Cloud Run, Cloud Build, Artifact Registry, Cloud Storage, Firestore, Secret Manager, Cloud Scheduler.

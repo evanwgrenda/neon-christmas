@@ -836,7 +836,7 @@
     const data = state.telemetryData;
     const trackerOrigin = location.origin.startsWith('http')
       ? location.origin
-      : 'https://neon-mission-control-162693327679.us-west1.run.app';
+      : 'https://neon.grenda.ai';
     const snippet = `<script src="${trackerOrigin}/t.js" data-site="my-site-slug" defer></script>`;
 
     if (!data) {
