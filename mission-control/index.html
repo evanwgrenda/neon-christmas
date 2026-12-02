@@ -53,6 +53,9 @@
       <button class="mode-tab" data-view="social" role="tab" aria-selected="false">
         <span class="tab-spark">✧</span> Social Pack Studio
       </button>
+      <button class="mode-tab" data-view="telemetry" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Live Telemetry
+      </button>
       <div class="nav-spacer"></div>
       <a class="hub-link" id="hubRepoLink" href="https://github.com/evanwgrenda/neon-christmas" target="_blank" rel="noreferrer">
         github.com/evanwgrenda/neon-christmas ↗
@@ -138,6 +141,26 @@
       <div class="social-grid" id="socialStudio"></div>
     </main>
 
+    <!-- VIEW 4: LIVE TELEMETRY -->
+    <main class="view" id="view-telemetry">
+      <div class="social-header">
+        <div>
+          <div class="section-eyebrow">FIRST-PARTY FIRESTORE TELEMETRY · ZERO COOKIES · ZERO RAW IPS</div>
+          <h2 class="section-title">Live Traffic Across All Neon Christmas Sites</h2>
+        </div>
+        <div class="social-controls">
+          <div class="filter-pills" id="telemetryWindowFilters">
+            <button class="filter-pill" data-window="24h">24h</button>
+            <button class="filter-pill active" data-window="7d">7d</button>
+            <button class="filter-pill" data-window="all">All</button>
+          </div>
+          <button class="btn btn-ghost" id="refreshTelemetryBtn">Refresh ↻</button>
+        </div>
+      </div>
+
+      <div id="telemetryContent"></div>
+    </main>
+
     <footer class="footer">
       <span>Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.</span>
       <span class="mono-dim" id="syncedTimestamp">SYNCED —</span>
@@ -148,5 +171,6 @@
 
   <script src="./data/hub-data.js"></script>
   <script src="./app.js"></script>
+  <script src="/t.js" data-site="mission-control" defer></script>
 </body>
 </html>

@@ -30,7 +30,9 @@
     vaultSearch: '',
     selectedNoteId: 'HOME',
     selectedPackKey: initialPackKeys.find((k) => k.startsWith('day-')) || initialPackKeys[0] || '',
-    activeSlideIndex: 0
+    activeSlideIndex: 0,
+    telemetryWindow: '7d',
+    telemetryData: null
   };
 
   function esc(str) {
@@ -77,6 +79,12 @@
     document.querySelectorAll('.view').forEach((v) => {
       v.classList.toggle('active', v.id === `view-${viewName}`);
     });
+    if (typeof window.neonTrack === 'function') {
+      window.neonTrack('tab_switch', viewName);
+    }
+    if (viewName === 'telemetry') {
+      loadTelemetry();
+    }
   }
 
   function renderTelemetry() {
@@ -348,7 +356,13 @@
   }
 
   function wireInspectorActions(drop) {
-    document.getElementById('copyInstallBtn')?.addEventListener('click', () => copyText(drop.installCmd, 'install command'));
+    document.getElementById('copyInstallBtn')?.addEventListener('click', () => {
+      copyText(drop.installCmd, 'install command');
+      if (typeof window.neonTrack === 'function') window.neonTrack('copy_install', drop.repoName || drop.slug);
+    });
+    document.querySelector('#dayInspector a[href^="https://github.com"]')?.addEventListener('click', () => {
+      if (typeof window.neonTrack === 'function') window.neonTrack('click_repo', drop.repoName || drop.slug);
+    });
     document
       .getElementById('copyAssignBtn')
       ?.addEventListener('click', () => copyText(`npm run assign -- --slug ${drop.slug} --day <N> --ship`, 'assign command'));
@@ -778,6 +792,188 @@
     });
   }
 
+  /* ---------- VIEW 4: LIVE TELEMETRY ---------- */
+  function formatRelTime(iso) {
+    const diffSec = Math.max(0, Math.floor((Date.now() - Date.parse(iso || '')) / 1000));
+    if (diffSec < 60) return `${diffSec}s ago`;
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+    return `${Math.floor(diffSec / 86400)}d ago`;
+  }
+
+  function renderMetricBars(items, emptyMsg) {
+    if (!items || !items.length) {
+      return `<p class="mono-dim" style="margin-top:12px;">${esc(emptyMsg)}</p>`;
+    }
+    const maxVal = Math.max(1, ...items.map((x) => x.views || 0));
+    return `
+      <div class="metric-rows">
+        ${items
+          .map(
+            (item) => `
+          <div class="metric-row">
+            <div class="metric-row-top">
+              <span>${esc(item.name)}</span>
+              <span style="color:var(--neon-core);">${item.views}${item.uniques !== undefined ? ` <span style="color:var(--text-muted);">(${item.uniques} uniq)</span>` : ''}</span>
+            </div>
+            <div class="metric-bar-rail">
+              <div class="metric-bar-fill" style="width:${Math.max(6, Math.round((item.views / maxVal) * 100))}%"></div>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  function renderTelemetryView() {
+    const container = document.getElementById('telemetryContent');
+    const data = state.telemetryData;
+    const trackerOrigin = location.origin.startsWith('http')
+      ? location.origin
+      : 'https://neon-mission-control-162693327679.us-west1.run.app';
+    const snippet = `<script src="${trackerOrigin}/t.js" data-site="my-site-slug" defer></script>`;
+
+    if (!data) {
+      container.innerHTML = '<div class="grid-panel"><p class="mono-dim">Loading live telemetry...</p></div>';
+      return;
+    }
+
+    if (data.error) {
+      container.innerHTML = `<div class="grid-panel"><p class="inspector-tagline">Telemetry unavailable: ${esc(data.error)}</p></div>`;
+      return;
+    }
+
+    const t = data.totals || {};
+
+    container.innerHTML = `
+      <div class="telemetry-kpis">
+        <div class="kpi-card neon-border">
+          <span class="t-label">ACTIVE NOW (15M)</span>
+          <span class="kpi-value neon-text">${t.activeNow || 0}</span>
+          <span class="mono-dim">Backend: ${esc(data.storage || 'firestore')}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="t-label">PAGEVIEWS (${esc(data.window).toUpperCase()})</span>
+          <span class="kpi-value">${t.totalViews || 0}</span>
+          <span class="mono-dim">${t.totalEvents || 0} total events</span>
+        </div>
+        <div class="kpi-card">
+          <span class="t-label">UNIQUE VISITORS</span>
+          <span class="kpi-value">${t.uniqueVisitors || 0}</span>
+          <span class="mono-dim">Daily rotating hash (no raw IP)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="t-label">REPO CLICKS / INSTALLS</span>
+          <span class="kpi-value">${(t.repoClicks || 0) + (t.installCopies || 0)}</span>
+          <span class="mono-dim">${t.repoClicks || 0} repo · ${t.installCopies || 0} install copy</span>
+        </div>
+      </div>
+
+      <div class="telemetry-panels">
+        <section class="social-card">
+          <div class="section-eyebrow">SITES REPORTING IN</div>
+          <h3 class="section-title">Traffic by Site</h3>
+          ${renderMetricBars(data.bySite, 'No site visits recorded in this window yet.')}
+        </section>
+
+        <section class="social-card">
+          <div class="section-eyebrow">TRAFFIC SOURCES</div>
+          <h3 class="section-title">Referrers &amp; UTMs</h3>
+          ${renderMetricBars(data.byReferrer, 'No referrers recorded yet.')}
+        </section>
+
+        <section class="social-card">
+          <div class="section-eyebrow">AUDIENCE PROFILE</div>
+          <h3 class="section-title">Locations &amp; Devices</h3>
+          ${renderMetricBars(data.byLocation, 'No location data yet.')}
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+            <div class="section-eyebrow">DEVICES</div>
+            ${renderMetricBars(data.byDevice, 'No device data yet.')}
+          </div>
+        </section>
+      </div>
+
+      <section class="grid-panel" style="margin-bottom:20px;">
+        <div class="panel-header compact">
+          <div>
+            <div class="section-eyebrow">UNIVERSAL 1-LINE DROP-IN TRACKER</div>
+            <h3 class="section-title">Add Any Neon Christmas Site in 2 Seconds</h3>
+          </div>
+          <button class="btn" id="copyTrackerSnippetBtn">Copy Snippet</button>
+        </div>
+        <div class="cmd-box">
+          <code>${esc(snippet)}</code>
+        </div>
+      </section>
+
+      <section class="grid-panel">
+        <div class="panel-header compact">
+          <div>
+            <div class="section-eyebrow">LIVE PULSE</div>
+            <h3 class="section-title">Recent Anonymized Visits (${(data.recentFeed || []).length})</h3>
+          </div>
+          <span class="mono-dim">Updated ${new Date(data.generatedAt).toLocaleTimeString()}</span>
+        </div>
+        ${
+          data.recentFeed && data.recentFeed.length
+            ? `
+          <div style="overflow-x:auto;">
+            <table class="feed-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Site</th>
+                  <th>Event</th>
+                  <th>Path / Label</th>
+                  <th>Source</th>
+                  <th>Location</th>
+                  <th>Device</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.recentFeed
+                  .map(
+                    (ev) => `
+                  <tr>
+                    <td>${esc(formatRelTime(ev.ts))}</td>
+                    <td style="color:var(--neon-core);">${esc(ev.site)}</td>
+                    <td>${esc(ev.event)}</td>
+                    <td>${esc(ev.label || ev.path)}</td>
+                    <td>${esc(ev.referrer)}</td>
+                    <td>${esc(ev.location)}</td>
+                    <td>${esc(ev.device)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+            : '<p class="mono-dim">Waiting for the first tracked visit...</p>'
+        }
+      </section>
+    `;
+
+    document
+      .getElementById('copyTrackerSnippetBtn')
+      ?.addEventListener('click', () => copyText(snippet, 'universal tracking snippet'));
+  }
+
+  async function loadTelemetry() {
+    try {
+      const res = await fetch(`/api/telemetry?window=${encodeURIComponent(state.telemetryWindow)}`, {
+        cache: 'no-store'
+      });
+      state.telemetryData = await res.json();
+    } catch (err) {
+      state.telemetryData = { error: err.message };
+    }
+    renderTelemetryView();
+  }
+
   /* ---------- GLOBAL EVENTS ---------- */
   document.querySelectorAll('.mode-tab').forEach((btn) => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -803,6 +999,18 @@
     state.activeSlideIndex = 0;
     renderSocialStudio();
   });
+
+  document.querySelectorAll('#telemetryWindowFilters .filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.telemetryWindow = btn.dataset.window;
+      document.querySelectorAll('#telemetryWindowFilters .filter-pill').forEach((b) =>
+        b.classList.toggle('active', b === btn)
+      );
+      loadTelemetry();
+    });
+  });
+
+  document.getElementById('refreshTelemetryBtn')?.addEventListener('click', () => loadTelemetry());
 
   renderTelemetry();
   renderNodeGrid();

@@ -7,6 +7,7 @@ COPY mission-control ./mission-control
 
 ENV HOST=0.0.0.0
 ENV PORT=8080
+ENV GCP_PROJECT=neon-christmas-2026
 
 EXPOSE 8080
 
