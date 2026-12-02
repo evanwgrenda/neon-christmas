@@ -264,7 +264,8 @@
       }
 
       <div class="action-row">
-        ${drop.repoUrl ? `<a class="btn" href="${esc(drop.repoUrl)}" target="_blank" rel="noreferrer">Open GitHub Repo ↗</a>` : ''}
+        ${drop.liveUrl ? `<a class="btn neon-border" id="openLiveAppBtn" href="${esc(drop.liveUrl)}" target="_blank" rel="noreferrer">Open Live App ↗</a>` : ''}
+        ${drop.repoUrl ? `<a class="btn ${drop.liveUrl ? 'btn-ghost' : ''}" href="${esc(drop.repoUrl)}" target="_blank" rel="noreferrer">Open GitHub Repo ↗</a>` : ''}
         ${
           matchingLog
             ? `<button class="btn btn-ghost" id="openShipLogBtn" data-note="${esc(matchingLog.id)}">Read Ship Log →</button>`
@@ -359,6 +360,9 @@
     document.getElementById('copyInstallBtn')?.addEventListener('click', () => {
       copyText(drop.installCmd, 'install command');
       if (typeof window.neonTrack === 'function') window.neonTrack('copy_install', drop.repoName || drop.slug);
+    });
+    document.getElementById('openLiveAppBtn')?.addEventListener('click', () => {
+      if (typeof window.neonTrack === 'function') window.neonTrack('click_live_app', drop.slug || drop.id);
     });
     document.querySelector('#dayInspector a[href^="https://github.com"]')?.addEventListener('click', () => {
       if (typeof window.neonTrack === 'function') window.neonTrack('click_repo', drop.repoName || drop.slug);
@@ -1012,6 +1016,54 @@
 
   document.getElementById('refreshTelemetryBtn')?.addEventListener('click', () => loadTelemetry());
 
+  async function mergeAutoDiscoveredDrops() {
+    if (!location.origin.startsWith('http')) return;
+    try {
+      const res = await fetch('/api/discover', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      let added = 0;
+
+      for (const d of data.drops || []) {
+        const existing =
+          dropsById.get(d.id) ||
+          (DATA.registry.drops || []).find(
+            (x) =>
+              x.slug === d.slug ||
+              x.repoName === d.repoName ||
+              (d.liveUrl && x.liveUrl && x.liveUrl === d.liveUrl)
+          );
+
+        if (existing) {
+          if (d.liveUrl && !existing.liveUrl) existing.liveUrl = d.liveUrl;
+          if (d.repoUrl && !existing.repoUrl) existing.repoUrl = d.repoUrl;
+          continue;
+        }
+
+        DATA.registry.drops.push(d);
+        dropsById.set(d.id, d);
+        const dayObj = DATA.registry.days.find((x) => x.day === d.day);
+        if (dayObj && !dayObj.dropIds.includes(d.id)) {
+          dayObj.dropIds.push(d.id);
+          dayObj.status = 'shipped';
+        }
+        added++;
+      }
+
+      if (added > 0) {
+        DATA.stats.litDaysCount = DATA.registry.days.filter((x) => x.status === 'shipped').length;
+        DATA.stats.shippedDropsCount = DATA.registry.drops.filter((x) => x.status === 'shipped').length;
+        DATA.stats.percent = Math.round((DATA.stats.litDaysCount / DATA.registry.days.length) * 100);
+        renderTelemetry();
+        renderNodeGrid();
+        renderDayInspector();
+        showToast(`Auto-discovered ${added} new live drop${added === 1 ? '' : 's'}`);
+      }
+    } catch {
+      // Offline / static file:// fallback
+    }
+  }
+
   renderTelemetry();
   renderNodeGrid();
   renderBankedPanel();
@@ -1020,4 +1072,5 @@
   renderVaultList();
   renderVaultReader();
   renderSocialStudio();
+  mergeAutoDiscoveredDrops();
 })();

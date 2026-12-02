@@ -39,7 +39,7 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 
 | Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
 | :---: | :---: | :--- | :--- | :--- |
-| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Live Flood Tracker** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) ([Log](./memory/ship-logs/day-01-neon-christmas.md))<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) ([Log](./memory/ship-logs/day-01-la-flood-tracker.md)) |
+| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) ([Log](./memory/ship-logs/day-01-neon-christmas.md))<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) ([Log](./memory/ship-logs/day-01-la-flood-tracker.md)) |
 | 02 | `✧ UNLIT` | Neon Social Shipper | Act I | — |
 | 03 | `✧ UNLIT` | The Neon Queue | Act I | — |
 | 04 | `✧ UNLIT` | Neon Mirror | Act I | — |

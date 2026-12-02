@@ -52,6 +52,8 @@ const TRACKER_JS = `(function(){
         site: site,
         event: event || 'pageview',
         path: location.pathname || '/',
+        origin: location.origin || '',
+        title: document.title || '',
         label: label || '',
         referrer: document.referrer || '',
         utmSource: utm
@@ -245,6 +247,124 @@ function readBody(req, maxBytes = 8192) {
 }
 
 let telemetryCache = new Map();
+let discoverCache = { json: null, expiresAt: 0 };
+
+function decDayFromIso(iso) {
+  if (!iso || typeof iso !== 'string') return 1;
+  const m = iso.match(/^2026-12-(\d{2})/);
+  if (m) {
+    const n = Number(m[1]);
+    if (n >= 1 && n <= 25) return n;
+  }
+  const now = new Date();
+  if (now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11) {
+    return Math.min(25, Math.max(1, now.getUTCDate()));
+  }
+  return 1;
+}
+
+async function discoverLiveDrops() {
+  const bySlug = new Map();
+  const upsert = (slug, patch) => {
+    const key = cleanStr(slug, 60).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    if (!key || key === 'mission-control' || key === 'neon-mission-control') return;
+    const prev = bySlug.get(key) || {
+      id: key,
+      slug: key,
+      day: patch.day || decDayFromIso(patch.createdAt),
+      status: 'shipped',
+      category: 'auto-discovered',
+      title: key,
+      tagline: '',
+      repoName: key,
+      repoUrl: '',
+      liveUrl: '',
+      installCmd: '',
+      highlights: [],
+      sources: []
+    };
+    for (const [k, v] of Object.entries(patch)) {
+      if (k === 'source') {
+        if (v && !prev.sources.includes(v)) prev.sources.push(v);
+      } else if (v && (!prev[k] || k === 'liveUrl' || k === 'repoUrl')) {
+        prev[k] = v;
+      }
+    }
+    bySlug.set(key, prev);
+  };
+
+  const githubProbe = async () => {
+    const res = await fetch('https://api.github.com/users/evanwgrenda/repos?sort=pushed&per_page=30', {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'neon-mission-control' }
+    });
+    if (!res.ok) return;
+    const repos = await res.json();
+    for (const r of repos) {
+      const topics = Array.isArray(r.topics) ? r.topics : [];
+      const isDecSprint = (r.created_at || '') >= '2026-12-01T00:00:00Z';
+      const isTagged = topics.includes('neon-christmas') || topics.includes('agy-plugin');
+      if (!isDecSprint && !isTagged) continue;
+      if (r.name === 'neon-christmas') continue;
+      const slug = r.name.replace(/^neon-/, '');
+      upsert(slug, {
+        source: 'github',
+        title: r.name,
+        tagline: r.description || 'Auto-discovered public GitHub repository.',
+        repoName: r.name,
+        repoUrl: r.html_url,
+        liveUrl: r.homepage || '',
+        installCmd: `agy plugin install ${r.html_url}`,
+        createdAt: r.created_at,
+        day: decDayFromIso(r.created_at)
+      });
+    }
+  };
+
+  const cloudRunProbe = async () => {
+    if (!IS_CLOUD_RUN) return;
+    const token = await getGcpAccessToken();
+    const res = await fetch(
+      `https://run.googleapis.com/v2/projects/${GCP_PROJECT}/locations/-/services`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    if (!res.ok) return;
+    const data = await res.json();
+    for (const svc of data.services || []) {
+      const name = String(svc.name || '').split('/').pop() || '';
+      if (!name || name === 'neon-mission-control') continue;
+      upsert(name, {
+        source: 'cloudrun',
+        title: name,
+        tagline: `Live Google Cloud Run service in ${GCP_PROJECT}.`,
+        liveUrl: svc.uri || '',
+        createdAt: svc.createTime,
+        day: decDayFromIso(svc.createTime)
+      });
+    }
+  };
+
+  const telemetryProbe = async () => {
+    const events = await loadRecentEvents(400);
+    for (const ev of events) {
+      if (!ev.site || ev.site === 'mission-control' || ev.site === 'unknown') continue;
+      const origin = ev.origin && /^https:\/\//.test(ev.origin) ? ev.origin : '';
+      upsert(ev.site, {
+        source: 'telemetry',
+        title: ev.title || ev.site,
+        tagline: 'Auto-discovered via live Neon Telemetry (/t.js) ping.',
+        liveUrl: origin,
+        createdAt: ev.ts,
+        day: decDayFromIso(ev.ts)
+      });
+    }
+  };
+
+  await Promise.allSettled([githubProbe(), cloudRunProbe(), telemetryProbe()]);
+  return {
+    discoveredAt: new Date().toISOString(),
+    drops: [...bySlug.values()]
+  };
+}
 
 function buildSummary(events, windowKey) {
   const now = Date.now();
@@ -405,6 +525,8 @@ const server = http.createServer(async (req, res) => {
           site: cleanStr(body.site || originHost || 'unknown', 48).toLowerCase(),
           event: cleanStr(body.event || 'pageview', 32).toLowerCase(),
           path: cleanStr(body.path || '/', 160),
+          origin: cleanStr(body.origin || req.headers.origin || '', 160),
+          title: cleanStr(body.title || '', 120),
           label: cleanStr(body.label || '', 120),
           referrerHost: normalizeReferrer(body.referrer, originHost, body.utmSource),
           utmSource: cleanStr(body.utmSource || '', 40),
@@ -450,6 +572,27 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // Auto-discovery endpoint (GitHub + Cloud Run + Live Telemetry pings)
+  if (urlPath === '/api/discover' && req.method === 'GET') {
+    setCorsHeaders(res);
+    try {
+      if (discoverCache.json && Date.now() < discoverCache.expiresAt) {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+        res.end(discoverCache.json);
+        return;
+      }
+      const payload = await discoverLiveDrops();
+      const json = JSON.stringify(payload);
+      discoverCache = { json, expiresAt: Date.now() + 60_000 };
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(json);
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: err.message, drops: [] }));
     }
     return;
   }

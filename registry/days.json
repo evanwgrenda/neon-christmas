@@ -271,7 +271,8 @@
         "linkedin": "",
         "x": "",
         "instagram": ""
-      }
+      },
+      "liveUrl": "https://neon-mission-control-162693327679.us-west1.run.app"
     },
     {
       "id": "personal-website",
@@ -296,7 +297,8 @@
         "linkedin": "",
         "x": "",
         "instagram": ""
-      }
+      },
+      "liveUrl": "https://evan-grenda-personal-website-28340587680.us-east1.run.app"
     },
     {
       "id": "antigravity-chrome",
@@ -330,23 +332,24 @@
       "featured": false,
       "status": "shipped",
       "category": "experiment",
-      "title": "LA Live Flood Tracker",
-      "tagline": "Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.",
+      "title": "LA Rain — Live Weather & Flood Observatory",
+      "tagline": "Live 3D Greater Los Angeles atmospheric & flood observatory: 1 km NOAA MRMS radar, 7-day accumulation, HRRR 18-hour forecast, burn-scar debris-flow screening, river gauges, and road flooding.",
       "repoName": "neon-la-flood-tracker",
       "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
       "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
       "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
       "shippedAt": "2026-12-01",
       "highlights": [
-        "Real-time Los Angeles flood incident and hazard tracking",
-        "Rapid Day 1 real-world utility build alongside the Master Hub",
-        "Ready to deploy on Google Cloud Run and package as a standalone repo"
+        "1 km NOAA MRMS live precipitation radar + 7-day accumulation",
+        "HRRR 18-hour forecast & burn-scar debris-flow risk screening",
+        "Live LA river flood gauges & road flooding map on Cloud Run (us-west2)"
       ],
       "posts": {
         "linkedin": "",
         "x": "",
         "instagram": ""
-      }
+      },
+      "liveUrl": "https://larain-28340587680.us-west2.run.app"
     },
     {
       "id": "social-shipper",
