@@ -10,10 +10,11 @@
       "day": 1,
       "date": "2026-12-01",
       "act": "Act I: The Nervous System",
-      "theme": "Master Hub, Obsidian Second Brain & Social Asset Factory",
+      "theme": "Master Hub, Obsidian Second Brain & LA Live Flood Tracker",
       "status": "shipped",
       "dropIds": [
-        "neon-christmas"
+        "neon-christmas",
+        "la-flood-tracker"
       ]
     },
     {
@@ -265,6 +266,81 @@
         "Public Obsidian vault at memory/ with warm-amber neon CSS snippet",
         "Zero-build Mission Control v1 switchboard + vault reader + social preview",
         "Deterministic LinkedIn fold formatter, X thread builder, and 1080x1350 IG neon carousel renderer"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "personal-website",
+      "slug": "personal-website",
+      "day": null,
+      "featured": false,
+      "status": "banked",
+      "category": "experiment",
+      "title": "New Personal Website",
+      "tagline": "Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.",
+      "repoName": "neon-personal-website",
+      "repoUrl": "https://github.com/evanwgrenda/neon-personal-website",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-personal-website",
+      "shipLog": "memory/ship-logs/drop-personal-website.md",
+      "shippedAt": "",
+      "highlights": [
+        "Redesigned personal home base for Evan Grenda's AI builds and experiments",
+        "Built end-to-end with Gemini 4 Neon and Antigravity",
+        "Banked in the release buffer ready for GitHub publish & Cloud Run hosting"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "antigravity-chrome",
+      "slug": "antigravity-chrome",
+      "day": null,
+      "featured": false,
+      "status": "banked",
+      "category": "factory-organ",
+      "title": "Antigravity Chrome Plugin",
+      "tagline": "Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.",
+      "repoName": "neon-antigravity-chrome",
+      "repoUrl": "https://github.com/evanwgrenda/neon-antigravity-chrome",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome",
+      "shipLog": "memory/ship-logs/drop-antigravity-chrome.md",
+      "shippedAt": "",
+      "highlights": [
+        "Live Google Chrome MCP bridge with ref-based DOM perception and safety controls",
+        "Dedicated Antigravity tab group support with explicit confirmation guardrails",
+        "Banked and ready to promote to any upcoming calendar node"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "la-flood-tracker",
+      "slug": "la-flood-tracker",
+      "day": 1,
+      "featured": false,
+      "status": "shipped",
+      "category": "experiment",
+      "title": "LA Live Flood Tracker",
+      "tagline": "Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.",
+      "repoName": "neon-la-flood-tracker",
+      "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
+      "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
+      "shippedAt": "2026-12-01",
+      "highlights": [
+        "Real-time Los Angeles flood incident and hazard tracking",
+        "Rapid Day 1 real-world utility build alongside the Master Hub",
+        "Ready to deploy on Google Cloud Run and package as a standalone repo"
       ],
       "posts": {
         "linkedin": "",

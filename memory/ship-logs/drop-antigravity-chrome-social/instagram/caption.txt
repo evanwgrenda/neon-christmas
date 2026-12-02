@@ -1,0 +1,11 @@
+✦ Neon Christmas — BANKED DROP: Antigravity Chrome Plugin
+
+Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+
+Swipe through the architecture, what worked, and the real hard edges →
+
+Open-source repo + Antigravity plugin: github.com/evanwgrenda/neon-antigravity-chrome
+
+What should I build next or wire into the Raspberry Pi? Comment below 👇
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic

@@ -1,0 +1,3 @@
+✦ Public Repo (neon-antigravity-chrome): https://github.com/evanwgrenda/neon-antigravity-chrome
+✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome
+✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas

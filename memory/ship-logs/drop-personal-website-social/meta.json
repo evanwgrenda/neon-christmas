@@ -1,0 +1,33 @@
+{
+  "mode": "drop",
+  "slug": "personal-website",
+  "day": null,
+  "label": "Drop · neon-personal-website",
+  "generatedAt": "2026-12-02T00:26:37.539Z",
+  "approvalStatus": "pending_approval",
+  "linkedin": {
+    "totalChars": 901,
+    "hookChars": 143,
+    "limit": 210,
+    "passesFold": true,
+    "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗡𝗲𝘄 𝗣𝗲𝗿𝘀𝗼𝗻𝗮𝗹 𝗪𝗲𝗯𝘀𝗶𝘁𝗲\nOpen-sourced standalone repo + plug-and-play Antigravity plugin."
+  },
+  "x": {
+    "tweetCount": 5,
+    "allWithinLimit": true,
+    "tweet1CleanOfUrls": true
+  },
+  "instagram": {
+    "slideCount": 5,
+    "dimensions": "1080x1350",
+    "renderEngine": "Google Chrome",
+    "files": [
+      "instagram/slide-01.jpg",
+      "instagram/slide-02.jpg",
+      "instagram/slide-03.jpg",
+      "instagram/slide-04.jpg",
+      "instagram/slide-05.jpg",
+      "hero-1200x628.png"
+    ]
+  }
+}

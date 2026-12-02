@@ -1,11 +1,10 @@
-✦ Neon Christmas — DAY 01 / 25: Master Hub + Obsidian Second Brain + Social Factory
+✦ Neon Christmas — Day 01 / 25 (2 drops shipped today!)
 
-Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.
+✦ Master Hub + Obsidian Second Brain + Social Factory (neon-christmas)
+✦ LA Live Flood Tracker (neon-la-flood-tracker)
 
-Swipe through the architecture, what worked, and the real hard edges →
+Swipe through every build + honest field notes →
 
-Open-source repo + Antigravity plugin: github.com/evanwgrenda/neon-christmas
+All repos & Antigravity plugins: github.com/evanwgrenda/neon-christmas
 
-What should I build next or wire into the Raspberry Pi? Comment below 👇
-
-#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic

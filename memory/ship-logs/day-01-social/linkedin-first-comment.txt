@@ -1,3 +1,5 @@
-✦ Public Repo (neon-christmas): https://github.com/evanwgrenda/neon-christmas
-✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-christmas
-✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas
+✦ Day 01 Drops (2 public repos):
+• Master Hub + Obsidian Second Brain + Social Factory: https://github.com/evanwgrenda/neon-christmas
+• LA Live Flood Tracker: https://github.com/evanwgrenda/neon-la-flood-tracker
+
+✦ Master Hub: https://github.com/evanwgrenda/neon-christmas

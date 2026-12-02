@@ -1,0 +1,37 @@
+[
+  {
+    "index": 1,
+    "chars": 218,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "✦ Neon Christmas — New Drop is lit.\n\nShipped: Antigravity Chrome Plugin.\n\nNative Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.\n\nWhat worked + what broke 🧵👇"
+  },
+  {
+    "index": 2,
+    "chars": 238,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "1/ Zero-duplication Antigravity packaging:\n\nagy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift."
+  },
+  {
+    "index": 3,
+    "chars": 231,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "2/ Self-updating Second Brain in Obsidian:\n\nmemory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).\n\nA SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically."
+  },
+  {
+    "index": 4,
+    "chars": 102,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "3/ Honest hard edges:\n\n• Real-world CLI and API edges caught early and documented in memory/MEMORY.md."
+  },
+  {
+    "index": 5,
+    "chars": 272,
+    "withinLimit": true,
+    "hasUrl": true,
+    "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-antigravity-chrome\nInstall: agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+  }
+]

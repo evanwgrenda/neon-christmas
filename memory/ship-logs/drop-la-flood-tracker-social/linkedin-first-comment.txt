@@ -1,0 +1,3 @@
+✦ Public Repo (neon-la-flood-tracker): https://github.com/evanwgrenda/neon-la-flood-tracker
+✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker
+✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas

@@ -983,7 +983,11 @@ async function main() {
         renderEngine = 'none (Chrome/Chromium not found)';
       }
     } finally {
-      fs.rmSync(tmpRoot, { recursive: true, force: true });
+      try {
+        fs.rmSync(tmpRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+      } catch {
+        // Ignore transient Chrome helper lock in OS temp dir
+      }
     }
   }
 

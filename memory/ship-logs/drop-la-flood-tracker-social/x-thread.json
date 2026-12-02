@@ -1,0 +1,37 @@
+[
+  {
+    "index": 1,
+    "chars": 178,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "✦ Neon Christmas — Day 01/25 is lit.\n\nShipped: LA Live Flood Tracker.\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1.\n\nWhat worked + what broke 🧵👇"
+  },
+  {
+    "index": 2,
+    "chars": 238,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "1/ Zero-duplication Antigravity packaging:\n\nagy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift."
+  },
+  {
+    "index": 3,
+    "chars": 231,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "2/ Self-updating Second Brain in Obsidian:\n\nmemory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).\n\nA SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically."
+  },
+  {
+    "index": 4,
+    "chars": 239,
+    "withinLimit": true,
+    "hasUrl": false,
+    "text": "3/ Honest hard edges:\n\n• Building multiple projects in a single day immediately validated the need for day-agnostic repo naming (evanwgrenda/neon-<slug>) and unified daily LinkedIn rollups so we never trip LinkedIn's multi-post throttling."
+  },
+  {
+    "index": 5,
+    "chars": 268,
+    "withinLimit": true,
+    "hasUrl": true,
+    "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-la-flood-tracker\nInstall: agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+  }
+]

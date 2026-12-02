@@ -1,41 +1,28 @@
-[1/5] (274/280)
-✦ Neon Christmas — Day 01/25 is lit.
+[1/4] (201/280)
+✦ Neon Christmas — Day 01/25 is lit with 2 drops.
 
-Shipped: Master Hub + Obsidian Second Brain + Social Factory.
+1. Master Hub + Obsidian Second Brain + Social Factory
+2. LA Live Flood Tracker
+
+All open-sourced as plug-and-play Antigravity plugins. Breakdown 🧵👇
+
+---
+
+[2/4] (216/280)
+1/ Master Hub + Obsidian Second Brain + Social Factory (neon-christmas):
 
 Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.
 
-What worked + what broke 🧵👇
+---
+
+[3/4] (127/280)
+2/ LA Live Flood Tracker (neon-la-flood-tracker):
+
+Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.
 
 ---
 
-[2/5] (238/280)
-1/ Zero-duplication Antigravity packaging:
+[4/4] (139/280)
+3/ Every drop from Day 01 is indexed in the Master Hub (with 1-command Antigravity install):
 
-agy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift.
-
----
-
-[3/5] (231/280)
-2/ Self-updating Second Brain in Obsidian:
-
-memory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).
-
-A SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically.
-
----
-
-[4/5] (240/280)
-3/ Honest hard edges:
-
-• agy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json
-
----
-
-[5/5] (254/280)
-4/ Clone it or install straight into Antigravity:
-
-Repo: https://github.com/evanwgrenda/neon-christmas
-Install: agy plugin install https://github.com/evanwgrenda/neon-christmas
-
-Follow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas
+https://github.com/evanwgrenda/neon-christmas

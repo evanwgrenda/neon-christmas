@@ -1,0 +1,11 @@
+✦ Neon Christmas — DAY 01 / 25: LA Live Flood Tracker
+
+Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.
+
+Swipe through the architecture, what worked, and the real hard edges →
+
+Open-source repo + Antigravity plugin: github.com/evanwgrenda/neon-la-flood-tracker
+
+What should I build next or wire into the Raspberry Pi? Comment below 👇
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic

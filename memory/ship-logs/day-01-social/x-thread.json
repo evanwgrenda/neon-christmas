@@ -1,37 +1,30 @@
 [
   {
     "index": 1,
-    "chars": 274,
+    "chars": 201,
     "withinLimit": true,
     "hasUrl": false,
-    "text": "✦ Neon Christmas — Day 01/25 is lit.\n\nShipped: Master Hub + Obsidian Second Brain + Social Factory.\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.\n\nWhat worked + what broke 🧵👇"
+    "text": "✦ Neon Christmas — Day 01/25 is lit with 2 drops.\n\n1. Master Hub + Obsidian Second Brain + Social Factory\n2. LA Live Flood Tracker\n\nAll open-sourced as plug-and-play Antigravity plugins. Breakdown 🧵👇"
   },
   {
     "index": 2,
-    "chars": 238,
+    "chars": 216,
     "withinLimit": true,
     "hasUrl": false,
-    "text": "1/ Zero-duplication Antigravity packaging:\n\nagy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift."
+    "text": "1/ Master Hub + Obsidian Second Brain + Social Factory (neon-christmas):\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory."
   },
   {
     "index": 3,
-    "chars": 231,
+    "chars": 127,
     "withinLimit": true,
     "hasUrl": false,
-    "text": "2/ Self-updating Second Brain in Obsidian:\n\nmemory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).\n\nA SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically."
+    "text": "2/ LA Live Flood Tracker (neon-la-flood-tracker):\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1."
   },
   {
     "index": 4,
-    "chars": 240,
-    "withinLimit": true,
-    "hasUrl": false,
-    "text": "3/ Honest hard edges:\n\n• agy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json"
-  },
-  {
-    "index": 5,
-    "chars": 254,
+    "chars": 139,
     "withinLimit": true,
     "hasUrl": true,
-    "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-christmas\nInstall: agy plugin install https://github.com/evanwgrenda/neon-christmas\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+    "text": "3/ Every drop from Day 01 is indexed in the Master Hub (with 1-command Antigravity install):\n\nhttps://github.com/evanwgrenda/neon-christmas"
   }
 ]

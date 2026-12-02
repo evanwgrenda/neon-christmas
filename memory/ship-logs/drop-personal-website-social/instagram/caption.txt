@@ -1,0 +1,11 @@
+✦ Neon Christmas — BANKED DROP: New Personal Website
+
+Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.
+
+Swipe through the architecture, what worked, and the real hard edges →
+
+Open-source repo + Antigravity plugin: github.com/evanwgrenda/neon-personal-website
+
+What should I build next or wire into the Raspberry Pi? Comment below 👇
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic

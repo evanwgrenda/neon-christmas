@@ -1,0 +1,19 @@
+✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗔𝗻𝘁𝗶𝗴𝗿𝗮𝘃𝗶𝘁𝘆 𝗖𝗵𝗿𝗼𝗺𝗲 𝗣𝗹𝘂𝗴𝗶𝗻
+Open-sourced standalone repo + plug-and-play Antigravity plugin.
+
+Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+
+𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:
+✦ Live Google Chrome MCP bridge with ref-based DOM perception and safety controls
+✦ Dedicated Antigravity tab group support with explicit confirmation guardrails
+✦ Banked and ready to promote to any upcoming calendar node
+
+𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:
+Bundling MCP server config, chrome-control skill, and always-on safety rules (rules/AGENTS.md) as a single toggleable Antigravity plugin.
+
+𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:
+Real-world CLI and API edges caught early and documented in memory/MEMORY.md.
+
+Drop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic

@@ -35,11 +35,11 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 > `✦` Lit / Shipped · `◐` Building · `✧` Unlit / Queued *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `1 / 25` days lit (4%) · `1` drop shipped · `0` banked
+**Progress:** `1 / 25` days lit (4%) · `2` drops shipped · `2` banked
 
 | Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
 | :---: | :---: | :--- | :--- | :--- |
-| 01 | `✦ LIVE` | **Master Hub + Obsidian Second Brain + Social Factory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) ([Log](./memory/ship-logs/day-01-neon-christmas.md)) |
+| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Live Flood Tracker** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) ([Log](./memory/ship-logs/day-01-neon-christmas.md))<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) ([Log](./memory/ship-logs/day-01-la-flood-tracker.md)) |
 | 02 | `✧ UNLIT` | Neon Social Shipper | Act I | — |
 | 03 | `✧ UNLIT` | The Neon Queue | Act I | — |
 | 04 | `✧ UNLIT` | Neon Mirror | Act I | — |
@@ -64,6 +64,11 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 | 23 | `✧ UNLIT` | Endurance Trial II: Self-Red-Teamed Ship | Act IV | — |
 | 24 | `✧ UNLIT` | Christmas Eve Full Autonomy Rehearsal | Act IV | — |
 | 25 | `✧ UNLIT` | Autonomous Christmas Drop + create-neon-studio | Act IV | — |
+
+### ◐ Banked Release Buffer (2 Ready)
+
+- **New Personal Website** (`neon-personal-website`) — Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.
+- **Antigravity Chrome Plugin** (`neon-antigravity-chrome`) — Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
 <!-- NEON_SWITCHBOARD_END -->
 
 ---

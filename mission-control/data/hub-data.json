@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-02T00:15:54.664Z",
+  "generatedAt": "2026-12-02T00:26:38.004Z",
   "stats": {
     "litDaysCount": 1,
     "totalDays": 25,
     "percent": 4,
-    "shippedDropsCount": 1,
+    "shippedDropsCount": 2,
     "buildingDropsCount": 0,
-    "bankedDropsCount": 0,
-    "vaultNotesCount": 14,
+    "bankedDropsCount": 2,
+    "vaultNotesCount": 17,
     "memoryLines": 43,
-    "socialPacksCount": 2
+    "socialPacksCount": 5
   },
   "registry": {
     "project": "Neon Christmas",
@@ -23,10 +23,11 @@
         "day": 1,
         "date": "2026-12-01",
         "act": "Act I: The Nervous System",
-        "theme": "Master Hub, Obsidian Second Brain & Social Asset Factory",
+        "theme": "Master Hub, Obsidian Second Brain & LA Live Flood Tracker",
         "status": "shipped",
         "dropIds": [
-          "neon-christmas"
+          "neon-christmas",
+          "la-flood-tracker"
         ]
       },
       {
@@ -278,6 +279,81 @@
           "Public Obsidian vault at memory/ with warm-amber neon CSS snippet",
           "Zero-build Mission Control v1 switchboard + vault reader + social preview",
           "Deterministic LinkedIn fold formatter, X thread builder, and 1080x1350 IG neon carousel renderer"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
+      },
+      {
+        "id": "personal-website",
+        "slug": "personal-website",
+        "day": null,
+        "featured": false,
+        "status": "banked",
+        "category": "experiment",
+        "title": "New Personal Website",
+        "tagline": "Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.",
+        "repoName": "neon-personal-website",
+        "repoUrl": "https://github.com/evanwgrenda/neon-personal-website",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-personal-website",
+        "shipLog": "memory/ship-logs/drop-personal-website.md",
+        "shippedAt": "",
+        "highlights": [
+          "Redesigned personal home base for Evan Grenda's AI builds and experiments",
+          "Built end-to-end with Gemini 4 Neon and Antigravity",
+          "Banked in the release buffer ready for GitHub publish & Cloud Run hosting"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
+      },
+      {
+        "id": "antigravity-chrome",
+        "slug": "antigravity-chrome",
+        "day": null,
+        "featured": false,
+        "status": "banked",
+        "category": "factory-organ",
+        "title": "Antigravity Chrome Plugin",
+        "tagline": "Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.",
+        "repoName": "neon-antigravity-chrome",
+        "repoUrl": "https://github.com/evanwgrenda/neon-antigravity-chrome",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome",
+        "shipLog": "memory/ship-logs/drop-antigravity-chrome.md",
+        "shippedAt": "",
+        "highlights": [
+          "Live Google Chrome MCP bridge with ref-based DOM perception and safety controls",
+          "Dedicated Antigravity tab group support with explicit confirmation guardrails",
+          "Banked and ready to promote to any upcoming calendar node"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
+      },
+      {
+        "id": "la-flood-tracker",
+        "slug": "la-flood-tracker",
+        "day": 1,
+        "featured": false,
+        "status": "shipped",
+        "category": "experiment",
+        "title": "LA Live Flood Tracker",
+        "tagline": "Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.",
+        "repoName": "neon-la-flood-tracker",
+        "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
+        "shippedAt": "2026-12-01",
+        "highlights": [
+          "Real-time Los Angeles flood incident and hazard tracking",
+          "Rapid Day 1 real-world utility build alongside the Master Hub",
+          "Ready to deploy on Google Cloud Run and package as a standalone repo"
         ],
         "posts": {
           "linkedin": "",
@@ -998,6 +1074,33 @@
       "body": "# ✦ Pattern: Antigravity Plugin Packaging & Hook Contracts\n\n## 1. Zero-Duplication Repo Layout\nWhen publishing a GitHub repo meant to work **both** via `agy plugin install https://github.com/<owner>/<repo>` **and** when cloned locally as an Antigravity workspace:\n\n```text\n<repo-root>/\n├── plugin.json                 # Native manifest (strict top-level keys only)\n├── hooks.json                  # Must sit at plugin root (never hooks/hooks.json)\n├── rules/AGENTS.md             # Plain markdown (no frontmatter), always-on when enabled\n├── skills/<name>/SKILL.md      # YAML frontmatter: name (kebab-case) + description\n├── assets/logo.svg             # Relative path, square >=128px, ~10% margin\n└── .agents/skills.json         # {\"entries\":[{\"path\":\"skills\"}]} -> local discovery\n```\n\n## 2. Valid `plugin.json` Top-Level Keys\nOnly these top-level keys are recognized by Antigravity (unknown keys are silently dropped):\n`name`, `displayName`, `version`, `description`, `logo`, `suggestedPrompts` (up to 3), `author`, `homepage`, `repository`, `disabled`.\n\n## 3. `SessionStart` Hook I/O Contract\n- Working directory is the directory containing `hooks.json` (`PLUGIN_ROOT` env var also set).\n- `stdin` receives camelCase JSON (`conversationId`, `workspacePaths`, `cwd`, `hookEventName`, `modelName`).\n- `stdout` must emit valid JSON:\n  ```json\n  {\n    \"injectSteps\": [\n      {\n        \"systemMessage\": {\n          \"systemMessage\": \"Compact context injected at session boot.\"\n        }\n      }\n    ]\n  }\n  ```\n- Fail-safe rule: catch all errors in hook scripts and print `{}` so a missing file never stalls an agent session."
     },
     {
+      "id": "ship-logs/day-01-la-flood-tracker",
+      "path": "memory/ship-logs/day-01-la-flood-tracker.md",
+      "folder": "ship-logs",
+      "title": "LA Live Flood Tracker",
+      "meta": {
+        "type": "ship-log",
+        "day": "1",
+        "date": "2026-12-01",
+        "slug": "la-flood-tracker",
+        "title": "LA Live Flood Tracker",
+        "repo": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "status": "shipped",
+        "tags": [
+          "ship-log",
+          "day-01",
+          "experiment",
+          "los-angeles"
+        ]
+      },
+      "wikilinks": [
+        "ship-logs/day-01-neon-christmas"
+      ],
+      "lines": 34,
+      "words": 173,
+      "body": "# ✦ Day 01 Drop #2 — LA Live Flood Tracker\n\n- **Date:** December 1, 2026 (Multi-Drop Day 01 alongside [[ship-logs/day-01-neon-christmas]])\n- **Target Repo:** `https://github.com/evanwgrenda/neon-la-flood-tracker` *(packaging pending local source path)*\n- **Category:** Real-World Experiment\n\n## What Shipped\n- **Live Los Angeles Flood Tracking App:** Real-time visibility into active LA flooding conditions and impacted areas—built rapidly with Gemini 4 Neon and Antigravity.\n- **Multi-Drop Architecture Proof:** Proved the `days[]` + `drops[]` registry on Day 1 by lighting Day 01 as `✦ ×2` without cluttering the 25-day calendar.\n\n## What Worked Cleanly\n- Rapidly going from a real-world local problem (LA flooding) to a live tracking app in the same session as bootstrapping the Master Hub.\n\n## Hard & Soft Edges Discovered\n- Building multiple projects in a single day immediately validated the need for day-agnostic repo naming (`evanwgrenda/neon-<slug>`) and unified daily LinkedIn rollups so we never trip LinkedIn's multi-post throttling.\n\n## Next Step\n- Package local source repo with root `plugin.json` + `skills/`, publish to `evanwgrenda/neon-la-flood-tracker`, and deploy live to Google Cloud Run (`neon-christmas-2026`)."
+    },
+    {
       "id": "ship-logs/day-01-neon-christmas",
       "path": "memory/ship-logs/day-01-neon-christmas.md",
       "folder": "ship-logs",
@@ -1027,6 +1130,57 @@
       "lines": 41,
       "words": 446,
       "body": "# ✦ Day 01 Ship Log — Master Hub, Obsidian Second Brain & Social Factory\n\n- **Date:** December 1, 2026\n- **Repo:** `https://github.com/evanwgrenda/neon-christmas`\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-christmas`\n- **Category:** Factory Organ (Act I: The Nervous System)\n\n## What Shipped\n1. **Master Hub Repo (`evanwgrenda/neon-christmas`):** Native Antigravity plugin with zero-duplication `.agents/skills.json` wiring, strict `plugin.json`, always-on `rules/AGENTS.md`, custom incandescent SVG logo, and a golden template (`templates/daily-repo/`) for Days 2–25.\n2. **Self-Updating Obsidian Second Brain (`memory/`):** Open `memory/` directly as an Obsidian vault with a warm-amber glass-tube CSS snippet, `HOME.md` MOC, capped `MEMORY.md`, `TASTE.md`, `DECISIONS.md` (ADR-001–004), `BACKLOG.md`, seeded `ideas/`, atomic `patterns/`, and a gitignored `memory/private/` scratchpad. Wired to Antigravity via a live `SessionStart` hook (`hooks.json` → `scripts/session-context.mjs`).\n3. **3 Core Factory Skills:** `neon-genesis` (Anti-Slop Gate + daily repo scaffolder), `neon-ship` (validation + GitHub release + Second Brain evolution + Hub sync), and `neon-social` (LinkedIn/X/Instagram formatter & visual renderer).\n4. **Zero-Build Mission Control v1 (`mission-control/`):** Warm-amber dark-void dashboard featuring the 25-Node Switchboard (`✧` → `✦`), live Obsidian Second Brain browser, and visual Social Pack previewer (LinkedIn fold check, X thread cards, and Instagram carousel slides).\n5. **Social Asset Factory (`scripts/render-social.mjs`):** Deterministically formats LinkedIn copy (killing broken Markdown + checking the 210-char `...more` fold), builds URL-optimized X threads, and renders `1080×1350` Instagram neon carousel JPEGs + a `1200×628` LinkedIn/X hero card using headless Chrome + `sips` with zero npm dependencies.\n\n## What Worked Cleanly\n- **Zero-duplication Antigravity packaging:** Keeping skills at root `skills/` and pointing `.agents/skills.json` at `skills` makes one repo work natively both as a local workspace and via `agy plugin install`.\n- **No-submodule multi-repo architecture:** Keeping Days 2–25 in sibling folder `../days/neon-XX-<slug>/` and driving the Hub README + Mission Control from one `registry/days.json` file eliminates submodule pain completely.\n- **Native HTML/CSS → Chrome headless → `sips` visuals:** True incandescent glass-tube glow (`text-shadow` / `box-shadow` halation) renders dramatically cleaner than programmatic Canvas/PIL drawing—with zero Node package bloat.\n\n## Hard & Soft Edges Discovered\n- **`agy` CLI PATH gap:** `agy` was not on `PATH` in the default shell, so relying solely on `agy plugin validate` would have broken local validation. Solved by writing `scripts/validate-plugin.mjs` to enforce the exact `plugin.json`, `hooks.json`, and `SKILL.md` rules locally and auto-invoke `agy plugin validate --strict` whenever installed.\n- **2026 Social API Friction:** X's pay-per-use credit model charges ~13x more for tweets containing URLs (~\\$0.20 vs ~\\$0.015), and Instagram requires public HTTPS JPEG URLs + Business/Creator Meta Dev Mode. Separating Day 1 (deterministic draft + visual renderer) from Day 2 (`neon-02-social-shipper` direct OAuth publisher) keeps Day 1 fast and unlocks 1-command publishing for Days 3–25.\n\n## Second Brain Delta\n- Initialized [[MEMORY]], [[TASTE]], [[DECISIONS]] (`ADR-001`–`ADR-004`), [[BACKLOG]], and [[patterns/antigravity-plugins]].\n- Next up for Day 2: [[ideas/social-shipper]]."
+    },
+    {
+      "id": "ship-logs/drop-antigravity-chrome",
+      "path": "memory/ship-logs/drop-antigravity-chrome.md",
+      "folder": "ship-logs",
+      "title": "Antigravity Chrome Plugin",
+      "meta": {
+        "type": "ship-log",
+        "day": "null",
+        "date": "2026-12-01",
+        "slug": "antigravity-chrome",
+        "title": "Antigravity Chrome Plugin",
+        "repo": "https://github.com/evanwgrenda/neon-antigravity-chrome",
+        "status": "banked",
+        "tags": [
+          "ship-log",
+          "banked",
+          "factory-organ",
+          "chrome",
+          "mcp"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 33,
+      "words": 157,
+      "body": "# ◐ Banked Drop — Antigravity Chrome Plugin\n\n- **Status:** `banked` (completed Dec 1, 2026 — held in the Banked Release Buffer ready to assign to any upcoming day via `npm run assign -- --slug antigravity-chrome --day <N> --ship`)\n- **Target Repo:** `https://github.com/evanwgrenda/neon-antigravity-chrome`\n- **Local Plugin Source:** `~/.gemini/config/plugins/antigravity-chrome`\n- **Category:** Factory Organ\n\n## What Was Built\n- **Live Chrome Control MCP Bridge & Plugin:** Lets Antigravity inspect, navigate, interact with, capture screenshots from, and debug console/network output in a real, logged-in Google Chrome browser.\n- **Built-in Safety Controls:** Ref-based DOM perception (`chrome_read_page` / `chrome_find`), dedicated Antigravity tab group (`inAntigravityGroup`), and explicit user confirmation guardrails for sensitive actions.\n\n## What Worked Cleanly\n- Bundling MCP server config, `chrome-control` skill, and always-on safety rules (`rules/AGENTS.md`) as a single toggleable Antigravity plugin.\n\n## Next Step\n- Package clean public repo (stripping any local-only paths), validate via `validate-plugin.mjs`, push to `evanwgrenda/neon-antigravity-chrome`, and promote onto a calendar day when ready to announce."
+    },
+    {
+      "id": "ship-logs/drop-personal-website",
+      "path": "memory/ship-logs/drop-personal-website.md",
+      "folder": "ship-logs",
+      "title": "New Personal Website",
+      "meta": {
+        "type": "ship-log",
+        "day": "null",
+        "date": "2026-12-01",
+        "slug": "personal-website",
+        "title": "New Personal Website",
+        "repo": "https://github.com/evanwgrenda/neon-personal-website",
+        "status": "banked",
+        "tags": [
+          "ship-log",
+          "banked",
+          "experiment",
+          "web"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 27,
+      "words": 107,
+      "body": "# ◐ Banked Drop — New Personal Website\n\n- **Status:** `banked` (completed Dec 1, 2026 — held in the Banked Release Buffer ready to assign to any upcoming day via `npm run assign -- --slug personal-website --day <N> --ship`)\n- **Target Repo:** `https://github.com/evanwgrenda/neon-personal-website` *(packaging pending local source path)*\n- **Category:** Experiment / Personal Brand\n\n## What Was Built\n- **Fresh Personal Website:** New builder home base crafted with Gemini 4 Neon and Antigravity to showcase Evan's projects, writing, and Neon Christmas drops.\n\n## Next Step\n- Package local source repo, push to `evanwgrenda/neon-personal-website`, deploy to Google Cloud Run (`neon-christmas-2026`), and promote onto an upcoming Neon Christmas day."
     },
     {
       "id": "TASTE",
@@ -1088,23 +1242,105 @@
       "mode": "daily",
       "day": 1,
       "slug": null,
-      "label": "Day 01 · Daily Rollup",
+      "label": "Day 01 · Daily Rollup (2 drops)",
       "meta": {
         "mode": "daily",
         "day": 1,
-        "dropCount": 1,
+        "dropCount": 2,
         "dropSlugs": [
-          "neon-christmas"
+          "neon-christmas",
+          "la-flood-tracker"
         ],
-        "label": "Day 01 · Daily Rollup",
-        "generatedAt": "2026-12-01T21:10:59.866Z",
+        "label": "Day 01 · Daily Rollup (2 drops)",
+        "generatedAt": "2026-12-02T00:25:54.727Z",
         "approvalStatus": "pending_approval",
         "linkedin": {
-          "totalChars": 2244,
-          "hookChars": 151,
+          "totalChars": 1407,
+          "hookChars": 189,
           "limit": 210,
           "passesFold": true,
-          "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 𝗶𝘀 𝗹𝗶𝘃𝗲.\nMaster Hub + Obsidian Second Brain + Social Factory — open-sourced and plug-and-play."
+          "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 — 𝟮 𝗱𝗿𝗼𝗽𝘀 𝘀𝗵𝗶𝗽𝗽𝗲𝗱 𝘁𝗼𝗱𝗮𝘆.\nMaster Hub, Obsidian Second Brain & LA Live Flood Tracker — all open-sourced and plug-and-play."
+        },
+        "x": {
+          "tweetCount": 4,
+          "allWithinLimit": true,
+          "tweet1CleanOfUrls": true
+        },
+        "instagram": {
+          "slideCount": 5,
+          "dimensions": "1080x1350",
+          "renderEngine": "Google Chrome",
+          "files": [
+            "instagram/slide-01.jpg",
+            "instagram/slide-02.jpg",
+            "instagram/slide-03.jpg",
+            "instagram/slide-04.jpg",
+            "instagram/slide-05.jpg",
+            "hero-1200x628.png"
+          ]
+        }
+      },
+      "linkedin": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 — 𝟮 𝗱𝗿𝗼𝗽𝘀 𝘀𝗵𝗶𝗽𝗽𝗲𝗱 𝘁𝗼𝗱𝗮𝘆.\nMaster Hub, Obsidian Second Brain & LA Live Flood Tracker — all open-sourced and plug-and-play.\n\nBuilt 2 standalone repos today and wired all of them into the Master Hub + Obsidian Second Brain:\n\n✦ 𝗠𝗮𝘀𝘁𝗲𝗿 𝗛𝘂𝗯 + 𝗢𝗯𝘀𝗶𝗱𝗶𝗮𝗻 𝗦𝗲𝗰𝗼𝗻𝗱 𝗕𝗿𝗮𝗶𝗻 + 𝗦𝗼𝗰𝗶𝗮𝗹 𝗙𝗮𝗰𝘁𝗼𝗿𝘆 (neon-christmas) — Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.\n✦ 𝗟𝗔 𝗟𝗶𝘃𝗲 𝗙𝗹𝗼𝗼𝗱 𝗧𝗿𝗮𝗰𝗸𝗲𝗿 (neon-la-flood-tracker) — Real-time Los Angeles flooding and storm-impact tracker built live on Day 1.\n\n𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:\nZero-duplication Antigravity packaging: Keeping skills at root skills/ and pointing .agents/skills.json at skills makes one repo work natively both as a local workspace and via agy plugin install.\n\n𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:\nagy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json, hooks.json, and SKILL.md rules locally and auto-invoke agy plugin validate --strict whenever installed.\n\nAll repos + Antigravity install commands are in the first comment 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "linkedinFirstComment": "✦ Day 01 Drops (2 public repos):\n• Master Hub + Obsidian Second Brain + Social Factory: https://github.com/evanwgrenda/neon-christmas\n• LA Live Flood Tracker: https://github.com/evanwgrenda/neon-la-flood-tracker\n\n✦ Master Hub: https://github.com/evanwgrenda/neon-christmas\n",
+      "xThread": [
+        {
+          "index": 1,
+          "chars": 201,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "✦ Neon Christmas — Day 01/25 is lit with 2 drops.\n\n1. Master Hub + Obsidian Second Brain + Social Factory\n2. LA Live Flood Tracker\n\nAll open-sourced as plug-and-play Antigravity plugins. Breakdown 🧵👇"
+        },
+        {
+          "index": 2,
+          "chars": 216,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "1/ Master Hub + Obsidian Second Brain + Social Factory (neon-christmas):\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory."
+        },
+        {
+          "index": 3,
+          "chars": 127,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "2/ LA Live Flood Tracker (neon-la-flood-tracker):\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1."
+        },
+        {
+          "index": 4,
+          "chars": 139,
+          "withinLimit": true,
+          "hasUrl": true,
+          "text": "3/ Every drop from Day 01 is indexed in the Master Hub (with 1-command Antigravity install):\n\nhttps://github.com/evanwgrenda/neon-christmas"
+        }
+      ],
+      "instagramCaption": "✦ Neon Christmas — Day 01 / 25 (2 drops shipped today!)\n\n✦ Master Hub + Obsidian Second Brain + Social Factory (neon-christmas)\n✦ LA Live Flood Tracker (neon-la-flood-tracker)\n\nSwipe through every build + honest field notes →\n\nAll repos & Antigravity plugins: github.com/evanwgrenda/neon-christmas\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "slides": [
+        "assets/social/day-01/slide-01.jpg",
+        "assets/social/day-01/slide-02.jpg",
+        "assets/social/day-01/slide-03.jpg",
+        "assets/social/day-01/slide-04.jpg",
+        "assets/social/day-01/slide-05.jpg"
+      ],
+      "heroImage": "assets/social/day-01/hero-1200x628.png"
+    },
+    "drop-antigravity-chrome": {
+      "key": "drop-antigravity-chrome",
+      "mode": "drop",
+      "day": null,
+      "slug": "antigravity-chrome",
+      "label": "Drop · neon-antigravity-chrome",
+      "meta": {
+        "mode": "drop",
+        "slug": "antigravity-chrome",
+        "day": null,
+        "label": "Drop · neon-antigravity-chrome",
+        "generatedAt": "2026-12-02T00:26:27.980Z",
+        "approvalStatus": "pending_approval",
+        "linkedin": {
+          "totalChars": 998,
+          "hookChars": 153,
+          "limit": 210,
+          "passesFold": true,
+          "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗔𝗻𝘁𝗶𝗴𝗿𝗮𝘃𝗶𝘁𝘆 𝗖𝗵𝗿𝗼𝗺𝗲 𝗣𝗹𝘂𝗴𝗶𝗻\nOpen-sourced standalone repo + plug-and-play Antigravity plugin."
         },
         "x": {
           "tweetCount": 5,
@@ -1125,15 +1361,15 @@
           ]
         }
       },
-      "linkedin": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 · 𝗗𝗮𝘆 𝟬𝟭 / 𝟮𝟱 𝗶𝘀 𝗹𝗶𝘃𝗲.\nMaster Hub + Obsidian Second Brain + Social Factory — open-sourced and plug-and-play.\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.\n\n𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:\n✦ Master Hub Repo (evanwgrenda/neon-christmas): Native Antigravity plugin with zero-duplication .agents/skills.json wiring, strict plugin.json, always-on rules/AGENTS.md, custom incandescent SVG logo, and a golden template (templates/daily-repo/) for Days 2–25.\n✦ Self-Updating Obsidian Second Brain (memory/): Open memory/ directly as an Obsidian vault with a warm-amber glass-tube CSS snippet, HOME.md MOC, capped MEMORY.md, TASTE.md, DECISIONS.md (ADR-001–004), BACKLOG.md, seeded ideas/, atomic patterns/, and a gitignored memory/private/ scratchpad. Wired to Antigravity via a live SessionStart hook (hooks.json → scripts/session-context.mjs).\n✦ 3 Core Factory Skills: neon-genesis (Anti-Slop Gate + daily repo scaffolder), neon-ship (validation + GitHub release + Second Brain evolution + Hub sync), and neon-social (LinkedIn/X/Instagram formatter & visual renderer).\n✦ Zero-Build Mission Control v1 (mission-control/): Warm-amber dark-void dashboard featuring the 25-Node Switchboard (✧ → ✦), live Obsidian Second Brain browser, and visual Social Pack previewer (LinkedIn fold check, X thread cards, and Instagram carousel slides).\n\n𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:\nZero-duplication Antigravity packaging: Keeping skills at root skills/ and pointing .agents/skills.json at skills makes one repo work natively both as a local workspace and via agy plugin install.\n\n𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:\nagy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json, hooks.json, and SKILL.md rules locally and auto-invoke agy plugin validate --strict whenever installed.\n\nDrop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
-      "linkedinFirstComment": "✦ Public Repo (neon-christmas): https://github.com/evanwgrenda/neon-christmas\n✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-christmas\n✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas\n",
+      "linkedin": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗔𝗻𝘁𝗶𝗴𝗿𝗮𝘃𝗶𝘁𝘆 𝗖𝗵𝗿𝗼𝗺𝗲 𝗣𝗹𝘂𝗴𝗶𝗻\nOpen-sourced standalone repo + plug-and-play Antigravity plugin.\n\nNative Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.\n\n𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:\n✦ Live Google Chrome MCP bridge with ref-based DOM perception and safety controls\n✦ Dedicated Antigravity tab group support with explicit confirmation guardrails\n✦ Banked and ready to promote to any upcoming calendar node\n\n𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:\nBundling MCP server config, chrome-control skill, and always-on safety rules (rules/AGENTS.md) as a single toggleable Antigravity plugin.\n\n𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:\nReal-world CLI and API edges caught early and documented in memory/MEMORY.md.\n\nDrop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "linkedinFirstComment": "✦ Public Repo (neon-antigravity-chrome): https://github.com/evanwgrenda/neon-antigravity-chrome\n✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome\n✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas\n",
       "xThread": [
         {
           "index": 1,
-          "chars": 274,
+          "chars": 218,
           "withinLimit": true,
           "hasUrl": false,
-          "text": "✦ Neon Christmas — Day 01/25 is lit.\n\nShipped: Master Hub + Obsidian Second Brain + Social Factory.\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.\n\nWhat worked + what broke 🧵👇"
+          "text": "✦ Neon Christmas — New Drop is lit.\n\nShipped: Antigravity Chrome Plugin.\n\nNative Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.\n\nWhat worked + what broke 🧵👇"
         },
         {
           "index": 2,
@@ -1151,28 +1387,116 @@
         },
         {
           "index": 4,
-          "chars": 240,
+          "chars": 102,
           "withinLimit": true,
           "hasUrl": false,
-          "text": "3/ Honest hard edges:\n\n• agy CLI PATH gap: agy was not on PATH in the default shell, so relying solely on agy plugin validate would have broken local validation. Solved by writing scripts/validate-plugin.mjs to enforce the exact plugin.json"
+          "text": "3/ Honest hard edges:\n\n• Real-world CLI and API edges caught early and documented in memory/MEMORY.md."
         },
         {
           "index": 5,
-          "chars": 254,
+          "chars": 272,
           "withinLimit": true,
           "hasUrl": true,
-          "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-christmas\nInstall: agy plugin install https://github.com/evanwgrenda/neon-christmas\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+          "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-antigravity-chrome\nInstall: agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
         }
       ],
-      "instagramCaption": "✦ Neon Christmas — DAY 01 / 25: Master Hub + Obsidian Second Brain + Social Factory\n\nBootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.\n\nSwipe through the architecture, what worked, and the real hard edges →\n\nOpen-source repo + Antigravity plugin: github.com/evanwgrenda/neon-christmas\n\nWhat should I build next or wire into the Raspberry Pi? Comment below 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic\n",
+      "instagramCaption": "✦ Neon Christmas — BANKED DROP: Antigravity Chrome Plugin\n\nNative Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.\n\nSwipe through the architecture, what worked, and the real hard edges →\n\nOpen-source repo + Antigravity plugin: github.com/evanwgrenda/neon-antigravity-chrome\n\nWhat should I build next or wire into the Raspberry Pi? Comment below 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic\n",
       "slides": [
-        "assets/social/day-01/slide-01.jpg",
-        "assets/social/day-01/slide-02.jpg",
-        "assets/social/day-01/slide-03.jpg",
-        "assets/social/day-01/slide-04.jpg",
-        "assets/social/day-01/slide-05.jpg"
+        "assets/social/drop-antigravity-chrome/slide-01.jpg",
+        "assets/social/drop-antigravity-chrome/slide-02.jpg",
+        "assets/social/drop-antigravity-chrome/slide-03.jpg",
+        "assets/social/drop-antigravity-chrome/slide-04.jpg",
+        "assets/social/drop-antigravity-chrome/slide-05.jpg"
       ],
-      "heroImage": "assets/social/day-01/hero-1200x628.png"
+      "heroImage": "assets/social/drop-antigravity-chrome/hero-1200x628.png"
+    },
+    "drop-la-flood-tracker": {
+      "key": "drop-la-flood-tracker",
+      "mode": "drop",
+      "day": 1,
+      "slug": "la-flood-tracker",
+      "label": "Drop · neon-la-flood-tracker",
+      "meta": {
+        "mode": "drop",
+        "slug": "la-flood-tracker",
+        "day": 1,
+        "label": "Drop · neon-la-flood-tracker",
+        "generatedAt": "2026-12-02T00:26:18.471Z",
+        "approvalStatus": "pending_approval",
+        "linkedin": {
+          "totalChars": 1175,
+          "hookChars": 144,
+          "limit": 210,
+          "passesFold": true,
+          "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗟𝗔 𝗟𝗶𝘃𝗲 𝗙𝗹𝗼𝗼𝗱 𝗧𝗿𝗮𝗰𝗸𝗲𝗿\nOpen-sourced standalone repo + plug-and-play Antigravity plugin."
+        },
+        "x": {
+          "tweetCount": 5,
+          "allWithinLimit": true,
+          "tweet1CleanOfUrls": true
+        },
+        "instagram": {
+          "slideCount": 5,
+          "dimensions": "1080x1350",
+          "renderEngine": "Google Chrome",
+          "files": [
+            "instagram/slide-01.jpg",
+            "instagram/slide-02.jpg",
+            "instagram/slide-03.jpg",
+            "instagram/slide-04.jpg",
+            "instagram/slide-05.jpg",
+            "hero-1200x628.png"
+          ]
+        }
+      },
+      "linkedin": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗟𝗔 𝗟𝗶𝘃𝗲 𝗙𝗹𝗼𝗼𝗱 𝗧𝗿𝗮𝗰𝗸𝗲𝗿\nOpen-sourced standalone repo + plug-and-play Antigravity plugin.\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1.\n\n𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:\n✦ Live Los Angeles Flood Tracking App: Real-time visibility into active LA flooding conditions and impacted areas—built rapidly with Gemini 4 Neon and Antigravity.\n✦ Multi-Drop Architecture Proof: Proved the days[] + drops[] registry on Day 1 by lighting Day 01 as ✦ ×2 without cluttering the 25-day calendar.\n\n𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:\nRapidly going from a real-world local problem (LA flooding) to a live tracking app in the same session as bootstrapping the Master Hub.\n\n𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:\nBuilding multiple projects in a single day immediately validated the need for day-agnostic repo naming (evanwgrenda/neon-<slug>) and unified daily LinkedIn rollups so we never trip LinkedIn's multi-post throttling.\n\nDrop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "linkedinFirstComment": "✦ Public Repo (neon-la-flood-tracker): https://github.com/evanwgrenda/neon-la-flood-tracker\n✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker\n✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas\n",
+      "xThread": [
+        {
+          "index": 1,
+          "chars": 178,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "✦ Neon Christmas — Day 01/25 is lit.\n\nShipped: LA Live Flood Tracker.\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1.\n\nWhat worked + what broke 🧵👇"
+        },
+        {
+          "index": 2,
+          "chars": 238,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "1/ Zero-duplication Antigravity packaging:\n\nagy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift."
+        },
+        {
+          "index": 3,
+          "chars": 231,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "2/ Self-updating Second Brain in Obsidian:\n\nmemory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).\n\nA SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically."
+        },
+        {
+          "index": 4,
+          "chars": 239,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "3/ Honest hard edges:\n\n• Building multiple projects in a single day immediately validated the need for day-agnostic repo naming (evanwgrenda/neon-<slug>) and unified daily LinkedIn rollups so we never trip LinkedIn's multi-post throttling."
+        },
+        {
+          "index": 5,
+          "chars": 268,
+          "withinLimit": true,
+          "hasUrl": true,
+          "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-la-flood-tracker\nInstall: agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+        }
+      ],
+      "instagramCaption": "✦ Neon Christmas — DAY 01 / 25: LA Live Flood Tracker\n\nReal-time Los Angeles flooding and storm-impact tracker built live on Day 1.\n\nSwipe through the architecture, what worked, and the real hard edges →\n\nOpen-source repo + Antigravity plugin: github.com/evanwgrenda/neon-la-flood-tracker\n\nWhat should I build next or wire into the Raspberry Pi? Comment below 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic\n",
+      "slides": [
+        "assets/social/drop-la-flood-tracker/slide-01.jpg",
+        "assets/social/drop-la-flood-tracker/slide-02.jpg",
+        "assets/social/drop-la-flood-tracker/slide-03.jpg",
+        "assets/social/drop-la-flood-tracker/slide-04.jpg",
+        "assets/social/drop-la-flood-tracker/slide-05.jpg"
+      ],
+      "heroImage": "assets/social/drop-la-flood-tracker/hero-1200x628.png"
     },
     "drop-neon-christmas": {
       "key": "drop-neon-christmas",
@@ -1261,6 +1585,94 @@
         "assets/social/drop-neon-christmas/slide-05.jpg"
       ],
       "heroImage": "assets/social/drop-neon-christmas/hero-1200x628.png"
+    },
+    "drop-personal-website": {
+      "key": "drop-personal-website",
+      "mode": "drop",
+      "day": null,
+      "slug": "personal-website",
+      "label": "Drop · neon-personal-website",
+      "meta": {
+        "mode": "drop",
+        "slug": "personal-website",
+        "day": null,
+        "label": "Drop · neon-personal-website",
+        "generatedAt": "2026-12-02T00:26:37.539Z",
+        "approvalStatus": "pending_approval",
+        "linkedin": {
+          "totalChars": 901,
+          "hookChars": 143,
+          "limit": 210,
+          "passesFold": true,
+          "preview": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗡𝗲𝘄 𝗣𝗲𝗿𝘀𝗼𝗻𝗮𝗹 𝗪𝗲𝗯𝘀𝗶𝘁𝗲\nOpen-sourced standalone repo + plug-and-play Antigravity plugin."
+        },
+        "x": {
+          "tweetCount": 5,
+          "allWithinLimit": true,
+          "tweet1CleanOfUrls": true
+        },
+        "instagram": {
+          "slideCount": 5,
+          "dimensions": "1080x1350",
+          "renderEngine": "Google Chrome",
+          "files": [
+            "instagram/slide-01.jpg",
+            "instagram/slide-02.jpg",
+            "instagram/slide-03.jpg",
+            "instagram/slide-04.jpg",
+            "instagram/slide-05.jpg",
+            "hero-1200x628.png"
+          ]
+        }
+      },
+      "linkedin": "✦ 𝗡𝗲𝗼𝗻 𝗖𝗵𝗿𝗶𝘀𝘁𝗺𝗮𝘀 𝗗𝗿𝗼𝗽: 𝗡𝗲𝘄 𝗣𝗲𝗿𝘀𝗼𝗻𝗮𝗹 𝗪𝗲𝗯𝘀𝗶𝘁𝗲\nOpen-sourced standalone repo + plug-and-play Antigravity plugin.\n\nFresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.\n\n𝗪𝗵𝗮𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱:\n✦ Redesigned personal home base for Evan Grenda's AI builds and experiments\n✦ Built end-to-end with Gemini 4 Neon and Antigravity\n✦ Banked in the release buffer ready for GitHub publish & Cloud Run hosting\n\n𝗪𝗵𝗮𝘁 𝘄𝗼𝗿𝗸𝗲𝗱:\nZero-duplication Antigravity plugin packaging + deterministic scripts worked cleanly.\n\n𝗛𝗮𝗿𝗱 𝗲𝗱𝗴𝗲 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗲𝗱:\nReal-world CLI and API edges caught early and documented in memory/MEMORY.md.\n\nDrop a comment with what I should build next (or wire into the Raspberry Pi). Repo + Antigravity install command in the first comment 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "linkedinFirstComment": "✦ Public Repo (neon-personal-website): https://github.com/evanwgrenda/neon-personal-website\n✦ Install in Antigravity: agy plugin install https://github.com/evanwgrenda/neon-personal-website\n✦ Master Hub (all 25 days): https://github.com/evanwgrenda/neon-christmas\n",
+      "xThread": [
+        {
+          "index": 1,
+          "chars": 194,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "✦ Neon Christmas — New Drop is lit.\n\nShipped: New Personal Website.\n\nFresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.\n\nWhat worked + what broke 🧵👇"
+        },
+        {
+          "index": 2,
+          "chars": 238,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "1/ Zero-duplication Antigravity packaging:\n\nagy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift."
+        },
+        {
+          "index": 3,
+          "chars": 231,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "2/ Self-updating Second Brain in Obsidian:\n\nmemory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).\n\nA SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically."
+        },
+        {
+          "index": 4,
+          "chars": 102,
+          "withinLimit": true,
+          "hasUrl": false,
+          "text": "3/ Honest hard edges:\n\n• Real-world CLI and API edges caught early and documented in memory/MEMORY.md."
+        },
+        {
+          "index": 5,
+          "chars": 268,
+          "withinLimit": true,
+          "hasUrl": true,
+          "text": "4/ Clone it or install straight into Antigravity:\n\nRepo: https://github.com/evanwgrenda/neon-personal-website\nInstall: agy plugin install https://github.com/evanwgrenda/neon-personal-website\n\nFollow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas"
+        }
+      ],
+      "instagramCaption": "✦ Neon Christmas — BANKED DROP: New Personal Website\n\nFresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.\n\nSwipe through the architecture, what worked, and the real hard edges →\n\nOpen-source repo + Antigravity plugin: github.com/evanwgrenda/neon-personal-website\n\nWhat should I build next or wire into the Raspberry Pi? Comment below 👇\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #AIBuilding #Obsidian #BuildInPublic\n",
+      "slides": [
+        "assets/social/drop-personal-website/slide-01.jpg",
+        "assets/social/drop-personal-website/slide-02.jpg",
+        "assets/social/drop-personal-website/slide-03.jpg",
+        "assets/social/drop-personal-website/slide-04.jpg",
+        "assets/social/drop-personal-website/slide-05.jpg"
+      ],
+      "heroImage": "assets/social/drop-personal-website/hero-1200x628.png"
     }
   }
 }

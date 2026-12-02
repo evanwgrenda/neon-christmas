@@ -1,0 +1,41 @@
+[1/5] (218/280)
+✦ Neon Christmas — New Drop is lit.
+
+Shipped: Antigravity Chrome Plugin.
+
+Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+
+What worked + what broke 🧵👇
+
+---
+
+[2/5] (238/280)
+1/ Zero-duplication Antigravity packaging:
+
+agy plugin install <url> reads root plugin.json + skills/ + hooks.json. Pointing .agents/skills.json at ./skills means local clones and remote installs load the exact same files with zero drift.
+
+---
+
+[3/5] (231/280)
+2/ Self-updating Second Brain in Obsidian:
+
+memory/ IS a public Obsidian vault (warm-amber CSS snippet + gitignored memory/private/).
+
+A SessionStart hook injects distilled MEMORY.md & TASTE.md into every new session automatically.
+
+---
+
+[4/5] (102/280)
+3/ Honest hard edges:
+
+• Real-world CLI and API edges caught early and documented in memory/MEMORY.md.
+
+---
+
+[5/5] (272/280)
+4/ Clone it or install straight into Antigravity:
+
+Repo: https://github.com/evanwgrenda/neon-antigravity-chrome
+Install: agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome
+
+Follow the 25-day factory hub: https://github.com/evanwgrenda/neon-christmas
