@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T22:37:16.110Z",
+  "generatedAt": "2026-12-03T23:04:20.862Z",
   "stats": {
     "litDaysCount": 3,
     "totalDays": 25,
     "percent": 12,
     "shippedDropsCount": 6,
     "buildingDropsCount": 0,
-    "bankedDropsCount": 0,
-    "vaultNotesCount": 20,
+    "bankedDropsCount": 1,
+    "vaultNotesCount": 21,
     "memoryLines": 47,
     "socialPacksCount": 6
   },
@@ -17,7 +17,7 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-03T14:25:00-08:00",
+    "updatedAt": "2026-12-03T23:04:20.566Z",
     "days": [
       {
         "day": 1,
@@ -794,6 +794,31 @@
           "x": "",
           "instagram": ""
         }
+      },
+      {
+        "id": "optimize",
+        "slug": "optimize",
+        "day": null,
+        "featured": false,
+        "status": "banked",
+        "category": "factory-organ",
+        "title": "Neon Optimize (Guided App Optimization Loop)",
+        "tagline": "Interview-driven app optimization skill: inspects your repo, locks exact benchmarks & regression gates, and runs a baseline -> edit -> measure -> keep/revert loop (solo, /goal, or /swarm).",
+        "repoName": "neon-optimize",
+        "repoUrl": "https://github.com/evanwgrenda/neon-optimize",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-optimize",
+        "shipLog": "memory/ship-logs/drop-optimize.md",
+        "shippedAt": "",
+        "highlights": [
+          "Silent repo recon (detect-stack.mjs) auto-detects stack, test/build scripts, bundle dirs, and benchmark tools before interviewing",
+          "Deterministic bench-runner.mjs enforces multi-run median/p95/CV% noise guards, regression test gates, and --auto-revert",
+          "Emits baseline-locked Solo, /goal, and parallel /swarm optimization workflows with .neon-optimize/REPORT.md ledgers"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
       }
     ]
   },
@@ -1295,6 +1320,37 @@
       "lines": 36,
       "words": 303,
       "body": "# ◐ Banked Drop — Antigravity Chrome Plugin\n\n- **Status:** `banked` (published to GitHub Dec 2, 2026 — held in the Banked Release Buffer ready to promote to any upcoming day via `npm run assign -- --slug antigravity-chrome --day <N> --ship`)\n- **Public Repo:** `https://github.com/evanwgrenda/neon-antigravity-chrome`\n- **Category:** Factory Organ\n- **Related:** [[MEMORY]] · [[TASTE]] · [[DECISIONS]]\n\n## What Shipped\n- **Zero-Dependency Multi-Session Bridge & MCP Server:** Pure Node.js ESM (`>=20`) singleton bridge daemon (`~/.antigravity-chrome/bridge.sock`, `0600`) + pure-Node RFC 6455 loopback WebSocket server (`127.0.0.1:18792`) with strict `chrome-extension://[a-p]{32}` origin checks, 256-bit constant-time token auth, `TCP_NODELAY`, and linear-time chunked NDJSON framing (`server/ndjson.mjs`).\n- **29-Tool MV3 Chrome Extension:** Controls your live, logged-in Google Chrome window with recursive open Shadow DOM & `all_frames: true` iframe refs (`f<frameId>_ref_<N>`), `chrome_batch` (1–20 steps in 1 round-trip), Set-of-Mark `annotate: true` & element-cropped `ref` screenshots, `chrome_upload_file`, `chrome_downloads`, `chrome_drag`, `chrome_handle_dialog`, `chrome_emulate`, text/JSON `chrome_read_network({ includeBody: true })`, standalone XSS-escaped HTML **Session Replay** (`chrome_session_replay`), and `chrome_history_search` / `chrome_bookmarks_search`.\n- **Safety UX & Fork-Ready Packaging:** Shadow DOM active-control border with Pause/Stop pill, dark/light Side Panel & Popup dashboard, domain blocklist, sensitive-action confirmations, 45/45 passing tests, and `skills/setup-antigravity-chrome/SKILL.md` guided setup interviewer.\n\n## What Worked Cleanly\n- **Benchmark-driven profiling:** Profiling a 2 MiB screenshot revealed an O(n²) NDJSON rescan (~700ms → ~196ms after switching to `Buffer.indexOf(0x0a)` chunk scanning); direct `chrome.tabs.sendMessage` without pre-flight `cs_ping` cut healthy-tab IPC from 3 hops to 1; `chrome_batch` delivered an 8x–10x speedup over sequential calls.\n- **Native Antigravity plugin packaging:** Zero-duplication root `plugin.json`, `.agents/skills.json`, `skills/`, and `rules/AGENTS.md` passed `validate-plugin.mjs` cleanly alongside 45/45 `node:test` suites.\n\n## Hard & Soft Edges\n- **Chrome unpacked reload:** Adding MV3 permissions (`webNavigation`, `downloads`, `history`, `bookmarks`, `all_frames: true`) requires a one-click Reload in `chrome://extensions`.\n- **On-demand bridge daemon:** Auto-starts on the first `chrome_*` MCP call and shuts down after 10 minutes idle, so Chrome's extension console logs harmless `ERR_CONNECTION_REFUSED` while idle."
+    },
+    {
+      "id": "ship-logs/drop-optimize",
+      "path": "memory/ship-logs/drop-optimize.md",
+      "folder": "ship-logs",
+      "title": "Neon Optimize (Guided App Optimization Loop)",
+      "meta": {
+        "type": "ship-log",
+        "day": "null",
+        "date": "2026-12-03",
+        "slug": "optimize",
+        "title": "Neon Optimize (Guided App Optimization Loop)",
+        "repo": "https://github.com/evanwgrenda/neon-optimize",
+        "status": "banked",
+        "tags": [
+          "ship-log",
+          "banked",
+          "factory-organ",
+          "optimization",
+          "benchmark",
+          "skill"
+        ]
+      },
+      "wikilinks": [
+        "MEMORY",
+        "TASTE",
+        "DECISIONS"
+      ],
+      "lines": 39,
+      "words": 377,
+      "body": "# ◐ Banked Drop — Neon Optimize (Guided App Optimization Loop)\n\n- **Status:** `banked` (published to GitHub Dec 3, 2026 — held in the Banked Release Buffer ready to promote to any upcoming day via `npm run assign -- --slug optimize --day <N> --ship`)\n- **Public Repo:** `https://github.com/evanwgrenda/neon-optimize`\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-optimize`\n- **Category:** Factory Organ\n- **Related:** [[MEMORY]] · [[TASTE]] · [[DECISIONS]]\n\n## What Shipped\n- **Adaptive Optimization Interviewer Skill (`skills/optimize-app/SKILL.md`):** Runs silent repo recon first, then interviews the user in 4–6 tailored questions to lock the exact optimization target (`latency`, `throughput`, `build-time`, `bundle-size`, `cost`, `core-web-vitals`, `memory`), exact benchmark command, regression & visual check gate, hard boundaries, stop goal, and execution mode (**Solo Loop**, **`/goal`**, or **`/swarm`**).\n- **Zero-Dependency Stack Recon (`detect-stack.mjs`):** Auto-detects git state, languages, frameworks (Next.js, Vite, React, Python/FastAPI, Go, Rust, Docker), build/test/typecheck scripts, bundle dirs (`.next/static`, `dist`), and installed CLI benchmark tools (`hyperfine`, `autocannon`, `lighthouse`, `curl`, `docker`) before asking a single question.\n- **Deterministic Keep-or-Revert Harness (`bench-runner.mjs`):** Refuses to optimize over failing tests, executes warmup + `N` measured runs (`median`, `p95`, `stdev`, `CV%` noise floor), supports 5 built-in extractors (`wall-ms`, `regex:`, `json:`, `bytes:`, `gzip-bytes:` via native `node:zlib`), enforces `--auto-revert` on regressions/test failures/noise, and logs every experiment to `.neon-optimize/REPORT.md` (hidden from git via `.git/info/exclude`).\n- **Playbooks & Fork-Ready Team Setup:** Progressive-disclosure `targets-playbook.md` and `execution-modes.md` (with sequential merge-and-rebenchmark discipline for `/swarm` to avoid CPU contention), plus `skills/setup-optimize/SKILL.md` for team forks.\n\n## What Worked Cleanly\n- **Testing recon on real repos caught real edge cases:** Running `detect-stack.mjs` against `personal-website` and `neon-live-avatar` caught sub-directory `public/index.html` web-app detection and a `curl %{time_total}` seconds-vs-ms label mismatch before shipping.\n- **Deterministic E2E verification:** Verified the full `init -> baseline -> KEEP (+30%) -> REVERT (regression + auto-revert) -> REVERT (broken test gate + auto-revert) -> REPORT.md` lifecycle in an isolated git repo with zero npm dependencies.\n\n## Hard & Soft Edges\n- **Parallel `/swarm` benchmark contention:** Workers can code and run unit tests in parallel across isolated `workspace: \"share\"` worktrees, but final wall-clock/CPU benchmark scoring must run **sequentially** on the coordinator so competing processes never poison baseline comparisons.\n- **Noisy external dependencies:** Benchmarks hitting live third-party APIs inflate `CV%` variance; `bench-runner.mjs` flags `CV > 5%` at baseline so users pin fixtures or mock external network calls before iterating."
     },
     {
       "id": "ship-logs/drop-personal-website",

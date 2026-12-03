@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-03T14:25:00-08:00",
+  "updatedAt": "2026-12-03T23:04:20.566Z",
   "days": [
     {
       "day": 1,
@@ -776,6 +776,31 @@
       "shipLog": "",
       "shippedAt": "",
       "highlights": [],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "optimize",
+      "slug": "optimize",
+      "day": null,
+      "featured": false,
+      "status": "banked",
+      "category": "factory-organ",
+      "title": "Neon Optimize (Guided App Optimization Loop)",
+      "tagline": "Interview-driven app optimization skill: inspects your repo, locks exact benchmarks & regression gates, and runs a baseline -> edit -> measure -> keep/revert loop (solo, /goal, or /swarm).",
+      "repoName": "neon-optimize",
+      "repoUrl": "https://github.com/evanwgrenda/neon-optimize",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-optimize",
+      "shipLog": "memory/ship-logs/drop-optimize.md",
+      "shippedAt": "",
+      "highlights": [
+        "Silent repo recon (detect-stack.mjs) auto-detects stack, test/build scripts, bundle dirs, and benchmark tools before interviewing",
+        "Deterministic bench-runner.mjs enforces multi-run median/p95/CV% noise guards, regression test gates, and --auto-revert",
+        "Emits baseline-locked Solo, /goal, and parallel /swarm optimization workflows with .neon-optimize/REPORT.md ledgers"
+      ],
       "posts": {
         "linkedin": "",
         "x": "",

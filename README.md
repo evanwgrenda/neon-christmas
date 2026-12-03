@@ -35,7 +35,7 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 > `✦` Lit / Shipped · `◐` Building · `✧` Unlit / Queued *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `3 / 25` days lit (12%) · `6` drops shipped · `0` banked
+**Progress:** `3 / 25` days lit (12%) · `6` drops shipped · `1` banked
 
 | Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
 | :---: | :---: | :--- | :--- | :--- |
@@ -64,6 +64,10 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 | 23 | `✧ UNLIT` | Endurance Trial II: Self-Red-Teamed Ship | Act IV | — |
 | 24 | `✧ UNLIT` | Christmas Eve Full Autonomy Rehearsal | Act IV | — |
 | 25 | `✧ UNLIT` | Autonomous Christmas Drop + create-neon-studio | Act IV | — |
+
+### ◐ Banked Release Buffer (1 Ready)
+
+- **Neon Optimize (Guided App Optimization Loop)** (`neon-optimize`) — Interview-driven app optimization skill: inspects your repo, locks exact benchmarks & regression gates, and runs a baseline -> edit -> measure -> keep/revert loop (solo, /goal, or /swarm).
 <!-- NEON_SWITCHBOARD_END -->
 
 ---
