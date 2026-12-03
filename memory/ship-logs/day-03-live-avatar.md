@@ -2,7 +2,7 @@
 type: ship-log
 day: 3
 drop: live-avatar
-repo: neon-live-avatar
+repo: evanwgrenda/neon-live-avatar
 status: shipped
 shipped_at: 2026-12-03
 live_url: https://avatar.grenda.ai
@@ -17,6 +17,8 @@ tags:
 # ✦ Day 03 — Neon Live Avatar (`neon-live-avatar`)
 
 - **Live App:** https://avatar.grenda.ai
+- **Repo:** https://github.com/evanwgrenda/neon-live-avatar
+- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-live-avatar`
 - **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`)
 
 ## What Shipped

@@ -39,9 +39,9 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 
 | Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
 | :---: | :---: | :--- | :--- | :--- |
-| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
+| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) · [Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
 | 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder (grenda.ai)** + **Antigravity Chrome Plugin** | Act I | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
-| 03 | `✦ LIVE ×2` | **GCP Secret Manager (Zero-Touch API Keys)** + **Neon Live Avatar (avatar.grenda.ai)** | Act I | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md) |
+| 03 | `✦ LIVE ×2` | **GCP Secret Manager (Zero-Touch API Keys)** + **Neon Live Avatar (avatar.grenda.ai)** | Act I | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md) |
 | 04 | `✧ UNLIT` | Neon Mirror | Act I | — |
 | 05 | `✧ UNLIT` | Neon Bouncer | Act I | — |
 | 06 | `✧ UNLIT` | Second Brain Context Router | Act I | — |

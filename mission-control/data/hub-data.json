@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:26:31.915Z",
+  "generatedAt": "2026-12-03T22:37:16.110Z",
   "stats": {
     "litDaysCount": 3,
     "totalDays": 25,
@@ -375,8 +375,8 @@
         "title": "Neon Live Avatar (avatar.grenda.ai)",
         "tagline": "Real-time interactive talking-head avatar powered by Gemini 4 Live API & Anam.ai audio passthrough, grounded dynamically in portfolio data.",
         "repoName": "neon-live-avatar",
-        "repoUrl": "",
-        "installCmd": "",
+        "repoUrl": "https://github.com/evanwgrenda/neon-live-avatar",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-live-avatar",
         "shipLog": "memory/ship-logs/day-03-live-avatar.md",
         "shippedAt": "2026-12-03",
         "highlights": [
@@ -401,8 +401,8 @@
         "title": "LA Rain — Live Weather & Flood Observatory",
         "tagline": "Live 3D Greater Los Angeles atmospheric & flood observatory: 1 km NOAA MRMS radar, 7-day accumulation, HRRR 18-hour forecast, burn-scar debris-flow screening, river gauges, and road flooding.",
         "repoName": "neon-la-flood-tracker",
-        "repoUrl": "",
-        "installCmd": "",
+        "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
         "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
         "shippedAt": "2026-12-01",
         "highlights": [
@@ -1249,7 +1249,7 @@
         "type": "ship-log",
         "day": "3",
         "drop": "live-avatar",
-        "repo": "neon-live-avatar",
+        "repo": "evanwgrenda/neon-live-avatar",
         "status": "shipped",
         "shipped_at": "2026-12-03",
         "live_url": "https://avatar.grenda.ai",
@@ -1262,9 +1262,9 @@
         ]
       },
       "wikilinks": [],
-      "lines": 27,
-      "words": 106,
-      "body": "# ✦ Day 03 — Neon Live Avatar (`neon-live-avatar`)\n\n- **Live App:** https://avatar.grenda.ai\n- **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`)\n\n## What Shipped\n- **Real-Time Interactive Talking-Head Avatar** powered by the **Gemini 4 Live API** (`gemini-4-live`) and Anam.ai audio passthrough, rendered live from a real headshot photograph.\n- **Bidirectional PCM Audio + Natural Barge-In:** Streams 16 kHz Int16 PCM microphone input over WebSockets with server-side VAD (`START_OF_ACTIVITY_INTERRUPTS`), browser AEC/NS/AGC, and instant 24 kHz playback buffer flush on interruption.\n- **Dynamic Knowledge Grounding:** Parses `KNOWLEDGE_BASE_PATH` dynamically with strict first-person grounding and polite out-of-scope deflection.\n- **Zero-Touch Secrets:** Loads `GEMINI_API_KEY` automatically via GCP Secret Manager fallback (`neon-gcp-secret-manager`)."
+      "lines": 29,
+      "words": 115,
+      "body": "# ✦ Day 03 — Neon Live Avatar (`neon-live-avatar`)\n\n- **Live App:** https://avatar.grenda.ai\n- **Repo:** https://github.com/evanwgrenda/neon-live-avatar\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-live-avatar`\n- **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`)\n\n## What Shipped\n- **Real-Time Interactive Talking-Head Avatar** powered by the **Gemini 4 Live API** (`gemini-4-live`) and Anam.ai audio passthrough, rendered live from a real headshot photograph.\n- **Bidirectional PCM Audio + Natural Barge-In:** Streams 16 kHz Int16 PCM microphone input over WebSockets with server-side VAD (`START_OF_ACTIVITY_INTERRUPTS`), browser AEC/NS/AGC, and instant 24 kHz playback buffer flush on interruption.\n- **Dynamic Knowledge Grounding:** Parses `KNOWLEDGE_BASE_PATH` dynamically with strict first-person grounding and polite out-of-scope deflection.\n- **Zero-Touch Secrets:** Loads `GEMINI_API_KEY` automatically via GCP Secret Manager fallback (`neon-gcp-secret-manager`)."
     },
     {
       "id": "ship-logs/drop-antigravity-chrome",

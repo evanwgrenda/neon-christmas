@@ -362,8 +362,8 @@
       "title": "Neon Live Avatar (avatar.grenda.ai)",
       "tagline": "Real-time interactive talking-head avatar powered by Gemini 4 Live API & Anam.ai audio passthrough, grounded dynamically in portfolio data.",
       "repoName": "neon-live-avatar",
-      "repoUrl": "",
-      "installCmd": "",
+      "repoUrl": "https://github.com/evanwgrenda/neon-live-avatar",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-live-avatar",
       "shipLog": "memory/ship-logs/day-03-live-avatar.md",
       "shippedAt": "2026-12-03",
       "highlights": [
@@ -388,8 +388,8 @@
       "title": "LA Rain — Live Weather & Flood Observatory",
       "tagline": "Live 3D Greater Los Angeles atmospheric & flood observatory: 1 km NOAA MRMS radar, 7-day accumulation, HRRR 18-hour forecast, burn-scar debris-flow screening, river gauges, and road flooding.",
       "repoName": "neon-la-flood-tracker",
-      "repoUrl": "",
-      "installCmd": "",
+      "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
       "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
       "shippedAt": "2026-12-01",
       "highlights": [
