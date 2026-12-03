@@ -68,7 +68,7 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 ### ◐ Banked Release Buffer (2 Ready)
 
 - **New Personal Website** (`neon-personal-website`) — Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.
-- **Antigravity Chrome Plugin** (`neon-antigravity-chrome`) — Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+- **Antigravity Chrome Plugin** (`neon-antigravity-chrome`) — Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.
 <!-- NEON_SWITCHBOARD_END -->
 
 ---

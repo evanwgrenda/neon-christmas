@@ -42,3 +42,4 @@ tags:
 
 ## Hard & Soft Edges Observed
 - *Day 1 (`[[day-01-neon-christmas]]`):* macOS ships `/Applications/Google Chrome.app` and `/usr/bin/sips` out of the box—enabling crisp zero-npm-dependency `1080×1350` Instagram neon slides and `1200×628` hero cards straight from HTML/CSS glass-tube glow templates.
+- *Banked (`[[drop-antigravity-chrome]]`):* For high-throughput local MCP/WebSocket bridges (e.g. multi-MB Retina screenshots), avoid `lineBuf += chunk` O(n²) NDJSON rescans (use `Buffer.indexOf(0x0a)` on incoming chunks + `socket.setNoDelay(true)`), and send `chrome.tabs.sendMessage` directly with lazy `executeScript` fallback instead of pre-flight `cs_ping` round-trips.

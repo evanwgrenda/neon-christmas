@@ -308,16 +308,16 @@
       "status": "banked",
       "category": "factory-organ",
       "title": "Antigravity Chrome Plugin",
-      "tagline": "Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.",
+      "tagline": "Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.",
       "repoName": "neon-antigravity-chrome",
       "repoUrl": "https://github.com/evanwgrenda/neon-antigravity-chrome",
       "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome",
       "shipLog": "memory/ship-logs/drop-antigravity-chrome.md",
       "shippedAt": "",
       "highlights": [
-        "Live Google Chrome MCP bridge with ref-based DOM perception and safety controls",
-        "Dedicated Antigravity tab group support with explicit confirmation guardrails",
-        "Banked and ready to promote to any upcoming calendar node"
+        "29 MCP tools: Shadow DOM & iframe piercing (f<id>_ref_N), Set-of-Mark annotated & element-cropped screenshots, uploads, drag-and-drop, dialogs, mobile emulation, network bodies, HTML session replay, history & bookmarks",
+        "Zero npm dependencies: pure-Node RFC 6455 WebSocket + linear-time NDJSON bridge (1.4ms p50 round-trip, 196ms 2 MiB screenshots, 8x faster chrome_batch)",
+        "Defense-in-depth safety: Shadow DOM Pause/Stop overlay, domain blocklist, sensitive-action confirmations, 256-bit constant-time auth, and fork-ready 60-second setup interviewer"
       ],
       "posts": {
         "linkedin": "",

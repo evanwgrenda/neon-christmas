@@ -1,6 +1,6 @@
 ✦ Neon Christmas — BANKED DROP: Antigravity Chrome Plugin
 
-Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.
 
 Swipe through the architecture, what worked, and the real hard edges →
 

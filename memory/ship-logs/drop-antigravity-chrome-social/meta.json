@@ -3,10 +3,10 @@
   "slug": "antigravity-chrome",
   "day": null,
   "label": "Drop · neon-antigravity-chrome",
-  "generatedAt": "2026-12-02T00:26:27.980Z",
+  "generatedAt": "2026-12-03T03:48:37.637Z",
   "approvalStatus": "pending_approval",
   "linkedin": {
-    "totalChars": 998,
+    "totalChars": 2266,
     "hookChars": 153,
     "limit": 210,
     "passesFold": true,
@@ -20,14 +20,7 @@
   "instagram": {
     "slideCount": 5,
     "dimensions": "1080x1350",
-    "renderEngine": "Google Chrome",
-    "files": [
-      "instagram/slide-01.jpg",
-      "instagram/slide-02.jpg",
-      "instagram/slide-03.jpg",
-      "instagram/slide-04.jpg",
-      "instagram/slide-05.jpg",
-      "hero-1200x628.png"
-    ]
+    "renderEngine": "skipped",
+    "files": []
   }
 }

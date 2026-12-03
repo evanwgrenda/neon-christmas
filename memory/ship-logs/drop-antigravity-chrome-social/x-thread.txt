@@ -1,9 +1,9 @@
-[1/5] (218/280)
+[1/5] (256/280)
 ✦ Neon Christmas — New Drop is lit.
 
 Shipped: Antigravity Chrome Plugin.
 
-Native Antigravity plugin + MCP bridge for inspecting, navigating, and debugging your live Google Chrome browser.
+Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.
 
 What worked + what broke 🧵👇
 
@@ -25,10 +25,10 @@ A SessionStart hook injects distilled MEMORY.md & TASTE.md into every new sessio
 
 ---
 
-[4/5] (102/280)
+[4/5] (188/280)
 3/ Honest hard edges:
 
-• Real-world CLI and API edges caught early and documented in memory/MEMORY.md.
+• Chrome unpacked reload: Adding MV3 permissions (webNavigation, downloads, history, bookmarks, all_frames: true) requires a one-click Reload in chrome://extensions.
 
 ---
 
