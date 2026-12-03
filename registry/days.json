@@ -799,7 +799,7 @@
       "highlights": [
         "Silent repo recon (detect-stack.mjs) auto-detects stack, test/build scripts, bundle dirs, and benchmark tools before interviewing",
         "Deterministic bench-runner.mjs enforces multi-run median/p95/CV% noise guards, regression test gates, and --auto-revert",
-        "Emits baseline-locked Solo, /goal, and parallel /swarm optimization workflows with .neon-optimize/REPORT.md ledgers"
+        "Emits baseline-locked Solo, /goal, and parallel /swarm optimization workflows plus self-contained visual REPORT.html (SVG trajectory chart & before/after bars) and REPORT.md ledgers"
       ],
       "posts": {
         "linkedin": "",
