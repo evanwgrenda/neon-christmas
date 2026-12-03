@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { handleAdminApi, getAdminLocalToken } from './admin-api.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,7 +25,8 @@ const LOCAL_STORE_PATH = path.join(HUB_ROOT, '.tmp', 'telemetry-events.json');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 4321);
 const GCP_PROJECT = process.env.GCP_PROJECT || process.env.GOOGLE_CLOUD_PROJECT || '';
-const IS_CLOUD_RUN = Boolean(process.env.K_SERVICE && GCP_PROJECT);
+const IS_CLOUD_RUN = Boolean(process.env.K_SERVICE);
+const USE_FIRESTORE = Boolean(IS_CLOUD_RUN && GCP_PROJECT);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -112,7 +114,7 @@ function fromFirestoreDoc(doc) {
 }
 
 async function saveEvent(ev) {
-  if (IS_CLOUD_RUN) {
+  if (USE_FIRESTORE) {
     const token = await getGcpAccessToken();
     const url = `https://firestore.googleapis.com/v1/projects/${GCP_PROJECT}/databases/(default)/documents/telemetry_events`;
     const res = await fetch(url, {
@@ -146,7 +148,7 @@ async function saveEvent(ev) {
 }
 
 async function loadRecentEvents(limit = 1500) {
-  if (IS_CLOUD_RUN) {
+  if (USE_FIRESTORE) {
     const token = await getGcpAccessToken();
     const url = `https://firestore.googleapis.com/v1/projects/${GCP_PROJECT}/databases/(default)/documents:runQuery`;
     const res = await fetch(url, {
@@ -249,6 +251,39 @@ function readBody(req, maxBytes = 8192) {
 let telemetryCache = new Map();
 let discoverCache = { json: null, expiresAt: 0 };
 
+/* ---------- LIGHTWEIGHT PER-IP RATE LIMITER (/api/track) ---------- */
+const TRACK_RATE_LIMIT = 60;
+const TRACK_WINDOW_MS = 60_000;
+const trackRateMap = new Map();
+
+function checkTrackRateLimit(ip) {
+  const key = ip || 'unknown';
+  const now = Date.now();
+  if (trackRateMap.size > 5000) {
+    for (const [k, v] of trackRateMap.entries()) {
+      if (now >= v.resetAt) trackRateMap.delete(k);
+    }
+  }
+  const entry = trackRateMap.get(key);
+  if (!entry || now >= entry.resetAt) {
+    trackRateMap.set(key, { count: 1, resetAt: now + TRACK_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= TRACK_RATE_LIMIT) return false;
+  entry.count++;
+  return true;
+}
+
+const adminCtx = {
+  hubRoot: HUB_ROOT,
+  gcpProject: GCP_PROJECT || 'neon-christmas-2026',
+  isCloudRun: IS_CLOUD_RUN,
+  loadRecentEvents,
+  readBody,
+  cleanStr,
+  getMetadataToken: getGcpAccessToken
+};
+
 function decDayFromIso(iso) {
   if (!iso || typeof iso !== 'string') return 1;
   const m = iso.match(/^2026-12-(\d{2})/);
@@ -321,7 +356,7 @@ async function discoverLiveDrops() {
   };
 
   const cloudRunProbe = async () => {
-    if (!IS_CLOUD_RUN) return;
+    if (!USE_FIRESTORE) return;
     const token = await getGcpAccessToken();
     const res = await fetch(
       `https://run.googleapis.com/v2/projects/${GCP_PROJECT}/locations/-/services`,
@@ -496,6 +531,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Admin API routes (/api/admin/*)
+  if (urlPath.startsWith('/api/admin')) {
+    await handleAdminApi(req, res, adminCtx);
+    return;
+  }
+
   // CORS preflight for telemetry endpoints
   if ((urlPath === '/api/track' || urlPath === '/api/telemetry') && req.method === 'OPTIONS') {
     setCorsHeaders(res);
@@ -507,6 +548,16 @@ const server = http.createServer(async (req, res) => {
   // Ingest event
   if (urlPath === '/api/track' && req.method === 'POST') {
     setCorsHeaders(res);
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    if (!checkTrackRateLimit(ip)) {
+      res.writeHead(429, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Retry-After': '60'
+      });
+      res.end(JSON.stringify({ error: 'Rate limit exceeded (60 req/min/IP)' }));
+      return;
+    }
+
     try {
       const raw = await readBody(req);
       const body = raw ? JSON.parse(raw) : {};
@@ -516,7 +567,6 @@ const server = http.createServer(async (req, res) => {
       if (device !== 'bot') {
         const nowIso = new Date().toISOString();
         const dayStr = nowIso.slice(0, 10);
-        const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
         const originHost = req.headers.origin ? new URL(req.headers.origin).hostname : '';
 
         const eventDoc = {
@@ -536,7 +586,7 @@ const server = http.createServer(async (req, res) => {
         };
 
         await saveEvent(eventDoc);
-        telemetryCache.clear();
+        // Allow telemetryCache's 8s TTL to expire naturally instead of wiping on every write
       }
       res.writeHead(204);
       res.end();
@@ -597,8 +647,10 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Static Mission Control files
-  const safePath = path.normalize(urlPath === '/' ? '/index.html' : urlPath).replace(/^(\.\.[/\\])+/, '');
+  // Static Mission Control files (including /admin -> admin.html)
+  const resolvedRoute =
+    urlPath === '/' ? '/index.html' : urlPath === '/admin' || urlPath === '/admin/' ? '/admin.html' : urlPath;
+  const safePath = path.normalize(resolvedRoute).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(MC_DIR, safePath);
 
   if (!filePath.startsWith(MC_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
@@ -608,6 +660,33 @@ const server = http.createServer(async (req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
+
+  // Inject per-session local token ONLY for localhost dev serving /admin (never on Cloud Run)
+  if (path.resolve(filePath) === path.resolve(MC_DIR, 'admin.html')) {
+    const remoteAddr = String(req.socket?.remoteAddress || '');
+    const isLocalSocket =
+      remoteAddr === '127.0.0.1' || remoteAddr === '::1' || remoteAddr === '::ffff:127.0.0.1';
+    if (!IS_CLOUD_RUN && isLocalSocket) {
+      const html = fs.readFileSync(filePath, 'utf8');
+      const metaTag = `<meta name="neon-local-token" content="${getAdminLocalToken()}">`;
+      const injected = /<\/head>/i.test(html)
+        ? html.replace(/<\/head>/i, `  ${metaTag}\n</head>`)
+        : `${metaTag}\n${html}`;
+      res.writeHead(200, {
+        'Content-Type': MIME['.html'],
+        'Cache-Control': 'no-store'
+      });
+      res.end(injected);
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME['.html'],
+      'Cache-Control': 'no-store'
+    });
+    fs.createReadStream(filePath).pipe(res);
+    return;
+  }
+
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': 'no-cache'

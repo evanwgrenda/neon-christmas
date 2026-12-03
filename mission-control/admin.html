@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ NEON ADMIN // Telemetry &amp; Cost Controls</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- TOP COMMAND BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <a href="/" class="brand-logo-link" title="Back to Mission Control">
+          <img src="/assets/logo.svg" alt="Neon Christmas spark" class="brand-logo" />
+        </a>
+        <div class="brand-copy">
+          <div class="brand-kicker">
+            <a href="/" class="back-link">← MISSION CONTROL</a>
+            <span class="kicker-sep">·</span>
+            <span>GCP PROJECT: NEON-CHRISTMAS-2026</span>
+          </div>
+          <h1 class="brand-title neon-text">✦ NEON ADMIN // TELEMETRY &amp; COST CONTROLS</h1>
+          <p class="brand-subtitle">First-party user journeys, metered GCP resource burn, and per-project spend &amp; capacity guardrails.</p>
+        </div>
+      </div>
+
+      <div class="command-actions">
+        <div class="segmented-control" id="windowToggle" role="group" aria-label="Time window">
+          <button type="button" class="seg-btn active" data-window="24h" aria-pressed="true">24H</button>
+          <button type="button" class="seg-btn" data-window="7d" aria-pressed="false">7D</button>
+          <button type="button" class="seg-btn" data-window="30d" aria-pressed="false">30D</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="refreshBtn" title="Refresh live metrics">
+          <span class="refresh-icon" aria-hidden="true">↻</span> Refresh
+        </button>
+        <div class="updated-meta">
+          <span class="meta-label">UPDATED</span>
+          <span class="meta-value" id="lastUpdated">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- DATA SOURCE HEALTH STRIP -->
+    <section class="health-bar" id="healthBar" aria-label="Data source status">
+      <div class="health-pills" id="healthPills">
+        <span class="health-pill skeleton-pill">Loading data sources…</span>
+      </div>
+      <div class="health-right">
+        <button type="button" class="btn btn-subtle btn-xs hidden" id="authKeyBtn">Unlock Admin Key</button>
+      </div>
+    </section>
+
+    <!-- ERROR BANNER (hidden by default) -->
+    <div class="error-banner hidden" id="errorBanner" role="alert"></div>
+
+    <!-- EXECUTIVE KPI STRIP (4 CARDS) -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="Executive metrics">
+      <div class="kpi-card skeleton-card">
+        <div class="kpi-label">EST. SPEND</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">Loading metrics…</div>
+      </div>
+      <div class="kpi-card skeleton-card">
+        <div class="kpi-label">TRAFFIC &amp; ACTIONS</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">Loading telemetry…</div>
+      </div>
+      <div class="kpi-card skeleton-card">
+        <div class="kpi-label">GUARDRAIL COVERAGE</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">Checking controls…</div>
+      </div>
+      <div class="kpi-card skeleton-card">
+        <div class="kpi-label">ACTIVE ALERTS</div>
+        <div class="kpi-value">—</div>
+        <div class="kpi-sub">Scanning risks…</div>
+      </div>
+    </section>
+
+    <!-- SECTION NAV TABS -->
+    <nav class="mode-nav" role="tablist" aria-label="Admin Dashboard Sections">
+      <button type="button" class="mode-tab active" data-tab="overview" role="tab" aria-selected="true">
+        <span class="tab-spark">✦</span> Overview
+      </button>
+      <button type="button" class="mode-tab" data-tab="usage" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Usage &amp; Journeys
+      </button>
+      <button type="button" class="mode-tab" data-tab="spend" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Service Spend
+      </button>
+      <button type="button" class="mode-tab" data-tab="controls" role="tab" aria-selected="false">
+        <span class="tab-spark">✧</span> Cost Controls &amp; Caps
+        <span class="tab-badge hidden" id="controlsAlertBadge">0</span>
+      </button>
+      <div class="nav-spacer"></div>
+      <span class="mono-dim" id="activeSiteIndicator">SCOPE: ALL PROJECTS</span>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <main class="view active" id="view-overview" role="tabpanel"></main>
+
+    <!-- TAB 2: USAGE & JOURNEYS -->
+    <main class="view" id="view-usage" role="tabpanel"></main>
+
+    <!-- TAB 3: SERVICE SPEND -->
+    <main class="view" id="view-spend" role="tabpanel"></main>
+
+    <!-- TAB 4: COST CONTROLS & CAPS -->
+    <main class="view" id="view-controls" role="tabpanel"></main>
+
+    <footer class="footer">
+      <span>✦ Neon Christmas Admin · Zero-cookie first-party telemetry &amp; live GCP cost guardrails.</span>
+      <span class="mono-dim" id="footerMeta">ADMIN CONSOLE</span>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OVER INSPECT / EDIT CAPS DRAWER -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer hidden" id="controlDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <div class="section-eyebrow" id="drawerEyebrow">PROJECT GUARDRAILS</div>
+        <h2 class="drawer-title" id="drawerTitle">—</h2>
+      </div>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ADMIN KEY UNLOCK MODAL -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card neon-border">
+      <div class="section-eyebrow">ADMIN AUTHENTICATION</div>
+      <h2 class="modal-title neon-text" id="authModalTitle">✦ Admin Key Required</h2>
+      <p class="modal-copy">
+        This admin endpoint is protected by <code>NEON_ADMIN_KEY</code>. Enter the key to unlock live telemetry, spend metrics, and guardrail editing for this browser session.
+      </p>
+      <form id="authForm" class="auth-form">
+        <label class="field-label" for="adminKeyInput">BEARER KEY</label>
+        <input
+          type="password"
+          id="adminKeyInput"
+          class="text-input mono-input"
+          placeholder="Enter NEON_ADMIN_KEY…"
+          autocomplete="off"
+          required
+        />
+        <div class="auth-error hidden" id="authError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-subtle hidden" id="authClearBtn">Clear Saved Key</button>
+          <button type="button" class="btn btn-ghost" id="authCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock Console ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin.js"></script>
+  <script src="/t.js" data-site="neon-admin" defer></script>
+</body>
+</html>
