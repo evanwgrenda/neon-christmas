@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T18:30:00Z",
+  "updatedAt": "2026-12-03T22:14:00Z",
   "gcp": {
     "projectId": "neon-christmas-2026",
     "projectNumber": "162693327679",
@@ -25,10 +25,10 @@
       "spendingControls": {
         "monthlyBudgetUsd": 15,
         "alertThresholdsPct": [50, 80, 100],
-        "gcpBudgetConfigured": false,
+        "gcpBudgetConfigured": true,
         "llmTokenCapDaily": null,
         "hardCapStatus": "partial",
-        "notes": "Firestore freeTier active (50k reads / 20k writes daily). Cloud Run --max-instances is not explicitly pinned in deploy script (defaults to service cap 20)."
+        "notes": "Firestore freeTier active (50k reads / 20k writes daily). Covered by $20/mo project-scoped GCP Billing Budget (65725697-d367-4a6d-bcd5-bca63cc2b246). Cloud Run --max-instances is not explicitly pinned in deploy script (defaults to service cap 20)."
       },
       "userCaps": {
         "maxConcurrentUsers": 1600,
@@ -72,10 +72,10 @@
       "spendingControls": {
         "monthlyBudgetUsd": 25,
         "alertThresholdsPct": [50, 80, 100],
-        "gcpBudgetConfigured": false,
+        "gcpBudgetConfigured": true,
         "llmTokenCapDaily": null,
         "hardCapStatus": "partial",
-        "notes": "Live Cloud Run service capped at maxInstances=4, concurrency=80, 1 vCPU/2Gi (scale-to-zero). Uses free NOAA/USGS/NWS feeds (no LLM). Legacy deploy.sh also targets gen-lang-client-0343352845 with minInstances=1."
+        "notes": "Live Cloud Run service capped at maxInstances=4, concurrency=80, 1 vCPU/2Gi (scale-to-zero). Covered by $20/mo project-scoped GCP Billing Budget (65725697-d367-4a6d-bcd5-bca63cc2b246). Uses free NOAA/USGS/NWS feeds (no LLM)."
       },
       "userCaps": {
         "maxConcurrentUsers": 320,
@@ -102,37 +102,42 @@
       "slug": "neon-live-avatar",
       "name": "Neon Live Avatar",
       "siteKey": "neon-live-avatar",
-      "url": "http://127.0.0.1:3001",
+      "url": "https://avatar.grenda.ai",
       "hosting": "cloud-run",
       "gcpProject": "neon-christmas-2026",
-      "cloudRunService": null,
+      "cloudRunService": "neon-live-avatar",
       "meteredServices": [
         "Gemini 4 Live API (Realtime Audio/Text)",
+        "Anam.ai Audio Passthrough",
         "GCP Secret Manager",
-        "Cloud Run (Pending Deploy)"
+        "Cloud Run (us-west1)"
       ],
       "spendingControls": {
         "monthlyBudgetUsd": 20,
         "alertThresholdsPct": [50, 80, 100],
-        "gcpBudgetConfigured": false,
+        "gcpBudgetConfigured": true,
         "llmTokenCapDaily": null,
-        "hardCapStatus": "missing",
-        "notes": "HIGHEST COST RISK: Streams realtime bidirectional audio via gemini-4-live (v1beta) with zero daily token/minute caps, zero GCP budget alert, and open CORS_ORIGIN=*. Only media upload size limits (10MB avatar / 15MB voice) exist."
+        "hardCapStatus": "partial",
+        "notes": "Cloud Run pinned to min=0, max=2, concurrency=10, timeout=180s with CORS_ORIGIN=https://neon.grenda.ai. $20/mo GCP Billing Budget (65725697-d367-4a6d-bcd5-bca63cc2b246) active on neon-christmas-2026 (50/80/100% + 100% forecasted). Remaining gap: app-level daily Gemini token cap & kill switch."
       },
       "userCaps": {
-        "maxConcurrentUsers": null,
-        "maxActiveSessions": null,
-        "rateLimitPerIpPerMin": null,
+        "maxConcurrentUsers": 20,
+        "maxActiveSessions": 5,
+        "rateLimitPerIpPerMin": 12,
         "dailyUserCap": null,
-        "maxSessionDurationSec": null,
+        "maxSessionDurationSec": 180,
         "killSwitchEnabled": false,
-        "capStatus": "missing",
-        "notes": "CRITICAL: Zero max concurrent WebSocket sessions, zero per-IP rate limit, zero daily user/session cap, zero max session duration or idle timeout, and zero kill switch before public deploy."
+        "capStatus": "partial",
+        "notes": "Enforced: MAX_CONCURRENT_SESSIONS=5 per instance (20 max concurrent requests across 2 instances), Cloud Run 180s request/WS timeout, and Anam token rate limit 12 req/min/IP in PUBLIC_VISITOR_MODE. DAILY_SESSION_CAP=50 env set; app-level daily counter & kill switch not yet wired."
       },
       "remediationCommands": [
         {
-          "label": "Deploy with strict Cloud Run instance & timeout caps",
-          "command": "gcloud run deploy neon-live-avatar --source drops/neon-live-avatar --project neon-christmas-2026 --region us-west1 --min-instances=0 --max-instances=2 --concurrency=10 --timeout=180 --set-env-vars=\"MAX_ACTIVE_SESSIONS=5,MAX_SESSION_DURATION_SEC=180,DAILY_SESSION_CAP=50,CORS_ORIGIN=https://neon.grenda.ai\""
+          "label": "Update Cloud Run instance, concurrency, timeout & env guardrails",
+          "command": "gcloud run services update neon-live-avatar --project neon-christmas-2026 --region us-west1 --min-instances=0 --max-instances=2 --concurrency=10 --timeout=180 --update-env-vars=\"MAX_CONCURRENT_SESSIONS=5,MAX_ACTIVE_SESSIONS=5,MAX_SESSION_DURATION_SEC=180,DAILY_SESSION_CAP=50,CORS_ORIGIN=https://neon.grenda.ai\""
+        },
+        {
+          "label": "Verify $20/mo GCP Billing Budget on neon-christmas-2026",
+          "command": "gcloud billing budgets list --billing-account=01ADDF-2EAA33-156A30"
         },
         {
           "label": "Enable Gemini API quota limit in Cloud Console",

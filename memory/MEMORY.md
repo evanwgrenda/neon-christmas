@@ -2,7 +2,7 @@
 type: memory
 title: Institutional Memory
 status: live
-updated: 2026-12-01
+updated: 2026-12-03
 line_budget: 300
 tags:
   - neon-christmas
@@ -36,7 +36,8 @@ tags:
 ## Google Cloud Infrastructure (`neon-christmas-2026`, `us-west1`)
 - **Live Mission Control:** `https://neon.grenda.ai` (Cloud Run, scales to zero, deploy via `npm run deploy`).
 - **Universal First-Party Telemetry (Mandatory on ALL future sites):** Include `<script src="https://neon.grenda.ai/t.js" data-site="<slug>" defer></script>` on every web site/app built going forward (streams to Firestore `(default)` in `us-west1` and renders in Mission Control's Live Telemetry tab).
-- **Cloud Run Region Rule (`us-west1`) & Cloud DNS (`grenda-ai`):** Always deploy Cloud Run services to `us-west1` (not `us-west2`, which rejects `DomainMapping`). Primary zone `grenda-ai` (`grenda.ai.`) lives in Google Cloud DNS on `neon-christmas-2026` (`ns-cloud-b1..b4.googledomains.com`), so new subdomains (`<slug>.grenda.ai` → `ghs.googlehosted.com.`) can be created automatically via `gcloud dns record-sets create` + Cloud Run `DomainMapping`. Mapped: `neon.grenda.ai` → `neon-mission-control`, `larain.grenda.ai` → `larain`.
+- **Cloud Run Region Rule (`us-west1`) & Cloud DNS (`grenda-ai`):** Always deploy Cloud Run services to `us-west1` (not `us-west2`, which rejects `DomainMapping`). Primary zone `grenda-ai` (`grenda.ai.`) lives in Google Cloud DNS on `neon-christmas-2026` (`ns-cloud-b1..b4.googledomains.com`), so new subdomains (`<slug>.grenda.ai` → `ghs.googlehosted.com.`) can be created automatically via `gcloud dns record-sets create` + Cloud Run `DomainMapping`. Mapped: `neon.grenda.ai` → `neon-mission-control`, `larain.grenda.ai` → `larain`, `avatar.grenda.ai` → `neon-live-avatar` (plus `grenda.ai` on Vercel).
+- **Zero-Touch Secrets (`[[day-03-gcp-secret-manager]]`):** Store shared API keys (`GEMINI_API_KEY`, etc.) once in GCP Secret Manager (`neon-christmas-2026`) and load via direct runtime fallback or zero-echo `hydrate-env.sh` (`chmod 600`, never printed or committed).
 - **Public Social Media Bucket:** `gs://neon-christmas-2026-media` (`allUsers:objectViewer`, ready for Day 2 Instagram Graph API HTTPS JPEG hosting).
 - **Enabled APIs:** Cloud Run, Cloud Build, Artifact Registry, Cloud Storage, Firestore, Secret Manager, Cloud Scheduler.
 

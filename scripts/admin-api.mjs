@@ -292,6 +292,50 @@ async function fetchCloudRunServices(token, projectId, region = DEFAULT_GCP_REGI
   });
 }
 
+async function fetchBillingBudgetState(token, projectId, billingAccount) {
+  const result = {
+    budgetsApiEnabled: null,
+    budgets: []
+  };
+
+  try {
+    const suUrl = `https://serviceusage.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/services/billingbudgets.googleapis.com`;
+    const suRes = await fetch(suUrl, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (suRes.ok) {
+      const suData = await suRes.json();
+      result.budgetsApiEnabled = suData.state === 'ENABLED';
+    }
+  } catch {
+    // Ignore transient serviceusage lookup failure
+  }
+
+  const acct = String(billingAccount || '').replace(/^billingAccounts\//, '').trim();
+  if (acct && result.budgetsApiEnabled !== false) {
+    try {
+      const bUrl = `https://billingbudgets.googleapis.com/v1/billingAccounts/${encodeURIComponent(acct)}/budgets`;
+      const bRes = await fetch(bUrl, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-Goog-User-Project': projectId
+        },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        result.budgetsApiEnabled = true;
+        result.budgets = Array.isArray(bData.budgets) ? bData.budgets : [];
+      }
+    } catch {
+      // Cloud Run compute SA may lack billing-account read permission; fall back to registry
+    }
+  }
+
+  return result;
+}
+
 async function fetchMonitoringSeries(token, projectId, filter, startIso, endIso, alignSeconds) {
   const params = new URLSearchParams({
     filter,
@@ -346,11 +390,15 @@ async function loadLiveGcpData(ctx, windowKey) {
       cloudRunStatus: 'fallback',
       monitoringStatus: 'fallback',
       cloudRunConfigs: [],
+      billingState: { budgetsApiEnabled: null, budgets: [] },
       spend: buildSpendPayload(windowDays, [], {}, {}, {})
     };
     gcpMetricsCache.set(windowKey, { data: fallback, expiresAt: Date.now() + 20_000 });
     return fallback;
   }
+
+  const registryForBilling = loadBaselineRegistry(ctx.hubRoot);
+  const billingAccount = registryForBilling?.gcp?.billingAccount || 'billingAccounts/01ADDF-2EAA33-156A30';
 
   const results = await Promise.allSettled([
     fetchCloudRunServices(token, projectId, DEFAULT_GCP_REGION),
@@ -373,10 +421,14 @@ async function loadLiveGcpData(ctx, windowKey) {
       startIso,
       endIso,
       alignSeconds
-    )
+    ),
+    fetchBillingBudgetState(token, projectId, billingAccount)
   ]);
 
-  const [crRes, reqRes, billRes, fsReadRes, fsWriteRes, gemReqRes, gemTokRes] = results;
+  const [crRes, reqRes, billRes, fsReadRes, fsWriteRes, gemReqRes, gemTokRes, billingRes] = results;
+  const billingState = billingRes.status === 'fulfilled'
+    ? billingRes.value
+    : { budgetsApiEnabled: null, budgets: [] };
 
   const cloudRunStatus = crRes.status === 'fulfilled' ? 'live' : 'fallback';
   const cloudRunConfigs = crRes.status === 'fulfilled' ? crRes.value : [];
@@ -497,6 +549,7 @@ async function loadLiveGcpData(ctx, windowKey) {
     cloudRunStatus,
     monitoringStatus,
     cloudRunConfigs,
+    billingState,
     spend: buildSpendPayload(windowDays, cloudRunConfigs, runMetrics, fsMetrics, gemMetrics)
   };
 
@@ -1051,12 +1104,29 @@ function sanitizeOverrideBody(body, cleanStr) {
   };
 }
 
-function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monitoringStatus) {
+function budgetCoversProject(budget, projectId, projectNumber) {
+  const filterProjects = budget?.budgetFilter?.projects;
+  if (!Array.isArray(filterProjects) || filterProjects.length === 0) {
+    return true; // Account-wide budget covers all projects
+  }
+  return filterProjects.some(
+    (p) =>
+      p === `projects/${projectId}` ||
+      (projectNumber && p === `projects/${projectNumber}`)
+  );
+}
+
+function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monitoringStatus, billingState = null) {
   const crByName = new Map(cloudRunConfigs.map((c) => [c.name, c]));
   const alerts = [];
   const projects = [];
   let protectedProjects = 0;
   let totalHostedProjects = 0;
+  const gcpMeta = registry?.gcp || {};
+  const billingAccountId = String(gcpMeta.billingAccount || 'billingAccounts/01ADDF-2EAA33-156A30')
+    .replace(/^billingAccounts\//, '')
+    .trim();
+  const liveBudgets = Array.isArray(billingState?.budgets) ? billingState.budgets : [];
 
   for (const base of registry.projects || []) {
     const ov = overrides[base.slug] || {};
@@ -1070,6 +1140,14 @@ function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monito
       ...base.userCaps,
       ...(ov.userCaps || {})
     };
+
+    if (
+      ov.spendingControls?.gcpBudgetConfigured === undefined &&
+      base.gcpProject &&
+      liveBudgets.some((b) => budgetCoversProject(b, base.gcpProject, gcpMeta.projectNumber))
+    ) {
+      spendingControls.gcpBudgetConfigured = true;
+    }
 
     // Merge live Cloud Run concurrency/scaling into userCaps if not explicitly overridden
     if (liveCloudRun) {
@@ -1114,10 +1192,13 @@ function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monito
       if (spendingControls.gcpBudgetConfigured || spendingControls.hardCapStatus === 'enforced') {
         protectedCount++;
       } else {
+        const budgetUsd = spendingControls.monthlyBudgetUsd ?? 20;
+        const projFilter = base.gcpProject ? ` --filter-projects=projects/${base.gcpProject}` : '';
         gaps.push({
           severity: usesLlm ? 'critical' : 'warn',
           title: 'No GCP Billing Budget configured',
-          detail: `Monthly budget target ($${spendingControls.monthlyBudgetUsd ?? 'unset'}) is not enforced in GCP Billing Budgets.`
+          detail: `Monthly budget target ($${spendingControls.monthlyBudgetUsd ?? 'unset'}) is not enforced in GCP Billing Budgets.`,
+          command: `gcloud billing budgets create --billing-account=${billingAccountId} --display-name="${base.name} Monthly Cap" --budget-amount=${budgetUsd}USD${projFilter} --threshold-rule=percent=0.5 --threshold-rule=percent=0.8 --threshold-rule=percent=1.0`
         });
       }
 
@@ -1176,10 +1257,13 @@ function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monito
         if (spendingControls.llmTokenCapDaily != null && userCaps.killSwitchEnabled) {
           protectedCount++;
         } else {
+          const killSwitchCmd =
+            (base.remediationCommands || []).find((rc) => /kill|ingress/i.test(rc?.label || '') || /KILL_SWITCH/i.test(rc?.command || ''))?.command || '';
           gaps.push({
             severity: 'critical',
             title: 'Missing Gemini daily token cap & kill switch',
-            detail: 'Realtime audio streaming (gemini-4-live) has no daily token/minute cap or emergency kill switch.'
+            detail: 'Realtime audio streaming (gemini-4-live) has no daily token/minute cap or emergency kill switch.',
+            command: killSwitchCmd
           });
         }
       } else if (userCaps.maxSessionDurationSec != null && userCaps.maxSessionDurationSec <= 300) {
@@ -1212,7 +1296,7 @@ function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monito
           project: base.slug,
           title: `${base.name}: ${g.title}`,
           detail: g.detail,
-          command: topCommand
+          command: g.command || topCommand
         });
       }
     }
@@ -1242,12 +1326,17 @@ function evaluateControls(registry, overrides, cloudRunConfigs, authMode, monito
   const severityRank = { critical: 0, warn: 1, info: 2 };
   alerts.sort((a, b) => (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9));
 
+  const budgetsApiActive = billingState?.budgetsApiEnabled === true || liveBudgets.length > 0;
   const gcpAccountChecks = [
     {
       name: 'GCP Billing Budgets API',
-      status: 'missing',
-      detail: 'billingbudgets.googleapis.com is not enabled on neon-christmas-2026; automated spend alerts are not yet active.',
-      command: 'gcloud services enable billingbudgets.googleapis.com cloudbilling.googleapis.com --project neon-christmas-2026'
+      status: budgetsApiActive ? 'ok' : billingState?.budgetsApiEnabled === false ? 'missing' : 'warn',
+      detail: budgetsApiActive
+        ? `billingbudgets.googleapis.com enabled on neon-christmas-2026 (${liveBudgets.length > 0 ? `${liveBudgets.length} active budget${liveBudgets.length === 1 ? '' : 's'}` : 'registry budget verified'}).`
+        : 'billingbudgets.googleapis.com is not enabled on neon-christmas-2026; automated spend alerts are not yet active.',
+      command: budgetsApiActive
+        ? `gcloud billing budgets list --billing-account=${billingAccountId}`
+        : 'gcloud services enable billingbudgets.googleapis.com cloudbilling.googleapis.com --project neon-christmas-2026'
     },
     {
       name: 'BigQuery Billing Export',
@@ -1435,7 +1524,8 @@ export async function handleAdminApi(req, res, ctx) {
         overrides,
         gcpData.cloudRunConfigs,
         auth.authMode,
-        gcpData.monitoringStatus
+        gcpData.monitoringStatus,
+        gcpData.billingState
       );
       const ag = getAntigravityConfig();
 

@@ -1,0 +1,9 @@
+Antigravity gives you superpowers with one Google API key — and when I build, I never even touch it.
+
+With Google Cloud, everything lives under one roof: Gemini + the Gemini API CLI, Cloud Run, Firestore, and Secret Manager. No Vercel, no juggling five third-party tools holding copies of your keys as cyber risk keeps climbing.
+
+I built an open-source Antigravity skill that connects to Google Cloud Secret Manager:
+1. Grab your key once from Google AI Studio and lock it in Secret Manager.
+2. Antigravity pulls it at runtime or writes a locked, Git-ignored .env file — never printing the key on screen.
+
+Lock it once. Never copy-paste an API key again. Repo + step-by-step setup guide in the comments.

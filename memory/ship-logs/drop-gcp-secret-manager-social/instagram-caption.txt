@@ -1,0 +1,25 @@
+Antigravity gives you superpowers — with one Google API key.
+
+And when I build with it, I never even touch that key.
+
+Think of an API key like the house key to your AI app. It lets your app talk to Google's AI models so you can build literally anything.
+
+Normally, every time you start a new project, you copy that secret key and paste it into a bunch of different places — chats, folders, Vercel, and random third-party websites.
+
+That's a huge risk. Cyber attacks are everywhere right now. The more third-party websites holding copies of your keys, the more doors a hacker can try to break through.
+
+Here's the cool part: I don't need Vercel or five different third-party tools anymore. Google Cloud already has everything I need under one roof — the AI models (Gemini + the Gemini API CLI), the servers (Cloud Run), the database (Firestore), and a locked digital bank vault called Google Cloud Secret Manager.
+
+So I built a free Antigravity skill to connect them. Here is how it actually works:
+
+1. You grab your one Google API key ONE single time from Google AI Studio (the same key you use for the Gemini API CLI) and lock it inside Google Cloud Secret Manager.
+2. Whenever I build a new app in Antigravity, the skill either tells my code to ask the locked vault for the key while it runs, OR it quietly drops the key into a locked, hidden file on my laptop (.env) that GitHub is blocked from ever seeing.
+3. The skill never prints the key on my screen, never pastes it in chat, and refuses to run if the file isn't hidden from Git.
+
+One Google API key. Locked once. Never pasted again.
+
+I just uploaded the whole skill + step-by-step beginner setup instructions to GitHub (including exactly where to grab your key from Google AI Studio):
+
+github.com/evanwgrenda/neon-gcp-secret-manager
+
+#googlecloud #antigravity #gemini #cybersecurity #buildinpublic #ai #coding

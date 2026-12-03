@@ -217,9 +217,12 @@ function buildSwitchboardMarkdown(registry) {
 
     const repoLinks = assigned
       .map((x) => {
-        if (x.status === 'shipped' && x.repoUrl) {
-          const logPart = x.shipLog ? ` ([Log](./${x.shipLog}))` : '';
-          return `[${x.repoName}](${x.repoUrl})${logPart}`;
+        if (x.status === 'shipped') {
+          const parts = [];
+          if (x.repoUrl) parts.push(`[${x.repoName}](${x.repoUrl})`);
+          if (x.liveUrl) parts.push(`[Live](${x.liveUrl})`);
+          if (x.shipLog) parts.push(`[Log](./${x.shipLog})`);
+          return parts.join(' · ');
         }
         if (x.status === 'building' && x.repoName) return `\`${x.repoName}\` *(building)*`;
         return '';

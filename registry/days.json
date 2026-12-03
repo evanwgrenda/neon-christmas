@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-01T13:05:00-08:00",
+  "updatedAt": "2026-12-03T14:25:00-08:00",
   "days": [
     {
       "day": 1,
@@ -21,20 +21,22 @@
       "day": 2,
       "date": "2026-12-02",
       "act": "Act I: The Nervous System",
-      "theme": "Direct Social Publishing & Approval Gates",
-      "status": "unlit",
+      "theme": "3D Town Portfolio Builder & Antigravity Chrome Plugin",
+      "status": "shipped",
       "dropIds": [
-        "social-shipper"
+        "3d-town-portfolio",
+        "antigravity-chrome"
       ]
     },
     {
       "day": 3,
       "date": "2026-12-03",
       "act": "Act I: The Nervous System",
-      "theme": "Live Audience Queue & Anti-Slop Bouncer",
-      "status": "unlit",
+      "theme": "GCP Secret Manager Skill & Real-Time Gemini 4 Live Avatar",
+      "status": "shipped",
       "dropIds": [
-        "neon-queue"
+        "gcp-secret-manager",
+        "live-avatar"
       ]
     },
     {
@@ -275,23 +277,23 @@
       "liveUrl": "https://neon.grenda.ai"
     },
     {
-      "id": "personal-website",
-      "slug": "personal-website",
-      "day": null,
-      "featured": false,
-      "status": "banked",
+      "id": "3d-town-portfolio",
+      "slug": "3d-town-portfolio",
+      "day": 2,
+      "featured": true,
+      "status": "shipped",
       "category": "experiment",
-      "title": "New Personal Website",
-      "tagline": "Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.",
-      "repoName": "neon-personal-website",
-      "repoUrl": "https://github.com/evanwgrenda/neon-personal-website",
-      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-personal-website",
-      "shipLog": "memory/ship-logs/drop-personal-website.md",
-      "shippedAt": "",
+      "title": "3D Town Portfolio Builder (grenda.ai)",
+      "tagline": "Antigravity skill & /swarm blueprint that turns any resume into an interactive 3D isometric city website—live at grenda.ai.",
+      "repoName": "neon-3d-town-portfolio",
+      "repoUrl": "https://github.com/evanwgrenda/neon-3d-town-portfolio",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-3d-town-portfolio",
+      "shipLog": "memory/ship-logs/day-02-3d-town-portfolio.md",
+      "shippedAt": "2026-12-02",
       "highlights": [
-        "Redesigned personal home base for Evan Grenda's AI builds and experiments",
-        "Built end-to-end with Gemini 4 Neon and Antigravity",
-        "Banked in the release buffer ready for GitHub publish & Cloud Run hosting"
+        "8 animated 3D landmarks, cruising mini-cars, coastal waterfront, Day/Sunset toggle, and Spotlight Eye Mode (E)",
+        "Floating editorial Story, Resume & Contact modals plus a 2D Atlas fallback for mobile and accessibility",
+        "Packaged as a reusable Antigravity plugin & /swarm visual-QA blueprint"
       ],
       "posts": {
         "linkedin": "",
@@ -303,9 +305,9 @@
     {
       "id": "antigravity-chrome",
       "slug": "antigravity-chrome",
-      "day": null,
+      "day": 2,
       "featured": false,
-      "status": "banked",
+      "status": "shipped",
       "category": "factory-organ",
       "title": "Antigravity Chrome Plugin",
       "tagline": "Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.",
@@ -313,7 +315,7 @@
       "repoUrl": "https://github.com/evanwgrenda/neon-antigravity-chrome",
       "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome",
       "shipLog": "memory/ship-logs/drop-antigravity-chrome.md",
-      "shippedAt": "",
+      "shippedAt": "2026-12-02",
       "highlights": [
         "29 MCP tools: Shadow DOM & iframe piercing (f<id>_ref_N), Set-of-Mark annotated & element-cropped screenshots, uploads, drag-and-drop, dialogs, mobile emulation, network bodies, HTML session replay, history & bookmarks",
         "Zero npm dependencies: pure-Node RFC 6455 WebSocket + linear-time NDJSON bridge (1.4ms p50 round-trip, 196ms 2 MiB screenshots, 8x faster chrome_batch)",
@@ -326,6 +328,57 @@
       }
     },
     {
+      "id": "gcp-secret-manager",
+      "slug": "gcp-secret-manager",
+      "day": 3,
+      "featured": true,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "GCP Secret Manager (Zero-Touch API Keys)",
+      "tagline": "Never touch an API key in Antigravity again — Google Cloud Secret Manager skill with runtime fallback & zero-echo .env hydration.",
+      "repoName": "neon-gcp-secret-manager",
+      "repoUrl": "https://github.com/evanwgrenda/neon-gcp-secret-manager",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager",
+      "shipLog": "memory/ship-logs/day-03-gcp-secret-manager.md",
+      "shippedAt": "2026-12-03",
+      "highlights": [
+        "Direct runtime fallback in Node/TypeScript and Python: process.env -> .env -> GCP Secret Manager (in-memory cache, never logged)",
+        "Zero-echo hydrate-env.sh script: refuses git-tracked .env, atomic chmod 600 write, zero secret exposure in argv or stdout",
+        "Includes 60-second setup-gcp-secret-manager onboarding interview skill"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "live-avatar",
+      "slug": "live-avatar",
+      "day": 3,
+      "featured": false,
+      "status": "shipped",
+      "category": "experiment",
+      "title": "Neon Live Avatar (avatar.grenda.ai)",
+      "tagline": "Real-time interactive talking-head avatar powered by Gemini 4 Live API & Anam.ai audio passthrough, grounded dynamically in portfolio data.",
+      "repoName": "neon-live-avatar",
+      "repoUrl": "",
+      "installCmd": "",
+      "shipLog": "memory/ship-logs/day-03-live-avatar.md",
+      "shippedAt": "2026-12-03",
+      "highlights": [
+        "Real-time bidirectional PCM voice over WebSockets (gemini-4-live) with natural barge-in and instant playback flush",
+        "Live talking-head rendering from a real headshot photograph with dynamic knowledge-base grounding",
+        "Deployed on Cloud Run (us-west1) at avatar.grenda.ai using GCP Secret Manager runtime fallback"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      },
+      "liveUrl": "https://avatar.grenda.ai"
+    },
+    {
       "id": "la-flood-tracker",
       "slug": "la-flood-tracker",
       "day": 1,
@@ -335,14 +388,14 @@
       "title": "LA Rain — Live Weather & Flood Observatory",
       "tagline": "Live 3D Greater Los Angeles atmospheric & flood observatory: 1 km NOAA MRMS radar, 7-day accumulation, HRRR 18-hour forecast, burn-scar debris-flow screening, river gauges, and road flooding.",
       "repoName": "neon-la-flood-tracker",
-      "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
-      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
+      "repoUrl": "",
+      "installCmd": "",
       "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
       "shippedAt": "2026-12-01",
       "highlights": [
         "1 km NOAA MRMS live precipitation radar + 7-day accumulation",
         "HRRR 18-hour forecast & burn-scar debris-flow risk screening",
-        "Live LA river flood gauges & road flooding map on Cloud Run (us-west2)"
+        "Live LA river flood gauges & road flooding map on Cloud Run (us-west1)"
       ],
       "posts": {
         "linkedin": "",
@@ -354,8 +407,8 @@
     {
       "id": "social-shipper",
       "slug": "social-shipper",
-      "day": 2,
-      "featured": true,
+      "day": null,
+      "featured": false,
       "status": "unlit",
       "category": "factory-organ",
       "title": "Neon Social Shipper",
@@ -375,8 +428,8 @@
     {
       "id": "neon-queue",
       "slug": "neon-queue",
-      "day": 3,
-      "featured": true,
+      "day": null,
+      "featured": false,
       "status": "unlit",
       "category": "factory-organ",
       "title": "The Neon Queue",

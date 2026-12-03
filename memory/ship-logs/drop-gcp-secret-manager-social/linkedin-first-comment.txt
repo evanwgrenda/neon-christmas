@@ -1,0 +1,5 @@
+Grab the skill + beginner setup guide (including how to get your Google AI Studio key once and lock it in Secret Manager):
+https://github.com/evanwgrenda/neon-gcp-secret-manager
+
+Install directly in Antigravity:
+agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager

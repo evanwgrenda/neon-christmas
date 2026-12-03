@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#070301"/>
+  <g transform="translate(0, 286)">
+  <defs>
+    <radialGradient id="bgGlow1" cx="25%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#FF7A1A" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#070301" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="78%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#070301" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="48%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="pageFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14131A"/>
+      <stop offset="100%" stop-color="#0B090F"/>
+    </linearGradient>
+    <filter id="winShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="winClip">
+      <rect x="44" y="58" width="1112" height="526" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep pitch-black studio canvas with subtle neon ambient glow -->
+  <rect width="1200" height="628" fill="#070301"/>
+  <rect width="1200" height="628" fill="url(#bgGlow1)"/>
+  <rect width="1200" height="628" fill="url(#bgGlow2)"/>
+
+  <!-- Subtle top kicker -->
+  <text x="48" y="38" fill="#FF7A1A" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="2">✦ ANTIGRAVITY CHROME</text>
+  <text x="1152" y="38" text-anchor="end" fill="#A89282" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13" font-weight="500">30 active agent tabs · 29 MCP tools · 0 npm deps</text>
+
+  <!-- macOS Chrome Window -->
+  <g filter="url(#winShadow)">
+    <rect x="44" y="58" width="1112" height="526" rx="14" fill="#18191F" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+  </g>
+
+  <g clip-path="url(#winClip)">
+    <!-- Top Tab Strip Background -->
+    <rect x="44" y="58" width="1112" height="50" fill="#14151A"/>
+
+    <!-- macOS Traffic Lights -->
+    <circle cx="66" cy="87" r="6" fill="#FF5F57"/>
+    <circle cx="86" cy="87" r="6" fill="#FEBC2E"/>
+    <circle cx="106" cy="87" r="6" fill="#28C840"/>
+
+    <!-- Overcrowded Antigravity Tab Groups & 30 Squeezed Tabs -->
+    
+    <rect x="126" y="75" width="80" height="22" rx="6" fill="#A855F7"/>
+    <text x="166" y="89.5" text-anchor="middle" fill="#0B0910" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="10.5" font-weight="700">Antigravity</text>
+  
+        <rect x="209" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M218 82 L219.5 86 L223.5 87.5 L219.5 89 L218 93 L216.5 89 L212.5 87.5 L216.5 86 Z" fill="#A855F7"/>
+      
+        <rect x="228" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M232.5 88.5 a4.5 4.5 0 0 1 9 0" fill="none" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="231.8" y="88" width="2.2" height="4" rx="1" fill="#A855F7"/>
+              <rect x="240" y="88" width="2.2" height="4" rx="1" fill="#A855F7"/>
+      
+        <rect x="247" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M251.5 88.5 a4.5 4.5 0 0 1 9 0" fill="none" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="250.8" y="88" width="2.2" height="4" rx="1" fill="#A855F7"/>
+              <rect x="259" y="88" width="2.2" height="4" rx="1" fill="#A855F7"/>
+      
+        <rect x="266" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <circle cx="274" cy="86.5" r="3.5" fill="none" stroke="#9CA3AF" stroke-width="1.4"/>
+              <line x1="276.7" y1="89.2" x2="279.5" y2="92" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+      
+        <rect x="285" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M289.5 84.5 h1.6 l1.2 5 h4.2 l1 -3.4 h-5" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="292.8" cy="91.5" r="1" fill="#FBBF24"/>
+              <circle cx="296.6" cy="91.5" r="1" fill="#FBBF24"/>
+      
+        <rect x="304" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M313 82 L314.5 86 L318.5 87.5 L314.5 89 L313 93 L311.5 89 L307.5 87.5 L311.5 86 Z" fill="#A855F7"/>
+      
+        <rect x="323" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M330.2 84.5 L327.4 87.5 L330.2 90.5 M333.8 84.5 L336.6 87.5 L333.8 90.5" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      
+        <rect x="342" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <circle cx="351" cy="87.5" r="4.2" fill="none" stroke="#A1A1AA" stroke-width="1.3"/>
+              <ellipse cx="351" cy="87.5" rx="2" ry="4.2" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+      
+        <rect x="361" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <rect x="366.2" y="82.7" width="7.6" height="9.6" rx="1.4" fill="none" stroke="#60A5FA" stroke-width="1.3"/>
+              <line x1="368.2" y1="86" x2="371.8" y2="86" stroke="#60A5FA" stroke-width="1.1"/>
+              <line x1="368.2" y1="88.8" x2="371.2" y2="88.8" stroke="#60A5FA" stroke-width="1.1"/>
+      
+        <rect x="380" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M389 82 L390.5 86 L394.5 87.5 L390.5 89 L389 93 L387.5 89 L383.5 87.5 L387.5 86 Z" fill="#A855F7"/>
+      <rect x="126" y="105" width="271" height="2.5" rx="1.25" fill="#A855F7" opacity="0.92"/>
+    <rect x="407" y="75" width="122" height="22" rx="6" fill="#FF7A1A"/>
+    <text x="468" y="89.5" text-anchor="middle" fill="#0B0910" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="10.5" font-weight="700">Antigravity · Live</text>
+  
+        <path d="M526 108 Q532 108 532 100 L532 79 Q532 71 540 71 L656 71 Q664 71 664 79 L664 100 Q664 108 670 108 Z" fill="#2A2B32"/>
+        <path d="M543.5 88 a4.5 4.5 0 0 1 9 0" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="542.8" y="87.5" width="2.2" height="4" rx="1" fill="#FF7A1A"/>
+              <rect x="551" y="87.5" width="2.2" height="4" rx="1" fill="#FF7A1A"/>
+        <text x="559" y="91" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="11" font-weight="500">Headphones…</text>
+        <text x="650" y="90.5" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="12">×</text>
+      
+        <rect x="664" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M673 82 L674.5 86 L678.5 87.5 L674.5 89 L673 93 L671.5 89 L667.5 87.5 L671.5 86 Z" fill="#FF7A1A"/>
+      
+        <rect x="683" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M687.5 84.5 h1.6 l1.2 5 h4.2 l1 -3.4 h-5" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="690.8" cy="91.5" r="1" fill="#FBBF24"/>
+              <circle cx="694.6" cy="91.5" r="1" fill="#FBBF24"/>
+      
+        <rect x="702" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <rect x="709" y="83" width="4" height="6" rx="2" fill="#F472B6"/>
+              <path d="M707 88 a4 4 0 0 0 8 0 M711 92 v1.5" fill="none" stroke="#F472B6" stroke-width="1.3" stroke-linecap="round"/>
+      
+        <rect x="721" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <circle cx="729" cy="86.5" r="3.5" fill="none" stroke="#9CA3AF" stroke-width="1.4"/>
+              <line x1="731.7" y1="89.2" x2="734.5" y2="92" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+      
+        <rect x="740" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M749 82 L750.5 86 L754.5 87.5 L750.5 89 L749 93 L747.5 89 L743.5 87.5 L747.5 86 Z" fill="#FF7A1A"/>
+      
+        <rect x="759" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <rect x="764.2" y="82.7" width="7.6" height="9.6" rx="1.4" fill="none" stroke="#60A5FA" stroke-width="1.3"/>
+              <line x1="766.2" y1="86" x2="769.8" y2="86" stroke="#60A5FA" stroke-width="1.1"/>
+              <line x1="766.2" y1="88.8" x2="769.2" y2="88.8" stroke="#60A5FA" stroke-width="1.1"/>
+      
+        <rect x="778" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M782.5 88.5 a4.5 4.5 0 0 1 9 0" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="781.8" y="88" width="2.2" height="4" rx="1" fill="#FF7A1A"/>
+              <rect x="790" y="88" width="2.2" height="4" rx="1" fill="#FF7A1A"/>
+      
+        <rect x="797" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M804.2 84.5 L801.4 87.5 L804.2 90.5 M807.8 84.5 L810.6 87.5 L807.8 90.5" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="407" y="105" width="407" height="2.5" rx="1.25" fill="#FF7A1A" opacity="0.92"/>
+    <rect x="824" y="75" width="128" height="22" rx="6" fill="#818CF8"/>
+    <text x="888" y="89.5" text-anchor="middle" fill="#0B0910" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="10.5" font-weight="700">Antigravity · Swarm</text>
+  
+        <rect x="955" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M964 82 L965.5 86 L969.5 87.5 L965.5 89 L964 93 L962.5 89 L958.5 87.5 L962.5 86 Z" fill="#818CF8"/>
+      
+        <rect x="974" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M981.2 84.5 L978.4 87.5 L981.2 90.5 M984.8 84.5 L987.6 87.5 L984.8 90.5" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      
+        <rect x="993" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <circle cx="1002" cy="87.5" r="4.2" fill="none" stroke="#A1A1AA" stroke-width="1.3"/>
+              <ellipse cx="1002" cy="87.5" rx="2" ry="4.2" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+      
+        <rect x="1012" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <rect x="1017.2" y="82.7" width="7.6" height="9.6" rx="1.4" fill="none" stroke="#60A5FA" stroke-width="1.3"/>
+              <line x1="1019.2" y1="86" x2="1022.8" y2="86" stroke="#60A5FA" stroke-width="1.1"/>
+              <line x1="1019.2" y1="88.8" x2="1022.2" y2="88.8" stroke="#60A5FA" stroke-width="1.1"/>
+      
+        <rect x="1031" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M1040 82 L1041.5 86 L1045.5 87.5 L1041.5 89 L1040 93 L1038.5 89 L1034.5 87.5 L1038.5 86 Z" fill="#818CF8"/>
+      
+        <rect x="1050" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <circle cx="1058" cy="86.5" r="3.5" fill="none" stroke="#9CA3AF" stroke-width="1.4"/>
+              <line x1="1060.7" y1="89.2" x2="1063.5" y2="92" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+      
+        <rect x="1069" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M1076.2 84.5 L1073.4 87.5 L1076.2 90.5 M1079.8 84.5 L1082.6 87.5 L1079.8 90.5" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      
+        <rect x="1088" y="73" width="18" height="29" rx="6" fill="#1F2026" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+        <path d="M1097 82 L1098.5 86 L1102.5 87.5 L1098.5 89 L1097 93 L1095.5 89 L1091.5 87.5 L1095.5 86 Z" fill="#818CF8"/>
+      <rect x="824" y="105" width="281" height="2.5" rx="1.25" fill="#818CF8" opacity="0.92"/>
+  <circle cx="1123" cy="87" r="11" fill="rgba(255,255,255,0.07)"/>
+  <text x="1123" y="91.5" text-anchor="middle" fill="#D4D4D8" font-family="-apple-system, sans-serif" font-size="15" font-weight="400">+</text>
+
+
+    <!-- Chrome Toolbar / Omnibox -->
+    <rect x="44" y="108" width="1112" height="46" fill="#2A2B32"/>
+    <line x1="44" y1="154" x2="1156" y2="154" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Back / Forward / Reload icons -->
+    <g stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M70 131 h-10 m4 -4.5 l-4.5 4.5 l4.5 4.5"/>
+      <path d="M90 131 h10 m-4 -4.5 l4.5 4.5 l-4.5 4.5" opacity="0.45"/>
+      <path d="M125 126.5 a5.5 5.5 0 1 0 1.4 6.2 M125.5 124 v3.2 h-3.2"/>
+    </g>
+
+    <!-- Omnibox Pill -->
+    <rect x="148" y="116" width="860" height="30" rx="15" fill="#18191F" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    <!-- Lock / Tune Icon -->
+    <circle cx="166" cy="131" r="5.5" fill="rgba(16, 185, 129, 0.16)"/>
+    <circle cx="166" cy="131" r="2.2" fill="#10B981"/>
+    <text x="180" y="135" fill="#E4E4E7" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13">
+      <tspan fill="#9CA3AF">https://</tspan><tspan font-weight="500">store.example.com</tspan><tspan fill="#71717A">/studio-headphones?agent=antigravity-chrome</tspan>
+    </text>
+
+    <!-- Extension Toolbar Area (Right Side) -->
+    <!-- Antigravity Chrome Extension Icon + Bright Green ON Badge -->
+    <g transform="translate(1030, 118)">
+      <rect x="0" y="0" width="26" height="26" rx="7" fill="url(#badgeGrad)" filter="url(#softGlow)"/>
+      <circle cx="13" cy="13" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.85"/>
+      <path d="M13 8 L14.4 11.6 L18 13 L14.4 14.4 L13 18 L11.6 14.4 L8 13 L11.6 11.6 Z" fill="#FFFFFF"/>
+      <rect x="12" y="16" width="18" height="11" rx="3.5" fill="#10B981" stroke="#2A2B32" stroke-width="1.2"/>
+      <text x="21" y="24" text-anchor="middle" fill="#042F2E" font-family="-apple-system, sans-serif" font-size="7.5" font-weight="800">ON</text>
+    </g>
+
+    <!-- Puzzle / Side Panel / Profile / Menu Icons -->
+    <rect x="1070" y="123" width="16" height="16" rx="3.5" fill="none" stroke="#A1A1AA" stroke-width="1.5"/>
+    <line x1="1081" y1="123" x2="1081" y2="139" stroke="#A1A1AA" stroke-width="1.5"/>
+    <circle cx="1106" cy="131" r="10" fill="#FF7A1A"/>
+    <text x="1106" y="135" text-anchor="middle" fill="#070301" font-family="-apple-system, sans-serif" font-size="11" font-weight="800">E</text>
+    <circle cx="1134" cy="125" r="1.4" fill="#A1A1AA"/>
+    <circle cx="1134" cy="131" r="1.4" fill="#A1A1AA"/>
+    <circle cx="1134" cy="137" r="1.4" fill="#A1A1AA"/>
+
+    <!-- Viewport Body (Top Portion of Page + Live Side Panel) -->
+    <rect x="44" y="154" width="1112" height="430" fill="url(#pageFade)"/>
+
+    <!-- Glowing Active-Control Border Inside Viewport -->
+    <rect x="46" y="156" width="798" height="426" fill="none" stroke="url(#neonBorder)" stroke-width="3" opacity="0.9"/>
+
+    <!-- Main Page Mock Content (Left 72%) with Set-of-Mark ref badges -->
+    <g transform="translate(78, 188)">
+      <text x="0" y="20" fill="#FFF3D6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" font-size="26" font-weight="700">Live Chrome. Real Sessions. Zero Clones.</text>
+      <text x="0" y="48" fill="#A89282" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="13.5">Antigravity driving 30 Chrome tabs via local MCP — finding headphones for Gemini 4 Live.</text>
+
+      <!-- 3 Crisp Product / Session Cards with Set-of-Mark [ref_N] badges -->
+      <!-- Card 1 -->
+      <rect x="0" y="76" width="232" height="162" rx="12" fill="#1C1B24" stroke="rgba(168,85,247,0.35)" stroke-width="1.2"/>
+      <rect x="-6" y="68" width="44" height="20" rx="5" fill="#7C3AED"/>
+      <text x="16" y="81.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">ref_12</text>
+      <text x="18" y="114" fill="#F4F4F5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Sony WH-1000XM5</text>
+      <text x="18" y="136" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="12">Low-latency voice · ANC</text>
+      <rect x="18" y="156" width="110" height="24" rx="6" fill="rgba(16,185,129,0.16)"/>
+      <text x="28" y="172" fill="#34D399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">★ 4.8 · $328</text>
+      <rect x="18" y="196" width="196" height="28" rx="7" fill="rgba(124,58,237,0.22)" stroke="#7C3AED" stroke-width="1"/>
+      <text x="116" y="214" text-anchor="middle" fill="#E9D5FF" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">Compare Mic Specs</text>
+
+      <!-- Card 2 (Highlighted / Clicking) -->
+      <rect x="252" y="76" width="232" height="162" rx="12" fill="#211915" stroke="#FF7A1A" stroke-width="1.6"/>
+      <rect x="246" y="68" width="44" height="20" rx="5" fill="#FF7A1A"/>
+      <text x="268" y="81.5" text-anchor="middle" fill="#070301" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="800">ref_13</text>
+      <text x="270" y="114" fill="#FFF3D6" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Sennheiser HD 660S2</text>
+      <text x="270" y="136" fill="#C4A693" font-family="-apple-system, sans-serif" font-size="12">Open-back studio reference</text>
+      <rect x="270" y="156" width="148" height="24" rx="6" fill="rgba(255,122,26,0.18)"/>
+      <text x="280" y="172" fill="#FF9A4D" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">✦ TOP PICK · $499</text>
+      <rect x="270" y="196" width="196" height="28" rx="7" fill="#FF7A1A"/>
+      <text x="368" y="214" text-anchor="middle" fill="#070301" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Selected by Antigravity</text>
+
+      <!-- Card 3 -->
+      <rect x="504" y="76" width="232" height="162" rx="12" fill="#1C1B24" stroke="rgba(129,140,248,0.35)" stroke-width="1.2"/>
+      <rect x="498" y="68" width="44" height="20" rx="5" fill="#6366F1"/>
+      <text x="520" y="81.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">ref_14</text>
+      <text x="522" y="114" fill="#F4F4F5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Apple AirPods Max</text>
+      <text x="522" y="136" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="12">USB-C lossless · Spatial</text>
+      <rect x="522" y="156" width="110" height="24" rx="6" fill="rgba(99,102,241,0.18)"/>
+      <text x="532" y="172" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">★ 4.7 · $549</text>
+      <rect x="522" y="196" width="196" height="28" rx="7" fill="rgba(99,102,241,0.2)" stroke="#6366F1" stroke-width="1"/>
+      <text x="620" y="214" text-anchor="middle" fill="#E0E7FF" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">Check Stock</text>
+    </g>
+
+    <!-- Floating Bottom-Center Shadow DOM Control Pill -->
+    <g transform="translate(212, 520)">
+      <rect x="0" y="0" width="460" height="40" rx="20" fill="rgba(18,16,26,0.94)" stroke="url(#neonBorder)" stroke-width="1.4"/>
+      <circle cx="22" cy="20" r="5" fill="#10B981" filter="url(#softGlow)"/>
+      <text x="36" y="24.5" fill="#F4F4F5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="12.5" font-weight="600">Antigravity</text>
+      <text x="114" y="24.5" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Batching 8 tabs · chrome_batch (1.6ms)</text>
+      <rect x="348" y="8" width="48" height="24" rx="12" fill="rgba(245,158,11,0.2)" stroke="#F59E0B" stroke-width="1"/>
+      <text x="372" y="24" text-anchor="middle" fill="#FCD34D" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Pause</text>
+      <rect x="402" y="8" width="46" height="24" rx="12" fill="rgba(239,68,68,0.22)" stroke="#EF4444" stroke-width="1"/>
+      <text x="425" y="24" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Stop</text>
+    </g>
+
+    <!-- Right Side Panel (Live Activity Feed) -->
+    <rect x="846" y="154" width="310" height="430" fill="#12131A"/>
+    <line x1="846" y1="154" x2="846" y2="584" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+    <g transform="translate(862, 174)">
+      <text x="0" y="14" fill="#F4F4F5" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="700">Antigravity Side Panel</text>
+      <rect x="196" y="0" width="82" height="20" rx="10" fill="rgba(16,185,129,0.18)" stroke="rgba(16,185,129,0.45)" stroke-width="1"/>
+      <circle cx="209" cy="10" r="3.2" fill="#10B981"/>
+      <text x="218" y="14" fill="#34D399" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">Connected</text>
+
+      <!-- Live Activity Cards -->
+      
+          <rect x="0" y="38" width="278" height="56" rx="9" fill="#1B1C26" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="14" cy="58" r="4" fill="#FF7A1A"/>
+          <text x="26" y="62" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">chrome_batch</text>
+          <text x="266" y="61" text-anchor="end" fill="#71717A" font-family="ui-monospace, monospace" font-size="10">10 steps · 1.6ms</text>
+          <text x="26" y="80" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="11.5">Compare 6 headphone tabs</text>
+        
+          <rect x="0" y="104" width="278" height="56" rx="9" fill="#1B1C26" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="14" cy="124" r="4" fill="#A855F7"/>
+          <text x="26" y="128" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">chrome_screenshot</text>
+          <text x="266" y="127" text-anchor="end" fill="#71717A" font-family="ui-monospace, monospace" font-size="10">annotate · 196ms</text>
+          <text x="26" y="146" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="11.5">Set-of-Mark ref_12..ref_14</text>
+        
+          <rect x="0" y="170" width="278" height="56" rx="9" fill="#1B1C26" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="14" cy="190" r="4" fill="#6366F1"/>
+          <text x="26" y="194" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">chrome_read_page</text>
+          <text x="266" y="193" text-anchor="end" fill="#71717A" font-family="ui-monospace, monospace" font-size="10">iframes · 14ms</text>
+          <text x="26" y="212" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="11.5">Pierced 3 Shadow DOMs</text>
+        
+          <rect x="0" y="236" width="278" height="56" rx="9" fill="#1B1C26" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="14" cy="256" r="4" fill="#10B981"/>
+          <text x="26" y="260" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">chrome_tabs_create</text>
+          <text x="266" y="259" text-anchor="end" fill="#71717A" font-family="ui-monospace, monospace" font-size="10">group · 22ms</text>
+          <text x="26" y="278" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="11.5">Opened Gemini 4 Live docs</text>
+        
+          <rect x="0" y="302" width="278" height="56" rx="9" fill="#1B1C26" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="14" cy="322" r="4" fill="#F43F5E"/>
+          <text x="26" y="326" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">chrome_session_replay</text>
+          <text x="266" y="325" text-anchor="end" fill="#71717A" font-family="ui-monospace, monospace" font-size="10">24 frames</text>
+          <text x="26" y="344" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="11.5">Recording HTML filmstrip</text>
+        
+    </g>
+  </g>
+  </g>
+</svg>

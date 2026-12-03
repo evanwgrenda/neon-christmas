@@ -35,13 +35,13 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 > `✦` Lit / Shipped · `◐` Building · `✧` Unlit / Queued *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `1 / 25` days lit (4%) · `2` drops shipped · `2` banked
+**Progress:** `3 / 25` days lit (12%) · `6` drops shipped · `0` banked
 
 | Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
 | :---: | :---: | :--- | :--- | :--- |
-| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) ([Log](./memory/ship-logs/day-01-neon-christmas.md))<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) ([Log](./memory/ship-logs/day-01-la-flood-tracker.md)) |
-| 02 | `✧ UNLIT` | Neon Social Shipper | Act I | — |
-| 03 | `✧ UNLIT` | The Neon Queue | Act I | — |
+| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
+| 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder (grenda.ai)** + **Antigravity Chrome Plugin** | Act I | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
+| 03 | `✦ LIVE ×2` | **GCP Secret Manager (Zero-Touch API Keys)** + **Neon Live Avatar (avatar.grenda.ai)** | Act I | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md) |
 | 04 | `✧ UNLIT` | Neon Mirror | Act I | — |
 | 05 | `✧ UNLIT` | Neon Bouncer | Act I | — |
 | 06 | `✧ UNLIT` | Second Brain Context Router | Act I | — |
@@ -64,11 +64,6 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 | 23 | `✧ UNLIT` | Endurance Trial II: Self-Red-Teamed Ship | Act IV | — |
 | 24 | `✧ UNLIT` | Christmas Eve Full Autonomy Rehearsal | Act IV | — |
 | 25 | `✧ UNLIT` | Autonomous Christmas Drop + create-neon-studio | Act IV | — |
-
-### ◐ Banked Release Buffer (2 Ready)
-
-- **New Personal Website** (`neon-personal-website`) — Fresh personal builder site built with Gemini 4 Neon & Antigravity—banked and ready to deploy.
-- **Antigravity Chrome Plugin** (`neon-antigravity-chrome`) — Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.
 <!-- NEON_SWITCHBOARD_END -->
 
 ---
@@ -98,6 +93,8 @@ This installs:
   * `neon-genesis` — Anti-Slop Gate, spec author, and standalone daily repo scaffolder
   * `neon-ship` — Plugin validator, GitHub publisher, Obsidian vault evolver, and Hub syncer
   * `neon-social` — LinkedIn fold formatter, URL-optimized X thread builder, and `1080×1350` Instagram neon carousel renderer
+  * `neon-fork-ready` — Upgrades any repo with a tailored interactive Setup Interviewer before publishing
+  * `setup-neon-studio` — Built-in 60-second onboarding interviewer for anyone who clones or forks this hub
 
 ### Clone & Open Locally
 
@@ -131,9 +128,10 @@ npm run mission-control
 ```
 
 Includes:
-1. **25-Node Switchboard (`✧` → `✦`)** with one-click install commands and repo links.
+1. **25-Node Switchboard (`✧` → `✦`)** with one-click install commands, live app URLs, and repo links.
 2. **Live Obsidian Second Brain Reader** with wikilink navigation and tag filters.
 3. **Social Pack Previewer** showing exact LinkedIn `...more` fold cutoffs, X threads, and rendered `1080×1350` Instagram neon carousels.
+4. **First-Party Telemetry, GCP Spend & Cost Controls Dashboard** powered by `/t.js` + Firestore (`neon-christmas-2026`).
 
 ---
 
