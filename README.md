@@ -29,7 +29,7 @@ Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity p
 | **✦ [Neon Optimize](https://github.com/evanwgrenda/neon-optimize)** (`optimize-app`) | **Zero-dependency app optimization loop** for Gemini 4 Neon: interviews your repo, locks real baseline benchmarks & regression gates, supports **Solo, `/goal`, and `/swarm`** strategies, and generates a visual HTML improvement report. | `agy plugin install https://github.com/evanwgrenda/neon-optimize` |
 | **✦ [Native HTML Viewer](https://github.com/evanwgrenda/neon-html-viewer)** (`html-viewer`) | **Native `.html` preview inside Antigravity:** click any HTML file for a side-panel MCP App preview with split source editing, responsive viewports, live watch, in-place save, and console capture. | `agy plugin install https://github.com/evanwgrenda/neon-html-viewer` |
 | **✦ [GCP Secret Manager](https://github.com/evanwgrenda/neon-gcp-secret-manager)** (`gcp-secret-manager`) | **Zero-touch API keys:** store keys once in Google Cloud Secret Manager with automatic runtime fallback and zero-echo `chmod 600` `.env` hydration. | `agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager` |
-| **✦ [Antigravity Chrome](https://github.com/evanwgrenda/neon-antigravity-chrome)** (`chrome-control`) | **Zero-dependency live Chrome control:** pure-Node MCP bridge + 29-tool MV3 extension (Shadow DOM/iframes, Set-of-Mark screenshots, session replay). | `agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome` |
+| **✦ [Antigravity Chrome](https://github.com/evanwgrenda/neon-antigravity-chrome)** (`chrome-control`) | **Zero-dependency live Chrome control:** pure-Node MCP bridge + 30-tool MV3 extension (Shadow DOM/iframes, Set-of-Mark screenshots, Tailscale remote bridge, Lend-a-Tab, 2FA/login handoff, session replay). | `agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome` |
 | **✦ [3D Town Portfolio Builder](https://github.com/evanwgrenda/neon-3d-town-portfolio)** | **`/swarm` 3D city builder:** turn any bio into an interactive, playable 3D isometric city website with automated visual QA ([live example](https://grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-3d-town-portfolio` |
 | **✦ [Neon Live Avatar](https://github.com/evanwgrenda/neon-live-avatar)** (`neon-live-avatar`) | **Real-time talking-head avatar** powered by Gemini 4 Live API + Anam.ai, dynamically grounded in your portfolio ([live demo](https://avatar.grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-live-avatar` |
 | **✦ [LA Rain Observatory](https://github.com/evanwgrenda/neon-la-flood-tracker)** (`la-flood-tracker`) | **3D weather & flood observatory** combining NOAA MRMS radar, HRRR forecasts, burn-scar risk, and USGS gauges ([live app](https://larain.grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker` |
@@ -39,6 +39,14 @@ Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity p
 > agy plugin install https://github.com/evanwgrenda/neon-optimize
 > ```
 > Then open any repo and prompt: **`"Interview me to optimize my app and set up a benchmark loop"`**
+
+### Community Plugins & Skills I Like
+
+Awesome open-source MCP servers, plugins, and Agent Skills built by other builders *(tracked in [`registry/community-plugins.json`](./registry/community-plugins.json))*:
+
+| Plugin / Skill | Builder | What It Does | Repo |
+| :--- | :--- | :--- | :--- |
+| **[Gemini Decisions MCP](https://github.com/osamuraiegg/gemini-decisions-mcp)** | [@osamuraiegg](https://github.com/osamuraiegg) | MCP server, Agent Skill, and Python toolkit for Google's Gemini Decisions API (`gemini-decision-1`) with strict multimodal MIME handling. | [github.com/osamuraiegg/gemini-decisions-mcp](https://github.com/osamuraiegg/gemini-decisions-mcp) |
 
 ### Factory Skills Bundled in This Hub (`neon-christmas`)
 
