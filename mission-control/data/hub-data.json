@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-04T04:55:11.887Z",
+  "generatedAt": "2026-12-04T18:05:47.867Z",
   "stats": {
-    "litDaysCount": 3,
+    "litDaysCount": 4,
     "totalDays": 25,
-    "percent": 12,
-    "shippedDropsCount": 7,
-    "buildingDropsCount": 1,
+    "percent": 16,
+    "shippedDropsCount": 8,
+    "buildingDropsCount": 0,
     "bankedDropsCount": 0,
-    "vaultNotesCount": 22,
+    "vaultNotesCount": 23,
     "memoryLines": 48,
     "socialPacksCount": 7
   },
@@ -17,7 +17,7 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-03T16:40:00-08:00",
+    "updatedAt": "2026-12-04T10:05:00-08:00",
     "days": [
       {
         "day": 1,
@@ -57,10 +57,10 @@
         "day": 4,
         "date": "2026-12-04",
         "act": "Sprint",
-        "theme": "NEON HARNESS ARCADE",
-        "status": "building",
+        "theme": "Native HTML Viewer MCP App",
+        "status": "shipped",
         "dropIds": [
-          "neon-harness"
+          "neon-html-viewer"
         ]
       },
       {
@@ -416,23 +416,24 @@
         }
       },
       {
-        "id": "neon-harness",
-        "slug": "neon-harness",
+        "id": "neon-html-viewer",
+        "slug": "neon-html-viewer",
         "day": 4,
         "featured": true,
-        "status": "building",
-        "category": "experiment",
-        "title": "NEON HARNESS ARCADE",
-        "tagline": "First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.",
-        "repoName": "neon-harness",
-        "repoUrl": "",
+        "status": "shipped",
+        "category": "factory-organ",
+        "title": "Native HTML Viewer (Antigravity MCP App)",
+        "tagline": "Click any .html or .htm file in Antigravity to render it natively with responsive viewports, live split-view editing, console capture, auto-refresh, and in-place save.",
+        "repoName": "neon-html-viewer",
+        "repoUrl": "https://github.com/evanwgrenda/neon-html-viewer",
         "liveUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-html-viewer",
+        "shipLog": "memory/ship-logs/day-04-neon-html-viewer.md",
+        "shippedAt": "2026-12-04",
         "highlights": [
-          "Built with Three.js, React 19, TypeScript, HTML5 Canvas CRT cabinets, and Web Audio synth",
-          "Currently simplifying all 6 cabinets to a clear, step-by-step level"
+          "Native .html/.htm custom viewer inside Antigravity's side panel with Preview, Split & Source modes",
+          "Responsive viewport presets (Full, Desktop, Tablet, Mobile), live Watch auto-refresh, and Cmd+S in-place save",
+          "Console & runtime error drawer with one-click Attach to prompt — zero runtime dependencies"
         ],
         "posts": {
           "linkedin": "",
@@ -453,16 +454,16 @@
         "type": "backlog",
         "title": "True Build Queue",
         "status": "live",
-        "updated": "2026-12-03",
+        "updated": "2026-12-04",
         "tags": [
           "neon-christmas",
           "backlog"
         ]
       },
       "wikilinks": [],
-      "lines": 34,
-      "words": 240,
-      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (7)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n\n## ◐ Building Now (1)\n\n- **`neon-harness` — NEON HARNESS ARCADE:** First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
+      "lines": 31,
+      "words": 237,
+      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (8)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
     },
     {
       "id": "DECISIONS",
@@ -935,6 +936,31 @@
       "lines": 25,
       "words": 90,
       "body": "# ✦ Day 03 — Neon Optimize (`neon-optimize`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-optimize\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-optimize`\n\n## What Shipped\n- **Zero-dependency Antigravity plugin & Agent Skill (v1.2.0):** Interviews you about any GitHub repo or local app, auto-detects stack and tests, locks exact baseline metrics, and runs verified keep/revert optimization loops.\n- **Supports Solo, `/goal`, and Goal-Driven `/swarm` Strategies:** Lets Gemini 4 Neon do the heavy lifting while enforcing real regression gates and generating a visual HTML improvement report.\n- **Pure Node.js built-ins:** Zero `package.json`, zero `node_modules`, zero `npm install`."
+    },
+    {
+      "id": "ship-logs/day-04-neon-html-viewer",
+      "path": "memory/ship-logs/day-04-neon-html-viewer.md",
+      "folder": "ship-logs",
+      "title": "Day 04 — Native HTML Viewer (`neon-html-viewer`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "4",
+        "drop": "neon-html-viewer",
+        "repo": "evanwgrenda/neon-html-viewer",
+        "status": "shipped",
+        "shipped_at": "2026-12-04",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-04",
+          "mcp-app",
+          "html-viewer"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 26,
+      "words": 126,
+      "body": "# ✦ Day 04 — Native HTML Viewer (`neon-html-viewer`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-html-viewer\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-html-viewer`\n\n## What Shipped\n- **Native Click-to-View Antigravity MCP App:** Registers a native custom viewer for `.html` and `.htm` files via `com.google.antigravity/ui` `file` entrypoints — click any HTML file in Antigravity's tree, `Cmd+P`, or chat links to render it immediately in a side-panel tab.\n- **Preview, Split & Source Modes + In-Place Save (`Cmd+S`):** Edit source live side-by-side with debounced preview updates, switch responsive viewports (`Full`, `1280px`, `768px`, `390×844`), and toggle live `Watch` auto-refresh.\n- **Console & Error Drawer:** Captures `console.*`, uncaught exceptions, and CSP notices with one-click **Attach** to send errors straight to your next prompt.\n- **Zero-Dependency Runtime:** Single-file `ui/viewer.html` + pure Node.js MCP stdio server (`server/mcp-server.mjs`)."
     },
     {
       "id": "ship-logs/drop-antigravity-chrome",

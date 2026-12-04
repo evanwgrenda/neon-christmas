@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-03T16:40:00-08:00",
+  "updatedAt": "2026-12-04T10:05:00-08:00",
   "days": [
     {
       "day": 1,
@@ -44,10 +44,10 @@
       "day": 4,
       "date": "2026-12-04",
       "act": "Sprint",
-      "theme": "NEON HARNESS ARCADE",
-      "status": "building",
+      "theme": "Native HTML Viewer MCP App",
+      "status": "shipped",
       "dropIds": [
-        "neon-harness"
+        "neon-html-viewer"
       ]
     },
     {
@@ -403,23 +403,24 @@
       }
     },
     {
-      "id": "neon-harness",
-      "slug": "neon-harness",
+      "id": "neon-html-viewer",
+      "slug": "neon-html-viewer",
       "day": 4,
       "featured": true,
-      "status": "building",
-      "category": "experiment",
-      "title": "NEON HARNESS ARCADE",
-      "tagline": "First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.",
-      "repoName": "neon-harness",
-      "repoUrl": "",
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Native HTML Viewer (Antigravity MCP App)",
+      "tagline": "Click any .html or .htm file in Antigravity to render it natively with responsive viewports, live split-view editing, console capture, auto-refresh, and in-place save.",
+      "repoName": "neon-html-viewer",
+      "repoUrl": "https://github.com/evanwgrenda/neon-html-viewer",
       "liveUrl": "",
-      "installCmd": "",
-      "shipLog": "",
-      "shippedAt": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-html-viewer",
+      "shipLog": "memory/ship-logs/day-04-neon-html-viewer.md",
+      "shippedAt": "2026-12-04",
       "highlights": [
-        "Built with Three.js, React 19, TypeScript, HTML5 Canvas CRT cabinets, and Web Audio synth",
-        "Currently simplifying all 6 cabinets to a clear, step-by-step level"
+        "Native .html/.htm custom viewer inside Antigravity's side panel with Preview, Split & Source modes",
+        "Responsive viewport presets (Full, Desktop, Tablet, Mobile), live Watch auto-refresh, and Cmd+S in-place save",
+        "Console & runtime error drawer with one-click Attach to prompt — zero runtime dependencies"
       ],
       "posts": {
         "linkedin": "",

@@ -27,6 +27,7 @@ Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity p
 | Skill / Plugin | What It Does | One-Command Install |
 | :--- | :--- | :--- |
 | **✦ [Neon Optimize](https://github.com/evanwgrenda/neon-optimize)** (`optimize-app`) | **Zero-dependency app optimization loop** for Gemini 4 Neon: interviews your repo, locks real baseline benchmarks & regression gates, supports **Solo, `/goal`, and `/swarm`** strategies, and generates a visual HTML improvement report. | `agy plugin install https://github.com/evanwgrenda/neon-optimize` |
+| **✦ [Native HTML Viewer](https://github.com/evanwgrenda/neon-html-viewer)** (`html-viewer`) | **Native `.html` preview inside Antigravity:** click any HTML file for a side-panel MCP App preview with split source editing, responsive viewports, live watch, in-place save, and console capture. | `agy plugin install https://github.com/evanwgrenda/neon-html-viewer` |
 | **✦ [GCP Secret Manager](https://github.com/evanwgrenda/neon-gcp-secret-manager)** (`gcp-secret-manager`) | **Zero-touch API keys:** store keys once in Google Cloud Secret Manager with automatic runtime fallback and zero-echo `chmod 600` `.env` hydration. | `agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager` |
 | **✦ [Antigravity Chrome](https://github.com/evanwgrenda/neon-antigravity-chrome)** (`chrome-control`) | **Zero-dependency live Chrome control:** pure-Node MCP bridge + 29-tool MV3 extension (Shadow DOM/iframes, Set-of-Mark screenshots, session replay). | `agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome` |
 | **✦ [3D Town Portfolio Builder](https://github.com/evanwgrenda/neon-3d-town-portfolio)** | **`/swarm` 3D city builder:** turn any bio into an interactive, playable 3D isometric city website with automated visual QA ([live example](https://grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-3d-town-portfolio` |
@@ -62,14 +63,14 @@ Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-
 > `✦` Lit / Shipped · `◐` Building · `✧` Open *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `3 / 25` days lit (12%) · `7` shipped · `1` building
+**Progress:** `4 / 25` days lit (16%) · `8` shipped
 
 | Day | Status | Drops | Links |
 | :---: | :---: | :--- | :--- |
 | 01 | `✦ LIVE ×2` | **Neon Christmas — Master Hub & Second Brain** + **LA Rain — Live Weather & Flood Observatory** | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) · [Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
 | 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder** + **Antigravity Chrome Plugin** | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
 | 03 | `✦ LIVE ×3` | **GCP Secret Manager — Zero-Touch API Keys** + **Neon Live Avatar** + **Neon Optimize — Guided App Optimization Loop** | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md)<br />[neon-optimize](https://github.com/evanwgrenda/neon-optimize) · [Log](./memory/ship-logs/day-03-neon-optimize.md) |
-| 04 | `◐ BUILDING` | *NEON HARNESS ARCADE* | `neon-harness` *(in progress)* |
+| 04 | `✦ LIVE` | **Native HTML Viewer (Antigravity MCP App)** | [neon-html-viewer](https://github.com/evanwgrenda/neon-html-viewer) · [Log](./memory/ship-logs/day-04-neon-html-viewer.md) |
 | 05–25 | `✧ OPEN` | *21 open sprint slots* | — |
 <!-- NEON_SWITCHBOARD_END -->
 

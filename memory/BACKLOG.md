@@ -2,7 +2,7 @@
 type: backlog
 title: True Build Queue
 status: live
-updated: 2026-12-03
+updated: 2026-12-04
 tags:
   - neon-christmas
   - backlog
@@ -12,7 +12,7 @@ tags:
 
 > Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)
 
-## ✦ Shipped (7)
+## ✦ Shipped (8)
 
 | Day | Slug | Repo / Live | Summary |
 | :---: | :--- | :--- | :--- |
@@ -23,10 +23,7 @@ tags:
 | 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |
 | 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |
 | 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |
-
-## ◐ Building Now (1)
-
-- **`neon-harness` — NEON HARNESS ARCADE:** First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.
+| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |
 
 ## ✧ Up Next (True Backlog)
 
