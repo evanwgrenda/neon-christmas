@@ -1,0 +1,11 @@
+In the future, you'll speak to your computer — not type.
+
+With Google launching Gemini 4 Live, I asked Antigravity to build an avatar that looks like me, sounds like me, and knows everything it's learned about me.
+
+The craziest part? It went straight into my Google Photos and pulled the exact headshot with the right dimensions and profile. Something simple — and another reason building with Antigravity is awesome.
+
+Talk to my AI twin live at avatar.grenda.ai.
+
+Personal sprint built on my own time — code and opinions are my own.
+
+#NeonChristmas #Gemini4Live #GoogleAntigravity #VoiceAI #BuildInPublic

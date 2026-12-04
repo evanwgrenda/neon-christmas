@@ -35,39 +35,15 @@ The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permane
 > `✦` Lit / Shipped · `◐` Building · `✧` Unlit / Queued *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `3 / 25` days lit (12%) · `6` drops shipped · `1` banked
+**Progress:** `3 / 25` days lit (12%) · `7` shipped · `1` building
 
-| Day | Status | Drops Shipped / Planned | Act | Repos & Logs |
-| :---: | :---: | :--- | :--- | :--- |
-| 01 | `✦ LIVE ×2` | **Master Hub + Obsidian Second Brain + Social Factory** + **LA Rain — Live Weather & Flood Observatory** | Act I | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) · [Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
-| 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder (grenda.ai)** + **Antigravity Chrome Plugin** | Act I | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
-| 03 | `✦ LIVE ×2` | **GCP Secret Manager (Zero-Touch API Keys)** + **Neon Live Avatar (avatar.grenda.ai)** | Act I | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md) |
-| 04 | `✧ UNLIT` | Neon Mirror | Act I | — |
-| 05 | `✧ UNLIT` | Neon Bouncer | Act I | — |
-| 06 | `✧ UNLIT` | Second Brain Context Router | Act I | — |
-| 07 | `✧ UNLIT` | Async Night-Shift Loop | Act I | — |
-| 08 | `✧ UNLIT` | Comment Scout | Act II | — |
-| 09 | `✧ UNLIT` | 3-Agent Ship Crew | Act II | — |
-| 10 | `✧ UNLIT` | Neon MCP Meter | Act II | — |
-| 11 | `✧ UNLIT` | Multimodal Taste Judge | Act II | — |
-| 12 | `✧ UNLIT` | 3-Tier Hybrid Token Router | Act II | — |
-| 13 | `✧ UNLIT` | Audience Queue Drop #1 | Act II | — |
-| 14 | `✧ UNLIT` | Audience Queue Drop #2 | Act II | — |
-| 15 | `✧ UNLIT` | Ticket Killer (Vision & Anti-Scam Gate) | Act III | — |
-| 16 | `✧ UNLIT` | Ticket Killer (Single-Use Card & Receipt) | Act III | — |
-| 17 | `✧ UNLIT` | Pay-Per-Run Agent Gateway | Act III | — |
-| 18 | `✧ UNLIT` | Raspberry Pi Talking Neon Desk Buddy | Act III | — |
-| 19 | `✧ UNLIT` | Physical Ship Switch & Amber Star Sign | Act III | — |
-| 20 | `✧ UNLIT` | Talking Pi Anti-Slop Desk Ornament | Act III | — |
-| 21 | `✧ UNLIT` | Audience Hardware / Agent Wildcard | Act III | — |
-| 22 | `✧ UNLIT` | Endurance Trial I: Self-Selected Build | Act IV | — |
-| 23 | `✧ UNLIT` | Endurance Trial II: Self-Red-Teamed Ship | Act IV | — |
-| 24 | `✧ UNLIT` | Christmas Eve Full Autonomy Rehearsal | Act IV | — |
-| 25 | `✧ UNLIT` | Autonomous Christmas Drop + create-neon-studio | Act IV | — |
-
-### ◐ Banked Release Buffer (1 Ready)
-
-- **Neon Optimize (Guided App Optimization Loop)** (`neon-optimize`) — Interview-driven app optimization skill: inspects your repo, locks exact benchmarks & regression gates, and runs a baseline -> edit -> measure -> keep/revert loop (solo, /goal, or /swarm).
+| Day | Status | Drops | Links |
+| :---: | :---: | :--- | :--- |
+| 01 | `✦ LIVE ×2` | **Neon Christmas — Master Hub & Second Brain** + **LA Rain — Live Weather & Flood Observatory** | [neon-christmas](https://github.com/evanwgrenda/neon-christmas) · [Live](https://neon.grenda.ai) · [Log](./memory/ship-logs/day-01-neon-christmas.md)<br />[neon-la-flood-tracker](https://github.com/evanwgrenda/neon-la-flood-tracker) · [Live](https://larain.grenda.ai) · [Log](./memory/ship-logs/day-01-la-flood-tracker.md) |
+| 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder** + **Antigravity Chrome Plugin** | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
+| 03 | `✦ LIVE ×3` | **GCP Secret Manager — Zero-Touch API Keys** + **Neon Live Avatar** + **Neon Optimize — Guided App Optimization Loop** | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md)<br />[neon-optimize](https://github.com/evanwgrenda/neon-optimize) · [Log](./memory/ship-logs/day-03-neon-optimize.md) |
+| 04 | `◐ BUILDING` | *NEON HARNESS ARCADE* | `neon-harness` *(in progress)* |
+| 05–25 | `✧ OPEN` | *21 open sprint slots* | — |
 <!-- NEON_SWITCHBOARD_END -->
 
 ---

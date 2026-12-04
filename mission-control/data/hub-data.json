@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-03T23:10:58.139Z",
+  "generatedAt": "2026-12-04T00:43:12.152Z",
   "stats": {
     "litDaysCount": 3,
     "totalDays": 25,
     "percent": 12,
-    "shippedDropsCount": 6,
-    "buildingDropsCount": 0,
-    "bankedDropsCount": 1,
-    "vaultNotesCount": 21,
+    "shippedDropsCount": 7,
+    "buildingDropsCount": 1,
+    "bankedDropsCount": 0,
+    "vaultNotesCount": 22,
     "memoryLines": 47,
-    "socialPacksCount": 6
+    "socialPacksCount": 7
   },
   "registry": {
     "project": "Neon Christmas",
@@ -17,13 +17,13 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-03T23:04:20.566Z",
+    "updatedAt": "2026-12-03T16:40:00-08:00",
     "days": [
       {
         "day": 1,
         "date": "2026-12-01",
-        "act": "Act I: The Nervous System",
-        "theme": "Master Hub, Obsidian Second Brain & LA Live Flood Tracker",
+        "act": "Sprint",
+        "theme": "Master Hub, Second Brain & LA Rain Observatory",
         "status": "shipped",
         "dropIds": [
           "neon-christmas",
@@ -33,7 +33,7 @@
       {
         "day": 2,
         "date": "2026-12-02",
-        "act": "Act I: The Nervous System",
+        "act": "Sprint",
         "theme": "3D Town Portfolio Builder & Antigravity Chrome Plugin",
         "status": "shipped",
         "dropIds": [
@@ -44,221 +44,192 @@
       {
         "day": 3,
         "date": "2026-12-03",
-        "act": "Act I: The Nervous System",
-        "theme": "GCP Secret Manager Skill & Real-Time Gemini 4 Live Avatar",
+        "act": "Sprint",
+        "theme": "GCP Secret Manager, Live Avatar & Neon Optimize",
         "status": "shipped",
         "dropIds": [
           "gcp-secret-manager",
-          "live-avatar"
+          "live-avatar",
+          "neon-optimize"
         ]
       },
       {
         "day": 4,
         "date": "2026-12-04",
-        "act": "Act I: The Nervous System",
-        "theme": "Adversarial 1M-Context Reverse-Prompt Audit",
-        "status": "unlit",
+        "act": "Sprint",
+        "theme": "NEON HARNESS ARCADE",
+        "status": "building",
         "dropIds": [
-          "neon-mirror"
+          "neon-harness"
         ]
       },
       {
         "day": 5,
         "date": "2026-12-05",
-        "act": "Act I: The Nervous System",
-        "theme": "Plugin Supply-Chain Red-Teaming",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "neon-bouncer"
-        ]
+        "dropIds": []
       },
       {
         "day": 6,
         "date": "2026-12-06",
-        "act": "Act I: The Nervous System",
-        "theme": "Cross-Repo Second Brain Context Routing",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "brain-router"
-        ]
+        "dropIds": []
       },
       {
         "day": 7,
         "date": "2026-12-07",
-        "act": "Act I: The Nervous System",
-        "theme": "Async Overnight /swarm Build Loop",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "night-shift"
-        ]
+        "dropIds": []
       },
       {
         "day": 8,
         "date": "2026-12-08",
-        "act": "Act II: The Workforce",
-        "theme": "Audience Comment Scouting",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "comment-scout"
-        ]
+        "dropIds": []
       },
       {
         "day": 9,
         "date": "2026-12-09",
-        "act": "Act II: The Workforce",
-        "theme": "Multi-Agent Ship Crew Plugin",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "ship-crew"
-        ]
+        "dropIds": []
       },
       {
         "day": 10,
         "date": "2026-12-10",
-        "act": "Act II: The Workforce",
-        "theme": "Gmail MCP Quota & Retry Circuit Breaker",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "neon-mcp-meter"
-        ]
+        "dropIds": []
       },
       {
         "day": 11,
         "date": "2026-12-11",
-        "act": "Act II: The Workforce",
-        "theme": "Multimodal Visual Taste Judge",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "taste-judge"
-        ]
+        "dropIds": []
       },
       {
         "day": 12,
         "date": "2026-12-12",
-        "act": "Act II: The Workforce",
-        "theme": "3-Tier Local/Hydrogen/Neon Model Router",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "token-router"
-        ]
+        "dropIds": []
       },
       {
         "day": 13,
         "date": "2026-12-13",
-        "act": "Act II: The Workforce",
-        "theme": "Audience Queue Drop #1",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 14,
         "date": "2026-12-14",
-        "act": "Act II: The Workforce",
-        "theme": "Audience Queue Drop #2",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 15,
         "date": "2026-12-15",
-        "act": "Act III: Real-World Agency",
-        "theme": "SMS Parking Ticket Vision & Anti-Scam Gate",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "ticket-killer"
-        ]
+        "dropIds": []
       },
       {
         "day": 16,
         "date": "2026-12-16",
-        "act": "Act III: Real-World Agency",
-        "theme": "Single-Use Card Checkout & Receipt Agent",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "ticket-killer-pay"
-        ]
+        "dropIds": []
       },
       {
         "day": 17,
         "date": "2026-12-17",
-        "act": "Act III: Real-World Agency",
-        "theme": "Pay-Per-Run Micro-Agent Gateway",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "paid-agent-gateway"
-        ]
+        "dropIds": []
       },
       {
         "day": 18,
         "date": "2026-12-18",
-        "act": "Act III: Real-World Agency",
-        "theme": "Raspberry Pi Talking Neon Desk Buddy",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "pi-neon-desk-buddy"
-        ]
+        "dropIds": []
       },
       {
         "day": 19,
         "date": "2026-12-19",
-        "act": "Act III: Real-World Agency",
-        "theme": "Physical Ship Switch & Amber Star Sign",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "pi-ship-switch"
-        ]
+        "dropIds": []
       },
       {
         "day": 20,
         "date": "2026-12-20",
-        "act": "Act III: Real-World Agency",
-        "theme": "Talking Pi Anti-Slop Desk Ornament",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "pi-desk-critic"
-        ]
+        "dropIds": []
       },
       {
         "day": 21,
         "date": "2026-12-21",
-        "act": "Act III: Real-World Agency",
-        "theme": "Audience Hardware / Agent Wildcard",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 22,
         "date": "2026-12-22",
-        "act": "Act IV: The Christmas Finale",
-        "theme": "Endurance Trial I: Self-Selected Build",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 23,
         "date": "2026-12-23",
-        "act": "Act IV: The Christmas Finale",
-        "theme": "Endurance Trial II: Self-Red-Teamed Ship",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 24,
         "date": "2026-12-24",
-        "act": "Act IV: The Christmas Finale",
-        "theme": "Christmas Eve Full Autonomy Rehearsal",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
         "dropIds": []
       },
       {
         "day": 25,
         "date": "2026-12-25",
-        "act": "Act IV: The Christmas Finale",
-        "theme": "Autonomous Christmas Drop + create-neon-studio",
+        "act": "Sprint",
+        "theme": "Open slot",
         "status": "unlit",
-        "dropIds": [
-          "create-neon-studio"
-        ]
+        "dropIds": []
       }
     ],
     "drops": [
@@ -269,25 +240,50 @@
         "featured": true,
         "status": "shipped",
         "category": "factory-organ",
-        "title": "Master Hub + Obsidian Second Brain + Social Factory",
-        "tagline": "Bootstrapping the 25-day factory: Obsidian-native Second Brain, Antigravity hooks/skills, Mission Control v1, and LinkedIn/X/IG asset factory.",
+        "title": "Neon Christmas — Master Hub & Second Brain",
+        "tagline": "Obsidian-native Second Brain, Antigravity hooks & skills, Mission Control dashboard, and first-party Firestore telemetry.",
         "repoName": "neon-christmas",
         "repoUrl": "https://github.com/evanwgrenda/neon-christmas",
+        "liveUrl": "https://neon.grenda.ai",
         "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-christmas",
         "shipLog": "memory/ship-logs/day-01-neon-christmas.md",
         "shippedAt": "2026-12-01",
         "highlights": [
-          "Zero-duplication Antigravity plugin + SessionStart memory hook",
+          "Zero-duplication Antigravity plugin with SessionStart memory hook and hub-only cross-chat radar",
           "Public Obsidian vault at memory/ with warm-amber neon CSS snippet",
-          "Zero-build Mission Control v1 switchboard + vault reader + social preview",
-          "Deterministic LinkedIn fold formatter, X thread builder, and 1080x1350 IG neon carousel renderer"
+          "First-party telemetry, GCP spend tracking, and cost controls dashboard"
         ],
         "posts": {
           "linkedin": "",
           "x": "",
           "instagram": ""
-        },
-        "liveUrl": "https://neon.grenda.ai"
+        }
+      },
+      {
+        "id": "la-flood-tracker",
+        "slug": "la-flood-tracker",
+        "day": 1,
+        "featured": false,
+        "status": "shipped",
+        "category": "experiment",
+        "title": "LA Rain — Live Weather & Flood Observatory",
+        "tagline": "Live 3D Greater Los Angeles weather and flood map combining 1 km NOAA MRMS radar, HRRR forecasts, burn-scar risk, and USGS river gauges.",
+        "repoName": "neon-la-flood-tracker",
+        "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "liveUrl": "https://larain.grenda.ai",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
+        "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
+        "shippedAt": "2026-12-01",
+        "highlights": [
+          "1 km NOAA MRMS live precipitation radar + 7-day rolling accumulation",
+          "HRRR 18-hour forecast and burn-scar debris-flow screening",
+          "Live USGS river gauges and road flooding map on Cloud Run"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
       },
       {
         "id": "3d-town-portfolio",
@@ -296,24 +292,24 @@
         "featured": true,
         "status": "shipped",
         "category": "experiment",
-        "title": "3D Town Portfolio Builder (grenda.ai)",
-        "tagline": "Antigravity skill & /swarm blueprint that turns any resume into an interactive 3D isometric city website—live at grenda.ai.",
+        "title": "3D Town Portfolio Builder",
+        "tagline": "Antigravity skill and /swarm blueprint that turns any bio into a playable 3D isometric city website — live at grenda.ai.",
         "repoName": "neon-3d-town-portfolio",
         "repoUrl": "https://github.com/evanwgrenda/neon-3d-town-portfolio",
+        "liveUrl": "https://grenda.ai",
         "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-3d-town-portfolio",
         "shipLog": "memory/ship-logs/day-02-3d-town-portfolio.md",
         "shippedAt": "2026-12-02",
         "highlights": [
-          "8 animated 3D landmarks, cruising mini-cars, coastal waterfront, Day/Sunset toggle, and Spotlight Eye Mode (E)",
-          "Floating editorial Story, Resume & Contact modals plus a 2D Atlas fallback for mobile and accessibility",
-          "Packaged as a reusable Antigravity plugin & /swarm visual-QA blueprint"
+          "8 animated 3D landmarks, cruising mini-cars, coastal waterfront, Day/Sunset toggle, and Spotlight Eye Mode",
+          "Floating Story modals and a 2D Atlas fallback for mobile and accessibility",
+          "Packaged as a reusable Antigravity plugin with automated visual QA"
         ],
         "posts": {
           "linkedin": "",
           "x": "",
           "instagram": ""
-        },
-        "liveUrl": "https://grenda.ai"
+        }
       },
       {
         "id": "antigravity-chrome",
@@ -323,16 +319,17 @@
         "status": "shipped",
         "category": "factory-organ",
         "title": "Antigravity Chrome Plugin",
-        "tagline": "Zero-dependency Antigravity plugin, local multi-session MCP bridge, and MV3 Chrome extension (29 tools) for controlling your live Google Chrome window.",
+        "tagline": "Zero-dependency Antigravity plugin, local multi-session MCP bridge, and 29-tool MV3 extension for controlling your live Chrome browser.",
         "repoName": "neon-antigravity-chrome",
         "repoUrl": "https://github.com/evanwgrenda/neon-antigravity-chrome",
+        "liveUrl": "",
         "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome",
         "shipLog": "memory/ship-logs/drop-antigravity-chrome.md",
         "shippedAt": "2026-12-02",
         "highlights": [
-          "29 MCP tools: Shadow DOM & iframe piercing (f<id>_ref_N), Set-of-Mark annotated & element-cropped screenshots, uploads, drag-and-drop, dialogs, mobile emulation, network bodies, HTML session replay, history & bookmarks",
-          "Zero npm dependencies: pure-Node RFC 6455 WebSocket + linear-time NDJSON bridge (1.4ms p50 round-trip, 196ms 2 MiB screenshots, 8x faster chrome_batch)",
-          "Defense-in-depth safety: Shadow DOM Pause/Stop overlay, domain blocklist, sensitive-action confirmations, 256-bit constant-time auth, and fork-ready 60-second setup interviewer"
+          "29 MCP tools: Shadow DOM & iframe piercing, Set-of-Mark screenshots, network bodies, and HTML session replay",
+          "Zero npm dependencies: pure-Node WebSocket + NDJSON bridge (1.4 ms p50 round-trip)",
+          "Defense-in-depth safety: Pause/Stop overlay, domain blocklist, and 60-second setup interviewer"
         ],
         "posts": {
           "linkedin": "",
@@ -347,17 +344,18 @@
         "featured": true,
         "status": "shipped",
         "category": "factory-organ",
-        "title": "GCP Secret Manager (Zero-Touch API Keys)",
-        "tagline": "Never touch an API key in Antigravity again — Google Cloud Secret Manager skill with runtime fallback & zero-echo .env hydration.",
+        "title": "GCP Secret Manager — Zero-Touch API Keys",
+        "tagline": "Store API keys once in Google Cloud Secret Manager and never paste a key into chat, a repo, or .env again.",
         "repoName": "neon-gcp-secret-manager",
         "repoUrl": "https://github.com/evanwgrenda/neon-gcp-secret-manager",
+        "liveUrl": "",
         "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager",
         "shipLog": "memory/ship-logs/day-03-gcp-secret-manager.md",
         "shippedAt": "2026-12-03",
         "highlights": [
-          "Direct runtime fallback in Node/TypeScript and Python: process.env -> .env -> GCP Secret Manager (in-memory cache, never logged)",
-          "Zero-echo hydrate-env.sh script: refuses git-tracked .env, atomic chmod 600 write, zero secret exposure in argv or stdout",
-          "Includes 60-second setup-gcp-secret-manager onboarding interview skill"
+          "Direct runtime fallback in Node/TS and Python with in-memory caching",
+          "Zero-echo hydrate-env.sh script with git-track guard and atomic chmod 600 write",
+          "Built-in 60-second setup-gcp-secret-manager onboarding interview"
         ],
         "posts": {
           "linkedin": "",
@@ -372,447 +370,69 @@
         "featured": false,
         "status": "shipped",
         "category": "experiment",
-        "title": "Neon Live Avatar (avatar.grenda.ai)",
-        "tagline": "Real-time interactive talking-head avatar powered by Gemini 4 Live API & Anam.ai audio passthrough, grounded dynamically in portfolio data.",
+        "title": "Neon Live Avatar",
+        "tagline": "Real-time interactive talking-head avatar powered by Gemini 4 Live API and Anam.ai audio passthrough, grounded dynamically in portfolio data.",
         "repoName": "neon-live-avatar",
         "repoUrl": "https://github.com/evanwgrenda/neon-live-avatar",
+        "liveUrl": "https://avatar.grenda.ai",
         "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-live-avatar",
         "shipLog": "memory/ship-logs/day-03-live-avatar.md",
         "shippedAt": "2026-12-03",
         "highlights": [
-          "Real-time bidirectional PCM voice over WebSockets (gemini-4-live) with natural barge-in and instant playback flush",
-          "Live talking-head rendering from a real headshot photograph with dynamic knowledge-base grounding",
-          "Deployed on Cloud Run (us-west1) at avatar.grenda.ai using GCP Secret Manager runtime fallback"
+          "Bidirectional PCM voice over WebSockets with natural barge-in and instant playback flush",
+          "Live talking-head animation from a real headshot photograph with dynamic knowledge grounding",
+          "Deployed on Cloud Run at avatar.grenda.ai with GCP Secret Manager runtime fallback"
         ],
         "posts": {
           "linkedin": "",
           "x": "",
           "instagram": ""
-        },
-        "liveUrl": "https://avatar.grenda.ai"
+        }
       },
       {
-        "id": "la-flood-tracker",
-        "slug": "la-flood-tracker",
-        "day": 1,
+        "id": "neon-optimize",
+        "slug": "neon-optimize",
+        "day": 3,
         "featured": false,
         "status": "shipped",
-        "category": "experiment",
-        "title": "LA Rain — Live Weather & Flood Observatory",
-        "tagline": "Live 3D Greater Los Angeles atmospheric & flood observatory: 1 km NOAA MRMS radar, 7-day accumulation, HRRR 18-hour forecast, burn-scar debris-flow screening, river gauges, and road flooding.",
-        "repoName": "neon-la-flood-tracker",
-        "repoUrl": "https://github.com/evanwgrenda/neon-la-flood-tracker",
-        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker",
-        "shipLog": "memory/ship-logs/day-01-la-flood-tracker.md",
-        "shippedAt": "2026-12-01",
+        "category": "factory-organ",
+        "title": "Neon Optimize — Guided App Optimization Loop",
+        "tagline": "Zero-dependency Antigravity skill that interviews your repo, locks baseline benchmarks, and drives Solo, /goal, or /swarm optimization loops with HTML reports.",
+        "repoName": "neon-optimize",
+        "repoUrl": "https://github.com/evanwgrenda/neon-optimize",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-optimize",
+        "shipLog": "memory/ship-logs/day-03-neon-optimize.md",
+        "shippedAt": "2026-12-03",
         "highlights": [
-          "1 km NOAA MRMS live precipitation radar + 7-day accumulation",
-          "HRRR 18-hour forecast & burn-scar debris-flow risk screening",
-          "Live LA river flood gauges & road flooding map on Cloud Run (us-west1)"
+          "Zero npm dependencies — pure Node.js stack detector and keep/revert benchmark runner",
+          "Supports Solo, /goal, and Goal-Driven /swarm strategies with visual HTML improvement reports",
+          "Verifies real metric wins and test suites before keeping any change"
         ],
         "posts": {
           "linkedin": "",
           "x": "",
           "instagram": ""
-        },
-        "liveUrl": "https://larain.grenda.ai"
-      },
-      {
-        "id": "social-shipper",
-        "slug": "social-shipper",
-        "day": null,
-        "featured": false,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Neon Social Shipper",
-        "tagline": "Direct LinkedIn REST, X v2, and Instagram Graph API publisher with dry-run & human approval gates.",
-        "repoName": "neon-social-shipper",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
         }
       },
       {
-        "id": "neon-queue",
-        "slug": "neon-queue",
-        "day": null,
-        "featured": false,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "The Neon Queue",
-        "tagline": "Live audience voting board + Anti-Slop Bouncer + Public Rejection Log.",
-        "repoName": "neon-queue",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "neon-mirror",
-        "slug": "neon-mirror",
+        "id": "neon-harness",
+        "slug": "neon-harness",
         "day": 4,
         "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Neon Mirror",
-        "tagline": "Adversarial reverse-prompt auditor ingesting the full 1M-context Second Brain & audience signals.",
-        "repoName": "neon-mirror",
+        "status": "building",
+        "category": "experiment",
+        "title": "NEON HARNESS ARCADE",
+        "tagline": "First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.",
+        "repoName": "neon-harness",
         "repoUrl": "",
+        "liveUrl": "",
         "installCmd": "",
         "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "neon-bouncer",
-        "slug": "neon-bouncer",
-        "day": 5,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Neon Bouncer",
-        "tagline": "Local Antigravity plugin supply-chain red-teamer rendering a warm-amber terminal Nutrition Label.",
-        "repoName": "neon-bouncer",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "brain-router",
-        "slug": "brain-router",
-        "day": 6,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Second Brain Context Router",
-        "tagline": "Cross-repo SessionStart context slicer + local-model diff watcher.",
-        "repoName": "neon-brain-router",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "night-shift",
-        "slug": "night-shift",
-        "day": 7,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Async Night-Shift Loop",
-        "tagline": "Overnight /swarm runner pulling #1 from The Neon Queue into a morning PR.",
-        "repoName": "neon-night-shift",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "comment-scout",
-        "slug": "comment-scout",
-        "day": 8,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Comment Scout",
-        "tagline": "Harvests LinkedIn, X, and IG comments into structured Obsidian idea seeds.",
-        "repoName": "neon-comment-scout",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "ship-crew",
-        "slug": "ship-crew",
-        "day": 9,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "3-Agent Ship Crew",
-        "tagline": "Architect + Builder + Anti-Slop Reviewer packaged as one multi-agent Antigravity plugin.",
-        "repoName": "neon-ship-crew",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "neon-mcp-meter",
-        "slug": "neon-mcp-meter",
-        "day": 10,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Neon MCP Meter",
-        "tagline": "Weighted Gmail MCP quota guard & HTTP-200 retry-loop circuit breaker.",
-        "repoName": "neon-mcp-meter",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "taste-judge",
-        "slug": "taste-judge",
-        "day": 11,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Multimodal Taste Judge",
-        "tagline": "Automated screenshot capture + Gemini 4 Neon visual audit against TASTE.md.",
-        "repoName": "neon-taste-judge",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "token-router",
-        "slug": "token-router",
-        "day": 12,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "3-Tier Hybrid Token Router",
-        "tagline": "Routes Local Grinder, Gemini 4 Hydrogen, and Gemini 4 Neon workloads with live telemetry.",
-        "repoName": "neon-token-router",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "ticket-killer",
-        "slug": "ticket-killer",
-        "day": 15,
-        "featured": true,
-        "status": "unlit",
-        "category": "paid-agent",
-        "title": "Ticket Killer (Vision & Anti-Scam Gate)",
-        "tagline": "Text a parking ticket photo -> Gemini 4 Neon parses citation -> verifies official .gov portal.",
-        "repoName": "neon-ticket-killer",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "ticket-killer-pay",
-        "slug": "ticket-killer-pay",
-        "day": 16,
-        "featured": true,
-        "status": "unlit",
-        "category": "paid-agent",
-        "title": "Ticket Killer (Single-Use Card & Receipt)",
-        "tagline": "Mints exact-amount Privacy.com virtual card, pays via Playwright, texts back PDF receipt.",
-        "repoName": "neon-ticket-killer-pay",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "paid-agent-gateway",
-        "slug": "paid-agent-gateway",
-        "day": 17,
-        "featured": true,
-        "status": "unlit",
-        "category": "paid-agent",
-        "title": "Pay-Per-Run Agent Gateway",
-        "tagline": "Metered storefront for autonomous micro-agents anyone can actually pay to execute.",
-        "repoName": "neon-paid-agent-gateway",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "pi-neon-desk-buddy",
-        "slug": "pi-neon-desk-buddy",
-        "day": 18,
-        "featured": true,
-        "status": "unlit",
-        "category": "hardware",
-        "title": "Raspberry Pi Talking Neon Desk Buddy",
-        "tagline": "Physical talking AI desk object powered by Raspberry Pi + Gemini Live API.",
-        "repoName": "neon-pi-desk-buddy",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "pi-ship-switch",
-        "slug": "pi-ship-switch",
-        "day": 19,
-        "featured": true,
-        "status": "unlit",
-        "category": "hardware",
-        "title": "Physical Ship Switch & Amber Star Sign",
-        "tagline": "Tactile Raspberry Pi desk switch that triggers neon-ship and lights physical LEDs on new GitHub stars.",
-        "repoName": "neon-pi-ship-switch",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "pi-desk-critic",
-        "slug": "pi-desk-critic",
-        "day": 20,
-        "featured": true,
-        "status": "unlit",
-        "category": "hardware",
-        "title": "Talking Pi Anti-Slop Desk Ornament",
-        "tagline": "Roasts your latest git diff out loud whenever you try to commit boring boilerplate.",
-        "repoName": "neon-pi-desk-critic",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "create-neon-studio",
-        "slug": "create-neon-studio",
-        "day": 25,
-        "featured": true,
-        "status": "unlit",
-        "category": "factory-organ",
-        "title": "Autonomous Christmas Drop + create-neon-studio",
-        "tagline": "100% hands-off Christmas Day build + npx create-neon-studio master fork starter kit.",
-        "repoName": "create-neon-studio",
-        "repoUrl": "",
-        "installCmd": "",
-        "shipLog": "",
-        "shippedAt": "",
-        "highlights": [],
-        "posts": {
-          "linkedin": "",
-          "x": "",
-          "instagram": ""
-        }
-      },
-      {
-        "id": "optimize",
-        "slug": "optimize",
-        "day": null,
-        "featured": false,
-        "status": "banked",
-        "category": "factory-organ",
-        "title": "Neon Optimize (Guided App Optimization Loop)",
-        "tagline": "Interview-driven app optimization skill: inspects your repo, locks exact benchmarks & regression gates, and runs a baseline -> edit -> measure -> keep/revert loop (solo, /goal, or /swarm).",
-        "repoName": "neon-optimize",
-        "repoUrl": "https://github.com/evanwgrenda/neon-optimize",
-        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-optimize",
-        "shipLog": "memory/ship-logs/drop-optimize.md",
         "shippedAt": "",
         "highlights": [
-          "Silent repo recon (detect-stack.mjs) auto-detects stack, test/build scripts, bundle dirs, and benchmark tools before interviewing",
-          "Deterministic bench-runner.mjs enforces multi-run median/p95/CV% noise guards, regression test gates, and --auto-revert",
-          "Emits baseline-locked Solo, /goal, and parallel /swarm optimization workflows plus self-contained visual REPORT.html (SVG trajectory chart & before/after bars) and REPORT.md ledgers"
+          "Built with Three.js, React 19, TypeScript, HTML5 Canvas CRT cabinets, and Web Audio synth",
+          "Currently simplifying all 6 cabinets to a clear, step-by-step level"
         ],
         "posts": {
           "linkedin": "",
@@ -820,38 +440,29 @@
           "instagram": ""
         }
       }
-    ]
+    ],
+    "backlog": []
   },
   "vault": [
     {
       "id": "BACKLOG",
       "path": "memory/BACKLOG.md",
       "folder": "root",
-      "title": "25-Day Build Queue",
+      "title": "True Build Queue",
       "meta": {
         "type": "backlog",
-        "title": "25-Day Build Queue",
+        "title": "True Build Queue",
         "status": "live",
-        "updated": "2026-12-01",
+        "updated": "2026-12-03",
         "tags": [
           "neon-christmas",
           "backlog"
         ]
       },
-      "wikilinks": [
-        "ship-logs/day-01-neon-christmas",
-        "ideas/social-shipper",
-        "ideas/neon-queue",
-        "ideas/neon-mirror",
-        "ideas/neon-bouncer",
-        "ideas/neon-mcp-meter",
-        "TASTE",
-        "ideas/ticket-killer",
-        "ideas/pi-neon-desk-buddy"
-      ],
-      "lines": 47,
-      "words": 477,
-      "body": "# ✦ BACKLOG — Ranked Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Queued / Seeded\n\n## Act I: The Nervous System (Dec 1–7)\n\n| Day | Status | Slug | Idea Note | Category | Core Outcome |\n| :---: | :---: | :--- | :--- | :--- | :--- |\n| 01 | `✦` | `neon-christmas` | [[ship-logs/day-01-neon-christmas]] | Factory Organ | Master Hub, Obsidian Second Brain, Antigravity plugin/hooks, Mission Control v1, Social Asset Factory |\n| 02 | `✧` | `social-shipper` | [[ideas/social-shipper]] | Factory Organ | Direct LinkedIn REST, X v2, and Instagram Graph API publisher with dry-run & approval gate |\n| 03 | `✧` | `neon-queue` | [[ideas/neon-queue]] | Factory Organ | Live audience voting board (`agentusecases.ai` hook) + Anti-Slop Bouncer + Public Rejection Log |\n| 04 | `✧` | `neon-mirror` | [[ideas/neon-mirror]] | Factory Organ | Adversarial Reverse-Prompt Auditor reading full 1M-context vault + comments |\n| 05 | `✧` | `neon-bouncer` | [[ideas/neon-bouncer]] | Factory Organ | Local Antigravity plugin supply-chain red-teamer rendering a warm-amber terminal \"Nutrition Label\" |\n| 06 | `✧` | `brain-router` | — | Factory Organ | Cross-repo `SessionStart` context slicer + local-model diff watcher for the Second Brain |\n| 07 | `✧` | `night-shift` | — | Factory Organ | Async `/swarm` overnight builder pulling #1 from Neon Queue → morning PR |\n\n## Act II: The Workforce (Dec 8–14)\n\n- `✧` **Day 08 — Comment Scout:** Pull LinkedIn/X/IG reactions and ideas directly into `memory/ideas/` + `signals/comments.md`\n- `✧` **Day 09 — 3-Agent Ship Crew Plugin:** Architect + Builder + Anti-Slop Reviewer bundled as one installable plugin\n- `✧` **Day 10 — [[ideas/neon-mcp-meter]]:** Gmail MCP 10x weighted quota tracker & HTTP-200 retry-loop circuit breaker\n- `✧` **Day 11 — Multimodal Taste Judge:** Headless Playwright screenshot → Gemini 4 Neon visual critique against `[[TASTE]]`\n- `✧` **Day 12 — 3-Tier Token Router:** Local Grinder / Gemini 4 Hydrogen / Gemini 4 Neon cost telemetry & routing\n- `✧` **Days 13–14 — Audience-Voted Queue Drops:** Top cards locked by The Neon Queue\n\n## Act III: Real-World Agency & Hardware (Dec 15–21)\n\n- `✧` **Days 15–16 — [[ideas/ticket-killer]]:** SMS/WhatsApp parking ticket vision → `.gov` anti-scam gate → Privacy.com single-use card → Playwright pay + `cities/` PRs\n- `✧` **Day 17 — Paid Micro-Agent Gateway:** Agents people can actually pay to run end-to-end\n- `✧` **Days 18–20 — [[ideas/pi-neon-desk-buddy]] & Raspberry Pi Hardware Builds:** Talking AI desk gadgets wired to Gemini Live API, live GitHub stars, and build telemetry\n- `✧` **Day 21 — Audience-Voted Hardware / Agent Drop**\n\n## Act IV: Christmas Finale (Dec 22–25)\n\n- `✧` **Days 22–24 — Autonomous Endurance Trials:** Factory selects, specs, builds, red-teams, and stages PRs end-to-end\n- `✧` **Day 25 — Autonomous Christmas Drop + `npx create-neon-studio`:** 100% hands-off holiday build + community starter kit"
+      "wikilinks": [],
+      "lines": 34,
+      "words": 240,
+      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (7)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n\n## ◐ Building Now (1)\n\n- **`neon-harness` — NEON HARNESS ARCADE:** First-person 3D walkable arcade hall with 6 step-by-step CRT mini-games teaching how coding agent harnesses work.\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
     },
     {
       "id": "DECISIONS",
@@ -1290,6 +901,31 @@
       "lines": 29,
       "words": 115,
       "body": "# ✦ Day 03 — Neon Live Avatar (`neon-live-avatar`)\n\n- **Live App:** https://avatar.grenda.ai\n- **Repo:** https://github.com/evanwgrenda/neon-live-avatar\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-live-avatar`\n- **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`)\n\n## What Shipped\n- **Real-Time Interactive Talking-Head Avatar** powered by the **Gemini 4 Live API** (`gemini-4-live`) and Anam.ai audio passthrough, rendered live from a real headshot photograph.\n- **Bidirectional PCM Audio + Natural Barge-In:** Streams 16 kHz Int16 PCM microphone input over WebSockets with server-side VAD (`START_OF_ACTIVITY_INTERRUPTS`), browser AEC/NS/AGC, and instant 24 kHz playback buffer flush on interruption.\n- **Dynamic Knowledge Grounding:** Parses `KNOWLEDGE_BASE_PATH` dynamically with strict first-person grounding and polite out-of-scope deflection.\n- **Zero-Touch Secrets:** Loads `GEMINI_API_KEY` automatically via GCP Secret Manager fallback (`neon-gcp-secret-manager`)."
+    },
+    {
+      "id": "ship-logs/day-03-neon-optimize",
+      "path": "memory/ship-logs/day-03-neon-optimize.md",
+      "folder": "ship-logs",
+      "title": "Day 03 — Neon Optimize (`neon-optimize`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "3",
+        "drop": "neon-optimize",
+        "repo": "evanwgrenda/neon-optimize",
+        "status": "shipped",
+        "shipped_at": "2026-12-03",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-03",
+          "optimize",
+          "swarm"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 25,
+      "words": 90,
+      "body": "# ✦ Day 03 — Neon Optimize (`neon-optimize`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-optimize\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-optimize`\n\n## What Shipped\n- **Zero-dependency Antigravity plugin & Agent Skill (v1.2.0):** Interviews you about any GitHub repo or local app, auto-detects stack and tests, locks exact baseline metrics, and runs verified keep/revert optimization loops.\n- **Supports Solo, `/goal`, and Goal-Driven `/swarm` Strategies:** Lets Gemini 4 Neon do the heavy lifting while enforcing real regression gates and generating a visual HTML improvement report.\n- **Pure Node.js built-ins:** Zero `package.json`, zero `node_modules`, zero `npm install`."
     },
     {
       "id": "ship-logs/drop-antigravity-chrome",
@@ -1789,6 +1425,20 @@
         "assets/social/drop-neon-christmas/slide-05.jpg"
       ],
       "heroImage": "assets/social/drop-neon-christmas/hero-1200x628.png"
+    },
+    "drop-neon-live-avatar": {
+      "key": "drop-neon-live-avatar",
+      "mode": "drop",
+      "day": null,
+      "slug": "neon-live-avatar",
+      "label": "Drop · neon-live-avatar",
+      "meta": {},
+      "linkedin": "I built an AI twin of myself today — and on the first live run, it talked back in a woman's voice.\n\nZero errors. SETUP_OK. Then an acoustic pitch audit showed why.\n\nYou can talk to the finished version live right now at https://avatar.grenda.ai (Day 3 of Neon Christmas). Click Start Conversation, interrupt it mid-sentence, or tap a prompt pill — it streams 1152×768 HD WebRTC video in my real cloned voice, grounded strictly in my real bio and builds.\n\nThree real problems we hit and solved today:\n\n1. Uncanny WebGL mesh → Anam Audio Passthrough\nStarted with a client-side MediaPipe 478-landmark WebGL2 warp (416 tris). Fast 10ms lip-sync, weird rubbery mouth stretching. Switched to Anam.ai Audio Passthrough (cara-4), turned Anam's brain and voice completely off, and piped raw 24kHz Gemini audio straight into a photorealistic neural face at 51ms audio-to-frame sync.\n\n2. The silent 200 Hz voice fallback\nInline Gemini voice replication returned SETUP_OK — then quietly dropped back to a 200.0 Hz female default because native Live replication requires Paid Tier 3. My voice sits at 131.9 Hz.\n\nAn acoustic F0 pitch audit caught it immediately and led to a real-time hybrid pipeline: gemini-4-live handles live mic VAD, persona grounding, and 1ms barge-in interrupts, streaming sentence clauses into gemini-3.8-flash-lite-tts with my consent-verified Gemini Voices API ID.\n\nResult: 132.6 Hz output (0.7 Hz vocal match) at 1s opening TTFB.\n\n3. Zero copy-paste API keys\nBuilt a global Antigravity gcp-secret-manager skill along the way so GEMINI_API_KEY and ANAM_API_KEY pull automatically from Google Cloud Secret Manager on Cloud Run (us-west1) — never pasted into chats or repos.\n\nEverything was built by parallel Antigravity /swarm agents (backend-voice, frontend-avatar, verifier, monitor) running on Gemini 4 Neon, locked down in visitor mode with private GCS voice assets so it politely deflects out-of-scope personal questions.\n\nTry talking to my twin at https://avatar.grenda.ai — and cut it off mid-sentence to test the 1ms interrupt. What question should I test it with next?\n\nPersonal creative sprint built on my own time — code, opinions, and neon choices are my own.\n\n#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic\n",
+      "linkedinFirstComment": "",
+      "xThread": [],
+      "instagramCaption": "",
+      "slides": [],
+      "heroImage": ""
     },
     "drop-personal-website": {
       "key": "drop-personal-website",

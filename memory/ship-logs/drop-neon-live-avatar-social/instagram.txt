@@ -1,0 +1,18 @@
+I built an AI twin that talks in my real voice — and on the first test, it answered me in a stranger's 200 Hz female voice.
+
+Zero errors. Just a silent fallback that an acoustic pitch audit caught right away.
+
+Swipe through all 5 slides for the full Day 3 Neon Christmas build log:
+01. Live twin running at avatar.grenda.ai
+02. Why we ditched the 416-triangle WebGL face mesh for Anam.ai Audio Passthrough
+03. The F0 pitch forensics (131.9 Hz real me vs 200.0 Hz fallback → 132.6 Hz hybrid clone, 0.7 Hz match)
+04. The live stack on Cloud Run (gemini-4-live + streaming cloned TTS + 1152×768 WebRTC, 1s TTFB, 1ms barge-in)
+05. How to test it live right now
+
+Built end-to-end with parallel Antigravity /swarm agents on Gemini 4 Neon, with API keys pulled straight from Google Cloud Secret Manager.
+
+Go talk to my twin at avatar.grenda.ai — and try interrupting it mid-sentence.
+
+Personal creative sprint built on my own time — code, opinions, and neon choices are my own.
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic #AI #VoiceAI

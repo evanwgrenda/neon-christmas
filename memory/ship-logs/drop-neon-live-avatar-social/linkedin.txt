@@ -1,0 +1,28 @@
+I built an AI twin of myself today — and on the first live run, it talked back in a woman's voice.
+
+Zero errors. SETUP_OK. Then an acoustic pitch audit showed why.
+
+You can talk to the finished version live right now at https://avatar.grenda.ai (Day 3 of Neon Christmas). Click Start Conversation, interrupt it mid-sentence, or tap a prompt pill — it streams 1152×768 HD WebRTC video in my real cloned voice, grounded strictly in my real bio and builds.
+
+Three real problems we hit and solved today:
+
+1. Uncanny WebGL mesh → Anam Audio Passthrough
+Started with a client-side MediaPipe 478-landmark WebGL2 warp (416 tris). Fast 10ms lip-sync, weird rubbery mouth stretching. Switched to Anam.ai Audio Passthrough (cara-4), turned Anam's brain and voice completely off, and piped raw 24kHz Gemini audio straight into a photorealistic neural face at 51ms audio-to-frame sync.
+
+2. The silent 200 Hz voice fallback
+Inline Gemini voice replication returned SETUP_OK — then quietly dropped back to a 200.0 Hz female default because native Live replication requires Paid Tier 3. My voice sits at 131.9 Hz.
+
+An acoustic F0 pitch audit caught it immediately and led to a real-time hybrid pipeline: gemini-4-live handles live mic VAD, persona grounding, and 1ms barge-in interrupts, streaming sentence clauses into gemini-3.8-flash-lite-tts with my consent-verified Gemini Voices API ID.
+
+Result: 132.6 Hz output (0.7 Hz vocal match) at 1s opening TTFB.
+
+3. Zero copy-paste API keys
+Built a global Antigravity gcp-secret-manager skill along the way so GEMINI_API_KEY and ANAM_API_KEY pull automatically from Google Cloud Secret Manager on Cloud Run (us-west1) — never pasted into chats or repos.
+
+Everything was built by parallel Antigravity /swarm agents (backend-voice, frontend-avatar, verifier, monitor) running on Gemini 4 Neon, locked down in visitor mode with private GCS voice assets so it politely deflects out-of-scope personal questions.
+
+Try talking to my twin at https://avatar.grenda.ai — and cut it off mid-sentence to test the 1ms interrupt. What question should I test it with next?
+
+Personal creative sprint built on my own time — code, opinions, and neon choices are my own.
+
+#NeonChristmas #Gemini4Neon #GoogleAntigravity #BuildInPublic

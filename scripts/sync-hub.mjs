@@ -193,17 +193,22 @@ function buildSwitchboardMarkdown(registry) {
   const dropById = new Map(registry.drops.map((d) => [d.id, d]));
 
   const rows = [
-    '| Day | Status | Drops Shipped / Planned | Act | Repos & Logs |',
-    '| :---: | :---: | :--- | :--- | :--- |'
+    '| Day | Status | Drops | Links |',
+    '| :---: | :---: | :--- | :--- |'
   ];
 
+  const openDays = [];
   for (const d of registry.days) {
     const dayStr = String(d.day).padStart(2, '0');
     const assigned = d.dropIds.map((id) => dropById.get(id)).filter(Boolean);
     const shipped = assigned.filter((x) => x.status === 'shipped');
-    const actShort = d.act.split(':')[0];
 
-    let badge = '`✧ UNLIT`';
+    if (assigned.length === 0 && d.status === 'unlit') {
+      openDays.push(d.day);
+      continue;
+    }
+
+    let badge = '`✧ OPEN`';
     if (shipped.length > 1) badge = `\`✦ LIVE ×${shipped.length}\``;
     else if (shipped.length === 1) badge = '`✦ LIVE`';
     else if (d.status === 'building') badge = '`◐ BUILDING`';
@@ -211,9 +216,7 @@ function buildSwitchboardMarkdown(registry) {
     const titleCell =
       shipped.length > 0
         ? shipped.map((x) => `**${x.title}**`).join(' + ')
-        : assigned.length > 0
-          ? assigned.map((x) => (x.status === 'building' ? `*${x.title}*` : x.title)).join(' + ')
-          : d.theme;
+        : assigned.map((x) => (x.status === 'building' ? `*${x.title}*` : x.title)).join(' + ');
 
     const repoLinks = assigned
       .map((x) => {
@@ -224,23 +227,30 @@ function buildSwitchboardMarkdown(registry) {
           if (x.shipLog) parts.push(`[Log](./${x.shipLog})`);
           return parts.join(' · ');
         }
-        if (x.status === 'building' && x.repoName) return `\`${x.repoName}\` *(building)*`;
+        if (x.status === 'building' && x.repoName) return `\`${x.repoName}\` *(in progress)*`;
         return '';
       })
       .filter(Boolean);
 
-    rows.push(`| ${dayStr} | ${badge} | ${titleCell} | ${actShort} | ${repoLinks.length ? repoLinks.join('<br />') : '—'} |`);
+    rows.push(`| ${dayStr} | ${badge} | ${titleCell} | ${repoLinks.length ? repoLinks.join('<br />') : '—'} |`);
+  }
+
+  if (openDays.length > 0) {
+    const first = String(openDays[0]).padStart(2, '0');
+    const last = String(openDays[openDays.length - 1]).padStart(2, '0');
+    rows.push(`| ${first}–${last} | \`✧ OPEN\` | *${openDays.length} open sprint slots* | — |`);
   }
 
   const litDays = registry.days.filter((d) => d.status === 'shipped').length;
   const shippedDrops = registry.drops.filter((d) => d.status === 'shipped').length;
-  const bankedDrops = registry.drops.filter((d) => d.status === 'banked');
+  const buildingDrops = registry.drops.filter((d) => d.status === 'building').length;
+  const backlogItems = registry.backlog || [];
 
-  let out = `**Progress:** \`${litDays} / 25\` days lit (${Math.round((litDays / 25) * 100)}%) · \`${shippedDrops}\` drop${shippedDrops === 1 ? '' : 's'} shipped · \`${bankedDrops.length}\` banked\n\n${rows.join('\n')}`;
+  let out = `**Progress:** \`${litDays} / 25\` days lit (${Math.round((litDays / 25) * 100)}%) · \`${shippedDrops}\` shipped${buildingDrops ? ` · \`${buildingDrops}\` building` : ''}\n\n${rows.join('\n')}`;
 
-  if (bankedDrops.length > 0) {
-    out += `\n\n### ◐ Banked Release Buffer (${bankedDrops.length} Ready)\n\n`;
-    out += bankedDrops.map((b) => `- **${b.title}** (\`${b.repoName}\`) — ${b.tagline}`).join('\n');
+  if (backlogItems.length > 0) {
+    out += `\n\n### ✧ Up Next (${backlogItems.length})\n\n`;
+    out += backlogItems.map((b) => `- **${b.title}** — ${b.note || ''}`).join('\n');
   }
 
   return out;

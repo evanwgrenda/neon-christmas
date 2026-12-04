@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✦ Neon Christmas — Mission Control</title>
+  <title>✦ Neon Christmas</title>
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,155 +15,78 @@
 
   <div class="shell">
     <header class="topbar">
-      <div class="brand">
+      <a class="brand" href="#drops" id="brandHome">
         <img src="./assets/logo.svg" alt="Neon Christmas spark" class="brand-logo" />
         <div>
-          <div class="brand-kicker">MISSION CONTROL · DEC 01 – 25, 2026</div>
           <h1 class="brand-title neon-text">NEON CHRISTMAS</h1>
+          <p class="brand-sub">25 days of building with Antigravity &amp; Gemini 4 Neon · Dec 1–25, 2026</p>
         </div>
-      </div>
+      </a>
 
-      <div class="telemetry-strip" id="telemetryStrip">
-        <div class="telemetry-pill neon-border">
-          <span class="t-label">DAYS LIT</span>
-          <span class="t-value neon-text" id="statLit">01 / 25</span>
-        </div>
-        <div class="telemetry-pill">
-          <span class="t-label">DROPS SHIPPED</span>
-          <span class="t-value" id="statDrops">01</span>
-        </div>
-        <div class="telemetry-pill">
-          <span class="t-label">BANKED BUFFER</span>
-          <span class="t-value" id="statBanked">00</span>
-        </div>
-        <div class="telemetry-pill">
-          <span class="t-label">SECOND BRAIN</span>
-          <span class="t-value" id="statVault">—</span>
-        </div>
-      </div>
+      <nav class="top-links" aria-label="Primary">
+        <button type="button" class="text-link" id="notesToggleBtn">Notes</button>
+        <a class="text-link" id="hubRepoLink" href="https://github.com/evanwgrenda/neon-christmas" target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
+      </nav>
     </header>
 
-    <nav class="mode-nav" role="tablist" aria-label="Mission Control Views">
-      <button class="mode-tab active" data-view="switchboard" role="tab" aria-selected="true">
-        <span class="tab-spark">✦</span> 25-Day Switchboard
-      </button>
-      <button class="mode-tab" data-view="vault" role="tab" aria-selected="false">
-        <span class="tab-spark">✧</span> Obsidian Second Brain
-      </button>
-      <button class="mode-tab" data-view="social" role="tab" aria-selected="false">
-        <span class="tab-spark">✧</span> Social Pack Studio
-      </button>
-      <button class="mode-tab" data-view="telemetry" role="tab" aria-selected="false">
-        <span class="tab-spark">✧</span> Live Telemetry
-      </button>
-      <div class="nav-spacer"></div>
-      <a class="hub-link" id="hubRepoLink" href="https://github.com/evanwgrenda/neon-christmas" target="_blank" rel="noreferrer">
-        github.com/evanwgrenda/neon-christmas ↗
-      </a>
-    </nav>
-
-    <!-- VIEW 1: 25-NODE SWITCHBOARD + BANKED BUFFER -->
-    <main class="view active" id="view-switchboard">
-      <div class="switchboard-layout">
-        <div class="switchboard-main">
-          <section class="grid-panel">
-            <div class="panel-header">
-              <div>
-                <div class="section-eyebrow">ADVENT FACTORY MATRIX · MULTI-DROP ENABLED</div>
-                <h2 class="section-title">25 Calendar Nodes · Unlimited Daily Drops</h2>
-              </div>
-              <div class="filter-pills" id="actFilters">
-                <button class="filter-pill active" data-act="all">All (25)</button>
-                <button class="filter-pill" data-act="Act I">Act I</button>
-                <button class="filter-pill" data-act="Act II">Act II</button>
-                <button class="filter-pill" data-act="Act III">Act III</button>
-                <button class="filter-pill" data-act="Act IV">Act IV</button>
-              </div>
-            </div>
-
-            <div class="progress-rail" aria-label="Sprint progress">
-              <div class="progress-fill" id="progressFill" style="width: 4%"></div>
-            </div>
-
-            <div class="node-grid" id="nodeGrid"></div>
-          </section>
-
-          <section class="banked-panel" id="bankedPanel"></section>
+    <!-- MAIN VIEW: SHIPPED, BUILDING & TRUE BACKLOG -->
+    <main class="view active" id="view-drops">
+      <section class="progress-block" aria-label="Sprint status">
+        <div class="progress-meta">
+          <span class="progress-stats" id="progressStats">✦ —</span>
+          <span class="progress-day" id="progressDay">DAY 00 / 25</span>
         </div>
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill" style="width: 12%"></div>
+        </div>
+      </section>
 
-        <aside class="inspector-panel" id="dayInspector" aria-live="polite"></aside>
-      </div>
+      <section class="section" id="buildingSection" hidden>
+        <div class="section-head">
+          <span class="section-label">◐ BUILDING NOW</span>
+        </div>
+        <div class="building-list" id="buildingList"></div>
+      </section>
+
+      <section class="section" id="shippedSection">
+        <div class="section-head">
+          <span class="section-label">✦ SHIPPED</span>
+          <span class="section-count" id="shippedCount"></span>
+        </div>
+        <div class="drops-grid" id="shippedGrid"></div>
+      </section>
+
+      <section class="section" id="backlogSection">
+        <div class="section-head">
+          <span class="section-label">✧ BACKLOG</span>
+          <span class="section-count" id="backlogCount"></span>
+        </div>
+        <div class="backlog-list" id="backlogList"></div>
+      </section>
     </main>
 
-    <!-- VIEW 2: OBSIDIAN SECOND BRAIN -->
-    <main class="view" id="view-vault">
-      <div class="vault-layout">
-        <aside class="vault-sidebar">
-          <div class="panel-header compact">
-            <div>
-              <div class="section-eyebrow">PUBLIC OBSIDIAN VAULT</div>
-              <h2 class="section-title">memory/</h2>
-            </div>
-            <span class="privacy-chip" title="memory/private/ is gitignored and never bundled">private/ excluded</span>
-          </div>
-
+    <!-- SECONDARY VIEW: QUIET SECOND BRAIN READER -->
+    <main class="view" id="view-notes">
+      <div class="notes-layout">
+        <aside class="notes-sidebar">
           <input
             type="search"
             id="vaultSearch"
             class="search-input"
-            placeholder="Filter notes, tags, or [[links]]..."
+            placeholder="Search notes..."
             autocomplete="off"
           />
-
-          <div class="filter-pills wrap" id="vaultFilters"></div>
-          <div class="vault-list" id="vaultList"></div>
+          <div class="notes-list" id="vaultList"></div>
         </aside>
-
-        <article class="vault-reader" id="vaultReader"></article>
+        <article class="notes-reader" id="vaultReader"></article>
       </div>
-    </main>
-
-    <!-- VIEW 3: SOCIAL PACK STUDIO -->
-    <main class="view" id="view-social">
-      <div class="social-header">
-        <div>
-          <div class="section-eyebrow">DAILY ROLLUPS &amp; PER-DROP SPOTLIGHTS</div>
-          <h2 class="section-title">LinkedIn Fold · X Thread · Instagram 4:5 Carousel</h2>
-        </div>
-        <div class="social-controls">
-          <label class="mono-label" for="socialPackSelect">PACK</label>
-          <select id="socialPackSelect" class="neon-select"></select>
-          <span class="badge badge-live" id="packModeBadge">DAILY ROLLUP</span>
-          <span class="approval-pill" id="approvalBadge">PENDING APPROVAL</span>
-        </div>
-      </div>
-
-      <div class="social-grid" id="socialStudio"></div>
-    </main>
-
-    <!-- VIEW 4: LIVE TELEMETRY -->
-    <main class="view" id="view-telemetry">
-      <div class="social-header">
-        <div>
-          <div class="section-eyebrow">FIRST-PARTY FIRESTORE TELEMETRY · ZERO COOKIES · ZERO RAW IPS</div>
-          <h2 class="section-title">Live Traffic Across All Neon Christmas Sites</h2>
-        </div>
-        <div class="social-controls">
-          <div class="filter-pills" id="telemetryWindowFilters">
-            <button class="filter-pill" data-window="24h">24h</button>
-            <button class="filter-pill active" data-window="7d">7d</button>
-            <button class="filter-pill" data-window="all">All</button>
-          </div>
-          <button class="btn btn-ghost" id="refreshTelemetryBtn">Refresh ↻</button>
-        </div>
-      </div>
-
-      <div id="telemetryContent"></div>
     </main>
 
     <footer class="footer">
       <span>Personal creative sprint built on my own time. Code, opinions, and neon choices are my own.</span>
-      <span class="mono-dim" id="syncedTimestamp">SYNCED —</span>
+      <a class="footer-link" href="/admin">Admin ↗</a>
     </footer>
   </div>
 
