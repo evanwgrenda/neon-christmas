@@ -21,6 +21,7 @@ tags:
 
 ## Architecture & Multi-Repo Discipline
 - **No Git submodules + multi-drop architecture** (`[[day-01-neon-christmas]]`, `[[DECISIONS]]`): Keep `/Users/volpicel/AGY/` clean with no root `.git`. All standalone drops live in `/Users/volpicel/AGY/drops/neon-<slug>/` (plus `drops/personal-website`, `drops/larain`), **all social media assets (posts, carousels, graphics, Reels/videos) live in `/Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/`**, reference clones in `/Users/volpicel/AGY/scratch/`, and `/Users/volpicel/AGY/.agents/plugins.json` auto-loads `neon-christmas` (hooks, rules, skills) in every new Antigravity chat. Index all drops declaratively in `registry/days.json` (`days[]` + `drops[]`) via `npm run sync`.
+- **Progressive Context Disclosure (`knowledge/index.yaml`)**: Every project repo keeps durable project knowledge in `knowledge/` (categorized `.md` folders + `knowledge/index.yaml` with 1-line descriptions) plus a root `AGENTS.md` pointer so it works with any AI tool. Agents MUST read `knowledge/index.yaml` first and load only the `.md` files needed for the current task.
 - **Public vs. private vault boundary** (`[[day-01-neon-christmas]]`): `memory/` is a public Obsidian vault; `memory/private/` is gitignored and strictly excluded from commits, hooks, and social drafts.
 
 ## Social & Distribution Realities (2026)

@@ -253,6 +253,34 @@ function validateRules() {
   }
 }
 
+function validateKnowledgeIndex() {
+  const knowledgeDir = path.join(ROOT, 'knowledge');
+  const indexPath = path.join(knowledgeDir, 'index.yaml');
+
+  if (!fs.existsSync(indexPath)) {
+    warn('Missing knowledge/index.yaml (recommended progressive context disclosure index for all new repos).');
+    return;
+  }
+
+  const raw = fs.readFileSync(indexPath, 'utf8');
+  const filePaths = [...raw.matchAll(/^\s*-\s*path:\s*["']?([^"'\n#]+?)["']?\s*$/gm)].map((m) => m[1].trim());
+  const missing = [];
+  for (const rel of filePaths) {
+    const resolvedFromKnowledge = path.resolve(knowledgeDir, rel);
+    const resolvedFromRoot = path.resolve(ROOT, rel);
+    if (!fs.existsSync(resolvedFromKnowledge) && !fs.existsSync(resolvedFromRoot)) {
+      missing.push(rel);
+    }
+  }
+
+  if (missing.length > 0) {
+    fail(`knowledge/index.yaml references missing file(s): ${missing.join(', ')}`);
+    return;
+  }
+
+  ok(`Progressive knowledge index verified (knowledge/index.yaml · ${filePaths.length} file(s))`);
+}
+
 function validateHygiene() {
   if (fs.existsSync(path.join(ROOT, '.env'))) {
     warn('.env file exists in repo root — ensure it is gitignored and never staged.');
@@ -319,6 +347,7 @@ validatePluginManifest();
 validateSkills();
 validateHooks();
 validateRules();
+validateKnowledgeIndex();
 validateHygiene();
 tryAgyCliValidation();
 

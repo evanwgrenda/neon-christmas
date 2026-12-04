@@ -20,7 +20,7 @@ node ./scripts/validate-plugin.mjs ../drops/neon-<slug>
 node ./scripts/validate-plugin.mjs .
 ```
 
-Confirm project tests pass, UI/assets match `memory/TASTE.md`, the repo includes a fork-ready onboarding interviewer (`skills/setup-<slug>/SKILL.md` — run `neon-fork-ready` if missing), any web UI includes the universal Neon Telemetry tag (`<script src="https://neon.grenda.ai/t.js" data-site="<slug>" defer></script>`), and zero secrets or `memory/private/` paths are staged.
+Confirm project tests pass, UI/assets match `memory/TASTE.md`, the repo includes a fork-ready onboarding interviewer (`skills/setup-<slug>/SKILL.md` — run `neon-fork-ready` if missing), the repo's durable `knowledge/index.yaml` and categorized `.md` files (`architecture/`, `decisions/`, `operations/`, `gotchas/`) are up to date and pruned, any web UI includes the universal Neon Telemetry tag (`<script src="https://neon.grenda.ai/t.js" data-site="<slug>" defer></script>`), and zero secrets or `memory/private/` paths are staged.
 
 ## Step 2: Publish Standalone Repo (`evanwgrenda/neon-<slug>`)
 

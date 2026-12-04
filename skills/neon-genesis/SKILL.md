@@ -63,10 +63,12 @@ npm run scaffold -- \
   --category hardware
 ```
 
-This creates `../drops/neon-<slug>/`, initializes Git on `main`, and adds the drop to `registry/days.json` without overwriting other drops on that day.
+This creates `../drops/neon-<slug>/`, initializes Git on `main`, stamps out `AGENTS.md` + `knowledge/index.yaml` (categorized `architecture/`, `decisions/`, `operations/`, `gotchas/` folders for progressive context disclosure across any tool), and adds the drop to `registry/days.json` without overwriting other drops on that day.
 
-## Step 4: Verify Scaffold
+## Step 4: Verify Scaffold & Progressive Knowledge Index
 
 ```bash
 node ./scripts/validate-plugin.mjs ../drops/neon-<slug>
 ```
+
+Before writing feature code, populate `knowledge/architecture/overview.md` and `knowledge/index.yaml` with the agreed design boundaries so every future session reads `knowledge/index.yaml` first and loads only what it needs.

@@ -1,0 +1,48 @@
+# Progressive Context Disclosure Index — Neon Christmas Master Hub
+# Agents: ALWAYS read THIS file first, then open ONLY the .md files needed for your task.
+# Keep summaries crisp (1 line each) and update or prune whenever durable knowledge changes.
+
+version: 1
+project: "neon-christmas"
+title: "Neon Christmas — Master Hub"
+summary: "25-day autonomous AI software factory: Antigravity plugin hub, Mission Control, first-party telemetry, and Obsidian Second Brain."
+updated: "2026-12-04"
+
+categories:
+  architecture:
+    description: "Hub topology, workspace folder layout, plugin packaging, and Mission Control design."
+    files:
+      - path: architecture/overview.md
+        summary: "Multi-repo workspace layout, plugin wiring, Mission Control, and /admin telemetry boundaries."
+      - path: ../memory/patterns/antigravity-plugins.md
+        summary: "Native Antigravity plugin layout, zero-duplication .agents/skills.json, and hook contracts."
+
+  taste_and_rules:
+    description: "Visual constitution, anti-slop criteria, and always-on operating principles."
+    files:
+      - path: ../memory/TASTE.md
+        summary: "Warm-amber incandescent neon tokens, 90% quiet void rule, and UI corrections log."
+      - path: ../rules/AGENTS.md
+        summary: "10 non-negotiable factory rules (telemetry tag, canonical social/ folder, progressive knowledge)."
+
+  decisions:
+    description: "Architectural decision records (ADRs) explaining why core trade-offs were chosen."
+    files:
+      - path: ../memory/DECISIONS.md
+        summary: "Dated ADRs covering no-submodules, Obsidian Second Brain, Cloud Run us-west1, and DNS."
+
+  operations:
+    description: "Build, validate, sync, deploy, Cloud DNS, secrets, and cross-chat radar runbooks."
+    files:
+      - path: operations/runbook.md
+        summary: "Exact commands for validate, sync, scaffold, Cloud Run deploy, and hub-only chat radar."
+      - path: ../memory/MEMORY.md
+        summary: "Distilled institutional memory (<300 lines): GCP infra, social API realities, and hard/soft edges."
+
+  sprint_state:
+    description: "Current shipped drops, open slots, and per-drop ship logs."
+    files:
+      - path: ../memory/BACKLOG.md
+        summary: "True build queue: 8 shipped drops (Days 01–04) and open sprint slots."
+      - path: ../memory/HOME.md
+        summary: "Obsidian vault entry map linking all ship logs and idea seeds."
