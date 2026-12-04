@@ -856,6 +856,11 @@ async function main() {
   const litDays = registry.days.filter((d) => d.status === 'shipped').length;
   const shippedDropsTotal = registry.drops.filter((d) => d.status === 'shipped').length;
 
+  const SOCIAL_ROOT = process.env.NEON_SOCIAL_DIR
+    ? path.resolve(process.env.NEON_SOCIAL_DIR)
+    : path.resolve(HUB_ROOT, '..', 'social');
+  const todayIso = new Date().toISOString().slice(0, 10);
+
   if (isDropMode) {
     const slug = String(args.drop).trim().toLowerCase();
     const drop = registry.drops.find((d) => d.slug === slug || d.id === slug);
@@ -865,7 +870,8 @@ async function main() {
     }
     const dayEntry = drop.day ? registry.days.find((d) => d.day === drop.day) : null;
     const shipLogMd = readDropShipLog(drop);
-    outDir = path.join(HUB_ROOT, 'memory', 'ship-logs', `drop-${drop.slug}-social`);
+    const folderDate = drop.shippedAt || dayEntry?.date || todayIso;
+    outDir = path.join(SOCIAL_ROOT, `${folderDate}_${drop.slug}`);
     content = buildSingleDropContent(drop, dayEntry, shipLogMd, 'drop');
     label = `Drop · ${drop.repoName}`;
     dateStamp = drop.day ? `DEC ${String(drop.day).padStart(2, '0')} · 2026` : 'BANKED · 2026';
@@ -888,7 +894,8 @@ async function main() {
       process.exit(1);
     }
 
-    outDir = path.join(HUB_ROOT, 'memory', 'ship-logs', `day-${dayPad}-social`);
+    const folderDate = dayEntry.date || todayIso;
+    outDir = path.join(SOCIAL_ROOT, `${folderDate}_day-${dayPad}`);
     dateStamp = `DEC ${dayPad} · 2026`;
     if (activeDrops.length === 1) {
       const only = activeDrops[0];

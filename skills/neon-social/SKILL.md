@@ -11,16 +11,26 @@ description: >-
 
 Supports **both** multi-drop daily rollups (avoiding LinkedIn's multi-post-per-day throttling) and standalone per-drop spotlights (ideal for X or individual repo launches).
 
+## Canonical Output Location (Mandatory)
+
+**ALL** generated social media posts, carousels, hero cards, graphics, and videos MUST be written to:
+
+```text
+/Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/
+```
+
+Never write social assets into `memory/ship-logs/*-social/`, `drops/<repo>/social/`, `scratch/`, or leave them only inside `.gemini/antigravity/brain/`.
+
 ## Two Modes
 
 1. **Daily Rollup (`--day <1-25>`):**
    - Aggregates all drops assigned to Day `XX` from `registry/days.json` + their per-drop ship logs.
-   - Outputs to `memory/ship-logs/day-XX-social/`.
+   - Outputs to `/Users/volpicel/AGY/social/YYYY-MM-DD_day-XX/`.
    - When a day has 2+ drops, LinkedIn lists all builds cleanly in one post (putting all repo links in `linkedin-first-comment.txt`), X threads dedicate one tweet per build, and the `1080×1350` IG carousel showcases every drop shipped that day.
 2. **Per-Drop Spotlight (`--drop <slug>`):**
    - Generates a dedicated LinkedIn post, X thread, 5-slide IG carousel, and `1200×628` hero card for one specific repo (`evanwgrenda/neon-<slug>`).
    - Works even if the drop is currently in the `banked` buffer!
-   - Outputs to `memory/ship-logs/drop-<slug>-social/`.
+   - Outputs to `/Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/`.
 
 ## Platform Rules
 - **LinkedIn:** Converts `**bold**` to Unicode Sans-Serif Bold (no stray Markdown), enforces a `<= 210` char hook above the `...more` fold, and places repo URLs in `linkedin-first-comment.txt`.

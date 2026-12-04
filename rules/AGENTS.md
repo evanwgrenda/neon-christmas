@@ -20,3 +20,9 @@ You are operating inside **Neon Christmas**, a 25-day autonomous AI software fac
    <script src="https://neon.grenda.ai/t.js" data-site="<project-slug>" defer></script>
    ```
    Wire key CTA clicks (repo links, install copies, primary actions) to `window.neonTrack?.('<event>', '<label>')`.
+9. **Single Canonical Social Media Folder (ALL Chats & Projects):** Every social media asset you create — LinkedIn posts, X threads, Instagram carousels, hero cards, graphics, Reels/MP4 videos, or saved shoot cards — **MUST** be saved inside:
+   ```text
+   /Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/
+   ```
+   - **Never** save social assets into `drops/<repo>/social/`, `neon-christmas/memory/ship-logs/*-social/`, `scratch/`, or leave final deliverables only inside `.gemini/antigravity/brain/` artifact folders (if an image/video generator writes to an artifact path, copy the final deliverable into `/Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/`).
+   - Always link directly to the created `/Users/volpicel/AGY/social/YYYY-MM-DD_<slug>/` folder in your reply so the user can open it in one click.
