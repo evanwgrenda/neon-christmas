@@ -117,18 +117,18 @@
         "alertThresholdsPct": [50, 80, 100],
         "gcpBudgetConfigured": true,
         "llmTokenCapDaily": null,
-        "hardCapStatus": "partial",
-        "notes": "Cloud Run pinned to min=0, max=2, concurrency=10, timeout=180s with CORS_ORIGIN=https://neon.grenda.ai. $20/mo GCP Billing Budget (65725697-d367-4a6d-bcd5-bca63cc2b246) active on neon-christmas-2026 (50/80/100% + 100% forecasted). Remaining gap: app-level daily Gemini token cap & kill switch."
+        "hardCapStatus": "enforced",
+        "notes": "Cloud Run pinned to min=0, max=2, concurrency=10, timeout=180s. $20/mo GCP Billing Budget active on neon-christmas-2026. App-level Firestore-backed DailySpendGuard enforces DAILY_SESSION_CAP=50, DAILY_ANAM_SESSION_CAP=30 (auto-falls back to Local WebGL2 on cap), DAILY_PER_IP_SESSION_CAP=5, ANAM_TOKEN_RATE_LIMIT_PER_MIN=3, MAX_SESSION_DURATION_SEC=180, SESSION_IDLE_TIMEOUT_SEC=45, and LIVE_AVATAR_KILL_SWITCH."
       },
       "userCaps": {
-        "maxConcurrentUsers": 20,
+        "maxConcurrentUsers": 10,
         "maxActiveSessions": 5,
-        "rateLimitPerIpPerMin": 12,
-        "dailyUserCap": null,
+        "rateLimitPerIpPerMin": 3,
+        "dailyUserCap": 50,
         "maxSessionDurationSec": 180,
         "killSwitchEnabled": false,
-        "capStatus": "partial",
-        "notes": "Enforced: MAX_CONCURRENT_SESSIONS=5 per instance (20 max concurrent requests across 2 instances), Cloud Run 180s request/WS timeout, and Anam token rate limit 12 req/min/IP in PUBLIC_VISITOR_MODE. DAILY_SESSION_CAP=50 env set; app-level daily counter & kill switch not yet wired."
+        "capStatus": "enforced",
+        "notes": "All caps enforced in server/src/spendGuard.ts + server/src/app.ts (Firestore collection neon_avatar_usage/<YYYY-MM-DD>, hashed IPs only): 50 sessions/day total, 30 Anam WebRTC sessions/day (auto-fallback to Local WebGL2), 5 sessions/day/IP, 3 Anam tokens/min/IP, 5 concurrent sessions/instance, 180s max duration, 45s silence idle cutoff, and LIVE_AVATAR_KILL_SWITCH."
       },
       "remediationCommands": [
         {
