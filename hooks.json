@@ -8,5 +8,15 @@
         "timeout": 10
       }
     ]
+  },
+  "neon-hub-chat-radar": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/chat-radar.mjs --hook",
+        "timeout": 8
+      }
+    ]
   }
 }
