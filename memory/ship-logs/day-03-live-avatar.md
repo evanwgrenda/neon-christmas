@@ -12,6 +12,7 @@ tags:
   - day-03
   - gemini-live
   - avatar
+  - latency
 ---
 
 # ✦ Day 03 — Neon Live Avatar (`neon-live-avatar`)
@@ -19,10 +20,21 @@ tags:
 - **Live App:** https://avatar.grenda.ai
 - **Repo:** https://github.com/evanwgrenda/neon-live-avatar
 - **Install:** `agy plugin install https://github.com/evanwgrenda/neon-live-avatar`
-- **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`)
+- **Hosting:** Google Cloud Run (`us-west1`, project `neon-christmas-2026`, revision `neon-live-avatar-00011-ml9`)
 
 ## What Shipped
-- **Real-Time Interactive Talking-Head Avatar** powered by the **Gemini 4 Live API** (`gemini-4-live`) and Anam.ai audio passthrough, rendered live from a real headshot photograph.
-- **Bidirectional PCM Audio + Natural Barge-In:** Streams 16 kHz Int16 PCM microphone input over WebSockets with server-side VAD (`START_OF_ACTIVITY_INTERRUPTS`), browser AEC/NS/AGC, and instant 24 kHz playback buffer flush on interruption.
-- **Dynamic Knowledge Grounding:** Parses `KNOWLEDGE_BASE_PATH` dynamically with strict first-person grounding and polite out-of-scope deflection.
-- **Zero-Touch Secrets:** Loads `GEMINI_API_KEY` automatically via GCP Secret Manager fallback (`neon-gcp-secret-manager`).
+- **Real-Time Interactive Talking-Head Avatar** powered by the **Gemini 4 Live API** (`gemini-4-live`), pluggable **Anam.ai WebRTC Audio Passthrough** (`cara-4`, 24 kHz PCM), **Google Cloud Native Live Avatars** (Vertex AI), and **Local WebGL2 + MediaPipe 478**.
+- **Verified Cloned-Voice Hybrid Pipeline (`/record` Studio):** Enrolls a 24 kHz mono WAV sample + verbal consent recording via Google's Gemini Voices API (`POST /v1beta/voices`), then pairs `gemini-4-live` (real-time VAD, reasoning, barge-in) with streaming `gemini-3.8-flash-lite-tts` using the verified `voice_...` ID.
+- **−41.29% Latency Optimization (`neon-optimize` Mode A loop, 4/4 kept):**
+  - Pipelined cloned-TTS sentence prefetching (lookahead = 3) with strict ordered PCM drain, simultaneous multi-abort barge-in, and cached `GoogleGenAI` clients (**+28.44%**, inter-sentence gaps −83.3%).
+  - Eager first-clause & soft phrase splitting on the opening chunk of each turn (**+11.71%**, unpunctuated TTFB −38.8%).
+  - Overlapped `@anam-ai/js-sdk` dynamic import + preload with session-token HTTP fetch and parallel `AudioGraph` + Anam WebRTC + mic + WebSocket startup (**+4.97%**, cold Anam connect −27.1%).
+  - 4 KB WAV header probe + mtime/size-keyed `MediaStore` cache + `WeakMap` system-prompt cache (**+2.22%**, eliminating multi-MB synchronous disk reads on `/api/health` and `/api/persona`).
+- **Conversational Polish & Public Visitor Mode:** Brief silent one-shot automatic intro on **Start Conversation**, warm-amber suggestion pills from standby, locked Public Visitor Mode with private GCS hydration and Secret Manager fallback (`[[day-03-gcp-secret-manager]]`), and Neon Telemetry (`https://neon.grenda.ai/t.js`).
+
+## Hard & Soft Edges
+- **Gemini 4 Live native voice replication requires Paid Quota Tier 3 (`WS 1008`):** Passing `voice_...` directly to `gemini-4-live` fails on Paid Tier 1/2, and passing inline `replicatedVoiceConfig` or invalid voice strings silently falls back to a ~200 Hz default voice. Running `gemini-4-live` for VAD/intelligence + pipelined `gemini-3.8-flash-lite-tts` for `voice_...` synthesis solves both while matching speaker pitch within <1 Hz.
+- **Keep speaker mute active through Anam `'connecting'`:** When parallelizing Anam WebRTC connect with the Gemini Live WebSocket handshake, mute local speaker output during both `'connecting'` and `'streaming'` while buffering early PCM chunks so audio never plays twice.
+
+## Related
+- [[MEMORY]] · [[TASTE]] · [[DECISIONS]] · [[day-03-gcp-secret-manager]] · [[day-03-neon-optimize]]

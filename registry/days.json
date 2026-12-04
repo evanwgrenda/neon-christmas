@@ -366,9 +366,9 @@
       "shipLog": "memory/ship-logs/day-03-live-avatar.md",
       "shippedAt": "2026-12-03",
       "highlights": [
-        "Bidirectional PCM voice over WebSockets with natural barge-in and instant playback flush",
-        "Live talking-head animation from a real headshot photograph with dynamic knowledge grounding",
-        "Deployed on Cloud Run at avatar.grenda.ai with GCP Secret Manager runtime fallback"
+        "Hybrid cloned-voice streaming (gemini-4-live + pipelined gemini-3.8-flash-lite-tts) with Anam.ai WebRTC passthrough and natural barge-in",
+        "−41.3% latency optimized via neon-optimize (lookahead=3 TTS prefetch, eager first-clause chunking, parallel WebRTC/WS startup, 4 KB WAV header cache)",
+        "Live at avatar.grenda.ai (Cloud Run us-west1) with automatic brief intro, warm-amber suggestion pills, and private GCS + Secret Manager hydration"
       ],
       "posts": {
         "linkedin": "",
