@@ -6,33 +6,60 @@
 
 <p align="center">
   <strong>25 days of merry building with Antigravity and Gemini 4 Neon</strong><br />
-  <em>December 1 – December 25, 2026 · 1 Master Hub + 25 Open-Source Drops</em>
+  <em>December 1 – December 25, 2026 · Open-Source Antigravity Skills, Plugins &amp; Live Builds</em>
 </p>
 
 <p align="center">
-  <a href="https://neon.grenda.ai"><strong>✦ Live Mission Control</strong></a> ·
+  <a href="#-installable-skills--plugins"><strong>✦ Skills &amp; Plugins</strong></a> ·
+  <a href="https://neon.grenda.ai">Live Mission Control ↗</a> ·
   <a href="#-the-25-day-switchboard">25-Day Switchboard</a> ·
-  <a href="#-quick-install">Install Plugin</a> ·
   <a href="#-obsidian-second-brain">Obsidian Second Brain</a>
 </p>
 
 ---
 
-## ✦ What This Is
+## ✦ Installable Skills & Plugins
 
-Every day in December 2026, I'm building one real system, sharing what worked and what broke in public on LinkedIn, X, and Instagram, and shipping a public GitHub repo packaged as a **plug-and-play Antigravity plugin & open Agent Skill**.
+Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity plugin & open Agent Skill** you can install in one command.
 
-The meta-goal: **bootstrap a 24/7 autonomous AI software factory**—one permanent upgrade per day—until it ships on its own on Christmas Day.
+### Standalone Skills & Plugins
 
-* **Zero clones, zero slop:** Every drop is either a compounding **Factory Organ** or a **Slightly Irresponsible Experiment** (paid agents, Raspberry Pi talking desk hardware, security red-teamers).
-* **Compounding Obsidian Second Brain (`memory/`):** Open `memory/` directly in Obsidian. Antigravity's `SessionStart` hook loads distilled memory into every new session, and `neon-ship` updates and prunes the vault after every build.
-* **1 Hub + Day-Agnostic Standalone Drops:** Day 1 **is** this Master Hub. Every additional build lives in its own clean public repo (`evanwgrenda/neon-<slug>`), declaratively indexed in [`registry/days.json`](./registry/days.json) (`days[]` + `drops[]`) with zero Git submodules—supporting **multiple drops in a single day** plus a **`banked` release buffer**.
+| Skill / Plugin | What It Does | One-Command Install |
+| :--- | :--- | :--- |
+| **✦ [Neon Optimize](https://github.com/evanwgrenda/neon-optimize)** (`optimize-app`) | **Zero-dependency app optimization loop** for Gemini 4 Neon: interviews your repo, locks real baseline benchmarks & regression gates, supports **Solo, `/goal`, and `/swarm`** strategies, and generates a visual HTML improvement report. | `agy plugin install https://github.com/evanwgrenda/neon-optimize` |
+| **✦ [GCP Secret Manager](https://github.com/evanwgrenda/neon-gcp-secret-manager)** (`gcp-secret-manager`) | **Zero-touch API keys:** store keys once in Google Cloud Secret Manager with automatic runtime fallback and zero-echo `chmod 600` `.env` hydration. | `agy plugin install https://github.com/evanwgrenda/neon-gcp-secret-manager` |
+| **✦ [Antigravity Chrome](https://github.com/evanwgrenda/neon-antigravity-chrome)** (`chrome-control`) | **Zero-dependency live Chrome control:** pure-Node MCP bridge + 29-tool MV3 extension (Shadow DOM/iframes, Set-of-Mark screenshots, session replay). | `agy plugin install https://github.com/evanwgrenda/neon-antigravity-chrome` |
+| **✦ [3D Town Portfolio Builder](https://github.com/evanwgrenda/neon-3d-town-portfolio)** | **`/swarm` 3D city builder:** turn any bio into an interactive, playable 3D isometric city website with automated visual QA ([live example](https://grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-3d-town-portfolio` |
+| **✦ [Neon Live Avatar](https://github.com/evanwgrenda/neon-live-avatar)** (`neon-live-avatar`) | **Real-time talking-head avatar** powered by Gemini 4 Live API + Anam.ai, dynamically grounded in your portfolio ([live demo](https://avatar.grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-live-avatar` |
+| **✦ [LA Rain Observatory](https://github.com/evanwgrenda/neon-la-flood-tracker)** (`la-flood-tracker`) | **3D weather & flood observatory** combining NOAA MRMS radar, HRRR forecasts, burn-scar risk, and USGS gauges ([live app](https://larain.grenda.ai)). | `agy plugin install https://github.com/evanwgrenda/neon-la-flood-tracker` |
+
+> **Featured — Try `neon-optimize` right now:**
+> ```bash
+> agy plugin install https://github.com/evanwgrenda/neon-optimize
+> ```
+> Then open any repo and prompt: **`"Interview me to optimize my app and set up a benchmark loop"`**
+
+### Factory Skills Bundled in This Hub (`neon-christmas`)
+
+```bash
+agy plugin install https://github.com/evanwgrenda/neon-christmas
+```
+
+| Skill | Purpose |
+| :--- | :--- |
+| [`neon-genesis`](./skills/neon-genesis/SKILL.md) | Anti-Slop Gate, spec author, and clean standalone drop scaffolder |
+| [`neon-ship`](./skills/neon-ship/SKILL.md) | Plugin validator, GitHub publisher, Obsidian vault evolver, and Hub syncer |
+| [`neon-social`](./skills/neon-social/SKILL.md) | LinkedIn fold formatter, X thread builder, and `1080×1350` Instagram neon carousel renderer |
+| [`neon-fork-ready`](./skills/neon-fork-ready/SKILL.md) | Upgrades any repo with a tailored 60-second interactive Setup Interviewer before publishing |
+| [`setup-neon-studio`](./skills/setup-neon-studio/SKILL.md) | Built-in onboarding interviewer for anyone who clones or forks this hub |
+
+Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-only cross-chat radar) and **`rules/AGENTS.md`** (Anti-Slop & warm-amber `TASTE.md` guardrails).
 
 ---
 
 ## ✦ The 25-Day Switchboard
 
-> `✦` Lit / Shipped · `◐` Building · `✧` Unlit / Queued *(auto-synced via `npm run sync`)*
+> `✦` Lit / Shipped · `◐` Building · `✧` Open *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
 **Progress:** `3 / 25` days lit (12%) · `7` shipped · `1` building
@@ -58,37 +85,6 @@ Want to run your own AI software factory? You don't need to manually hunt down h
 
 ---
 
-## ✦ Quick Install
-
-### Install as a Native Antigravity Plugin
-
-```bash
-agy plugin install https://github.com/evanwgrenda/neon-christmas
-```
-
-This installs:
-* **Lifecycle Hook (`hooks.json`):** Auto-injects a compact Second Brain digest (`MEMORY.md`, `TASTE.md`, recent ship logs) on `SessionStart`.
-* **Always-On Rules (`rules/AGENTS.md`):** Enforces the 2027 Playbook and `TASTE.md` anti-slop rules.
-* **Core Factory Skills (`skills/`):**
-  * `neon-genesis` — Anti-Slop Gate, spec author, and standalone daily repo scaffolder
-  * `neon-ship` — Plugin validator, GitHub publisher, Obsidian vault evolver, and Hub syncer
-  * `neon-social` — LinkedIn fold formatter, URL-optimized X thread builder, and `1080×1350` Instagram neon carousel renderer
-  * `neon-fork-ready` — Upgrades any repo with a tailored interactive Setup Interviewer before publishing
-  * `setup-neon-studio` — Built-in 60-second onboarding interviewer for anyone who clones or forks this hub
-
-### Clone & Open Locally
-
-```bash
-git clone https://github.com/evanwgrenda/neon-christmas.git
-cd neon-christmas
-npm run validate
-npm run mission-control
-```
-
-Because `.agents/skills.json` points directly at `./skills`, cloning and opening this repo in Antigravity loads all skills with zero file duplication.
-
----
-
 ## ✦ Obsidian Second Brain
 
 Open `neon-christmas/memory` directly via **Obsidian → Open folder as vault**:
@@ -98,42 +94,17 @@ Open `neon-christmas/memory` directly via **Obsidian → Open folder as vault**:
 
 ---
 
-## ✦ Mission Control
+## ✦ Mission Control & Local Commands
 
-Launch the zero-build warm-amber web dashboard locally (or deploy `mission-control/` directly to GitHub Pages):
+Live at **[neon.grenda.ai](https://neon.grenda.ai)** — a calm, zero-build warm-amber showcase of shipped drops, active builds, true backlog, and Obsidian notes, plus a protected `/admin` console for first-party Firestore telemetry, GCP spend, and cost controls.
 
 ```bash
+# Clone & run locally
+git clone https://github.com/evanwgrenda/neon-christmas.git
+cd neon-christmas
+npm run validate
 npm run sync
 npm run mission-control
-```
-
-Includes:
-1. **25-Node Switchboard (`✧` → `✦`)** with one-click install commands, live app URLs, and repo links.
-2. **Live Obsidian Second Brain Reader** with wikilink navigation and tag filters.
-3. **Social Pack Previewer** showing exact LinkedIn `...more` fold cutoffs, X threads, and rendered `1080×1350` Instagram neon carousels.
-4. **First-Party Telemetry, GCP Spend & Cost Controls Dashboard** powered by `/t.js` + Firestore (`neon-christmas-2026`).
-
----
-
-## ✦ Factory Commands
-
-```bash
-# Validate plugin.json, hooks.json, skills, and secret boundaries
-npm run validate
-
-# Scaffold a day-agnostic drop repo in ../drops/neon-<slug> (attach to any day OR --bank)
-npm run scaffold -- --slug social-shipper --day 2 --title "Neon Social Shipper" --tagline "Direct LI/X/IG publisher"
-npm run scaffold -- --slug pi-buzzer --bank --title "Pi Build Buzzer" --tagline "Physical desk buzzer"
-
-# Reassign, bank, or ship a drop onto any calendar day (supports multiple drops per day)
-npm run assign -- --slug pi-buzzer --day 2 --ship
-
-# Generate social pack(s): daily rollup (--day) OR per-drop spotlight (--drop)
-npm run social -- --day 1
-npm run social -- --drop neon-christmas
-
-# Regenerate README switchboard + Mission Control data bundle from registry/days.json & memory/
-npm run sync
 ```
 
 ---
