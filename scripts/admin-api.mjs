@@ -5,6 +5,7 @@
  * - GET  /api/admin/overview?window=24h|7d|30d&site=all|<slug>
  * - POST /api/admin/controls/:slug
  * - POST /api/admin/antigravity/run
+ * - POST /api/admin/alerts/check
  */
 
 import fs from 'node:fs';
@@ -442,10 +443,12 @@ async function loadLiveGcpData(ctx, windowKey) {
     requestsByService: new Map(),
     errorsByService: new Map(),
     billableSecByService: new Map(),
+    peakReqsPerSecByService: new Map(),
     dailyRunByDay: new Map()
   };
 
   if (reqRes.status === 'fulfilled') {
+    const bucketReqsBySvc = new Map();
     for (const ts of reqRes.value) {
       const svc = ts.resource?.labels?.service_name || 'unknown';
       const codeClass = ts.metric?.labels?.response_code_class || '';
@@ -455,6 +458,12 @@ async function loadLiveGcpData(ctx, windowKey) {
         if (codeClass === '5xx' || codeClass === '4xx') {
           runMetrics.errorsByService.set(svc, (runMetrics.errorsByService.get(svc) || 0) + val);
         }
+        const bucketKey = String(pt?.interval?.endTime || pt?.interval?.startTime || '');
+        if (bucketKey) {
+          if (!bucketReqsBySvc.has(svc)) bucketReqsBySvc.set(svc, new Map());
+          const svcBuckets = bucketReqsBySvc.get(svc);
+          svcBuckets.set(bucketKey, (svcBuckets.get(bucketKey) || 0) + val);
+        }
         const day = pointDay(pt);
         if (day) {
           const entry = runMetrics.dailyRunByDay.get(day) || { reqs: 0, vcpuSec: 0, gibSec: 0 };
@@ -462,6 +471,13 @@ async function loadLiveGcpData(ctx, windowKey) {
           runMetrics.dailyRunByDay.set(day, entry);
         }
       }
+    }
+    for (const [svc, svcBuckets] of bucketReqsBySvc.entries()) {
+      let maxBucket = 0;
+      for (const v of svcBuckets.values()) {
+        if (v > maxBucket) maxBucket = v;
+      }
+      runMetrics.peakReqsPerSecByService.set(svc, round1(maxBucket / Math.max(1, alignSeconds)));
     }
   }
 
@@ -609,6 +625,7 @@ function buildSpendPayload(windowDays, cloudRunConfigs, runMetrics, fsMetrics, g
       billableSec,
       vcpuSec,
       gibSec,
+      peakReqsPerSec: round1(runMetrics.peakReqsPerSecByService?.get(name) || 0),
       cpu: cfg.cpu,
       memory: cfg.memory,
       minInstances: cfg.minInstanceCount,
@@ -775,13 +792,15 @@ function buildSpendPayload(windowDays, cloudRunConfigs, runMetrics, fsMetrics, g
       dailyFreeWrites: RATES.firestore.dailyFreeWrites,
       readFreePct,
       writeFreePct,
-      estimatedUsd: fsUsd
+      estimatedUsd: fsUsd,
+      projected30dUsd: fsProj30dUsd
     },
     gemini: {
       requests: gemRequests,
       outputTokens: gemOutputTokens,
       byModel: gemByModel,
-      estimatedUsd: gemUsd
+      estimatedUsd: gemUsd,
+      projected30dUsd: gemProj30dUsd
     },
     dailySpend
   };
@@ -1446,6 +1465,505 @@ function buildAntigravityPrompt({ title, project, command, detail }) {
   return lines.join('\n');
 }
 
+/* ---------- APPROACHING LIMITS & PROACTIVE ALERT WEBHOOK ---------- */
+const LIMIT_THRESHOLDS = {
+  watchPct: 50,
+  warnPct: 75,
+  criticalPct: 90
+};
+
+const ALERT_COOLDOWN_MS = 12 * 3600_000;
+
+function classifyLimitStatus(pct) {
+  if (pct >= LIMIT_THRESHOLDS.criticalPct) return 'critical';
+  if (pct >= LIMIT_THRESHOLDS.warnPct) return 'warning';
+  if (pct >= LIMIT_THRESHOLDS.watchPct) return 'watch';
+  return 'safe';
+}
+
+function formatLimitEta(current, limit, unit, pct) {
+  if (pct >= 100) return 'Limit exceeded';
+  if (current <= 0 || pct < LIMIT_THRESHOLDS.watchPct) return 'Safe headroom';
+  if (unit.endsWith('/mo')) {
+    const daysToLimit = round1((limit / current) * 30);
+    return `~${daysToLimit}d to limit at current pace`;
+  }
+  if (unit.endsWith('/day')) {
+    const hoursToLimit = round1((limit / current) * 24);
+    return `~${hoursToLimit}h to daily limit at current pace`;
+  }
+  return `${round1(Math.max(0, 100 - pct))}% capacity headroom`;
+}
+
+function makeLimitItem({ id, project, category, label, current, limit, unit }) {
+  const safeCurrent = Number.isFinite(current) && current > 0 ? current : 0;
+  const safeLimit = Number.isFinite(limit) && limit > 0 ? limit : 0;
+  const pct = safeLimit > 0 ? round1((safeCurrent / safeLimit) * 100) : 0;
+  const status = classifyLimitStatus(pct);
+  const etaText = formatLimitEta(safeCurrent, safeLimit, unit, pct);
+  return {
+    id,
+    project,
+    category,
+    label,
+    current: safeCurrent,
+    limit: safeLimit,
+    unit,
+    pct,
+    status,
+    etaText
+  };
+}
+
+export function evaluateLimits({ windowKey = '24h', spend, telemetry, controls, cloudRunConfigs = [] }) {
+  const windowDays = windowKey === '24h' ? 1 : windowKey === '7d' ? 7 : 30;
+  const projFactor = 30 / windowDays;
+  const items = [];
+
+  const fsReads = Number(spend?.firestore?.reads || 0);
+  const fsWrites = Number(spend?.firestore?.writes || 0);
+  const fsDailyReadsLimit = Number(spend?.firestore?.dailyFreeReads || RATES.firestore.dailyFreeReads);
+  const fsDailyWritesLimit = Number(spend?.firestore?.dailyFreeWrites || RATES.firestore.dailyFreeWrites);
+
+  // 1. Firestore Daily Free Tier
+  items.push(
+    makeLimitItem({
+      id: 'firestore-reads-daily',
+      project: 'neon-mission-control',
+      category: 'free-tier',
+      label: 'Firestore Daily Free Reads',
+      current: round1(fsReads / windowDays),
+      limit: fsDailyReadsLimit,
+      unit: 'reads/day'
+    }),
+    makeLimitItem({
+      id: 'firestore-writes-daily',
+      project: 'neon-mission-control',
+      category: 'free-tier',
+      label: 'Firestore Daily Free Writes',
+      current: round1(fsWrites / windowDays),
+      limit: fsDailyWritesLimit,
+      unit: 'writes/day'
+    })
+  );
+
+  // 2. Cloud Run Monthly Free Tier
+  const crServices = Array.isArray(spend?.cloudRunServices) ? spend.cloudRunServices : [];
+  let totalVcpuSec = 0;
+  let totalGibSec = 0;
+  let totalRunReqs = 0;
+  const crServiceByName = new Map();
+  for (const svc of crServices) {
+    if (!svc?.name) continue;
+    crServiceByName.set(svc.name, svc);
+    totalVcpuSec += Number(svc.vcpuSec || 0);
+    totalGibSec += Number(svc.gibSec || 0);
+    totalRunReqs += Number(svc.requests || 0);
+  }
+
+  items.push(
+    makeLimitItem({
+      id: 'cloudrun-vcpu-monthly',
+      project: 'gcp-account',
+      category: 'free-tier',
+      label: 'Cloud Run Monthly Free vCPU-sec',
+      current: round1(totalVcpuSec * projFactor),
+      limit: RATES.cloudRun.monthlyFreeVcpuSec,
+      unit: 'vCPU-s/mo'
+    }),
+    makeLimitItem({
+      id: 'cloudrun-gib-monthly',
+      project: 'gcp-account',
+      category: 'free-tier',
+      label: 'Cloud Run Monthly Free GiB-sec',
+      current: round1(totalGibSec * projFactor),
+      limit: RATES.cloudRun.monthlyFreeGibSec,
+      unit: 'GiB-s/mo'
+    }),
+    makeLimitItem({
+      id: 'cloudrun-reqs-monthly',
+      project: 'gcp-account',
+      category: 'free-tier',
+      label: 'Cloud Run Monthly Free Requests',
+      current: Math.round(totalRunReqs * projFactor),
+      limit: RATES.cloudRun.monthlyFreeRequests,
+      unit: 'reqs/mo'
+    })
+  );
+
+  // Build telemetry visitor map by site key
+  const bySiteMap = new Map();
+  for (const s of telemetry?.bySite || []) {
+    if (s?.site) bySiteMap.set(String(s.site).toLowerCase(), s);
+  }
+
+  const projects = Array.isArray(controls?.projects) ? controls.projects : [];
+  const projectByCloudRun = new Map();
+  for (const proj of projects) {
+    if (proj?.cloudRunService) projectByCloudRun.set(proj.cloudRunService, proj.slug);
+  }
+
+  const fsProj30dUsd = Number(
+    spend?.firestore?.projected30dUsd ??
+    spend?.services?.find((s) => s.id === 'firestore')?.projected30dUsd ??
+    0
+  );
+  const gemProj30dUsd = Number(
+    spend?.gemini?.projected30dUsd ??
+    spend?.services?.find((s) => s.id === 'gemini-api')?.projected30dUsd ??
+    0
+  );
+  const gemAvgDailyTokens = Math.round(Number(spend?.gemini?.outputTokens || 0) / windowDays);
+
+  // 3. Per-Project Monthly Spend Budget, Daily User Cap, Daily LLM Token Cap
+  for (const proj of projects) {
+    const slug = proj?.slug;
+    if (!slug) continue;
+    const sc = proj.spendingControls || {};
+    const uc = proj.userCaps || {};
+
+    if (Number(sc.monthlyBudgetUsd) > 0) {
+      let projectedSpendUsd = 0;
+      if (slug === 'neon-mission-control') {
+        const crSvc = crServiceByName.get(proj.cloudRunService || 'neon-mission-control');
+        projectedSpendUsd = Number(crSvc?.projected30dGrossUsd || 0) + fsProj30dUsd;
+      } else if (slug === 'larain') {
+        const crSvc = crServiceByName.get(proj.cloudRunService || 'larain');
+        projectedSpendUsd = Number(crSvc?.projected30dGrossUsd || 0);
+      } else if (slug === 'neon-live-avatar') {
+        const crSvc = crServiceByName.get(proj.cloudRunService || 'neon-live-avatar');
+        projectedSpendUsd = gemProj30dUsd + Number(crSvc?.projected30dGrossUsd || 0);
+      } else if (proj.cloudRunService) {
+        const crSvc = crServiceByName.get(proj.cloudRunService);
+        projectedSpendUsd = Number(crSvc?.projected30dGrossUsd || 0);
+      }
+
+      items.push(
+        makeLimitItem({
+          id: `budget-${slug}`,
+          project: slug,
+          category: 'budget',
+          label: `${proj.name || slug} Monthly Spend Budget`,
+          current: roundUsd(projectedSpendUsd),
+          limit: Number(sc.monthlyBudgetUsd),
+          unit: 'USD/mo'
+        })
+      );
+    }
+
+    if (Number(uc.dailyUserCap) > 0) {
+      const siteKey = String(proj.siteKey || slug).toLowerCase();
+      const siteEntry = bySiteMap.get(siteKey) || bySiteMap.get(slug.toLowerCase());
+      const avgDailyUsers = round1(Number(siteEntry?.uniqueVisitors || 0) / windowDays);
+      items.push(
+        makeLimitItem({
+          id: `user-cap-${slug}`,
+          project: slug,
+          category: 'user-cap',
+          label: `${proj.name || slug} Daily User Cap`,
+          current: avgDailyUsers,
+          limit: Number(uc.dailyUserCap),
+          unit: 'users/day'
+        })
+      );
+    }
+
+    if (Number(sc.llmTokenCapDaily) > 0) {
+      items.push(
+        makeLimitItem({
+          id: `token-cap-${slug}`,
+          project: slug,
+          category: 'token-cap',
+          label: `${proj.name || slug} Daily LLM Token Cap`,
+          current: gemAvgDailyTokens,
+          limit: Number(sc.llmTokenCapDaily),
+          unit: 'tokens/day'
+        })
+      );
+    }
+  }
+
+  // 4. Cloud Run Instance / Concurrency Capacity (for each live Cloud Run service)
+  const liveConfigs = Array.isArray(cloudRunConfigs) && cloudRunConfigs.length > 0
+    ? cloudRunConfigs
+    : crServices.filter((s) => s.effectiveMaxInstances != null && s.concurrency != null);
+
+  const windowSec = windowDays * 86_400;
+  for (const cfg of liveConfigs) {
+    const svcName = cfg?.name;
+    const maxInst = Number(cfg?.effectiveMaxInstances ?? 0);
+    const conc = Number(cfg?.concurrency ?? 0);
+    if (!svcName || maxInst <= 0 || conc <= 0) continue;
+
+    const capacity = maxInst * conc;
+    const metricsSvc = crServiceByName.get(svcName) || cfg;
+    const avgRps = Number(metricsSvc?.requests || 0) / windowSec;
+    const avgActiveInst = Number(metricsSvc?.billableSec || 0) / windowSec;
+    const peakRps = Number(metricsSvc?.peakReqsPerSec || 0);
+    const estConcurrent = round1(Math.max(peakRps, avgRps, avgActiveInst));
+
+    items.push(
+      makeLimitItem({
+        id: `capacity-${svcName}`,
+        project: projectByCloudRun.get(svcName) || svcName,
+        category: 'capacity',
+        label: `${svcName} Concurrency Capacity`,
+        current: estConcurrent,
+        limit: capacity,
+        unit: 'conc reqs'
+      })
+    );
+  }
+
+  // Sort descending by pct, deterministic tie-breaker by id
+  items.sort((a, b) => b.pct - a.pct || a.id.localeCompare(b.id));
+
+  let critical = 0;
+  let warning = 0;
+  let watch = 0;
+  let safe = 0;
+  for (const item of items) {
+    if (item.status === 'critical') critical++;
+    else if (item.status === 'warning') warning++;
+    else if (item.status === 'watch') watch++;
+    else safe++;
+  }
+
+  return {
+    items,
+    thresholds: { ...LIMIT_THRESHOLDS },
+    summary: {
+      total: items.length,
+      critical,
+      warning,
+      watch,
+      safe,
+      highestPct: items.length > 0 ? items[0].pct : 0,
+      highestLabel: items.length > 0 ? items[0].label : ''
+    },
+    webhookConfigured: Boolean((process.env.NEON_ALERT_WEBHOOK_URL || '').trim())
+  };
+}
+
+function localAlertStatePath(hubRoot) {
+  return path.join(hubRoot, '.tmp', 'admin-alert-state.json');
+}
+
+async function loadAlertState(ctx) {
+  if (ctx.isCloudRun) {
+    try {
+      const token = await ctx.getMetadataToken();
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(ctx.gcpProject)}/databases/(default)/documents/admin_alert_state/latest`;
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (!res.ok) return { notified: {} };
+      const doc = await res.json();
+      const raw = doc?.fields?.payload?.stringValue;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return { notified: parsed?.notified && typeof parsed.notified === 'object' ? parsed.notified : {} };
+      }
+      return { notified: {} };
+    } catch {
+      return { notified: {} };
+    }
+  }
+
+  const p = localAlertStatePath(ctx.hubRoot);
+  if (!fs.existsSync(p)) return { notified: {} };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return { notified: parsed?.notified && typeof parsed.notified === 'object' ? parsed.notified : {} };
+  } catch {
+    return { notified: {} };
+  }
+}
+
+async function saveAlertState(ctx, state) {
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    notified: state?.notified || {}
+  };
+
+  if (ctx.isCloudRun) {
+    const token = await ctx.getMetadataToken();
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(ctx.gcpProject)}/databases/(default)/documents/admin_alert_state/latest`;
+    const res = await fetch(url, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        fields: {
+          updatedAt: { stringValue: payload.updatedAt },
+          payload: { stringValue: JSON.stringify(payload) }
+        }
+      }),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`Firestore alert state save failed (${res.status}): ${txt.slice(0, 140)}`);
+    }
+    return;
+  }
+
+  const p = localAlertStatePath(ctx.hubRoot);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(payload, null, 2), 'utf8');
+}
+
+function isCronSecretAuthorized(req) {
+  const configuredCron = (process.env.NEON_CRON_SECRET || '').trim();
+  if (!configuredCron) return false;
+  const provided = String(req.headers['x-cron-secret'] || '').trim();
+  return safeKeyEqual(provided, configuredCron);
+}
+
+async function sendAlertWebhook(alerts, { isTest = false, triggeredAt }) {
+  const rawUrl = (process.env.NEON_ALERT_WEBHOOK_URL || '').trim();
+  if (!rawUrl) {
+    return { webhookConfigured: false, webhookSent: false, webhookError: null };
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(rawUrl);
+  } catch {
+    return {
+      webhookConfigured: true,
+      webhookSent: false,
+      webhookError: 'NEON_ALERT_WEBHOOK_URL is not a valid URL'
+    };
+  }
+  if (parsedUrl.protocol !== 'https:') {
+    return {
+      webhookConfigured: true,
+      webhookSent: false,
+      webhookError: 'NEON_ALERT_WEBHOOK_URL must use https://'
+    };
+  }
+
+  if (!alerts.length) {
+    return { webhookConfigured: true, webhookSent: false, webhookError: null };
+  }
+
+  const header = isTest
+    ? `[Neon Admin TEST] Top ${alerts.length} monitored limit(s):`
+    : `[Neon Admin ALERT] ${alerts.length} approaching limit(s):`;
+  const lines = alerts.map(
+    (a) => `- [${String(a.status || '').toUpperCase()}] ${a.label}: ${a.pct}% (${a.current} / ${a.limit} ${a.unit}) · ${a.etaText}`
+  );
+  const text = `${header}\n${lines.join('\n')}`;
+
+  try {
+    const res = await fetch(parsedUrl.toString(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text,
+        content: text,
+        source: 'neon-admin',
+        triggeredAt,
+        alerts
+      }),
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!res.ok) {
+      return {
+        webhookConfigured: true,
+        webhookSent: false,
+        webhookError: `Webhook returned HTTP ${res.status}`
+      };
+    }
+    return { webhookConfigured: true, webhookSent: true, webhookError: null };
+  } catch (err) {
+    return {
+      webhookConfigured: true,
+      webhookSent: false,
+      webhookError: err?.name === 'TimeoutError' ? 'Webhook request timed out after 6s' : (err?.message || 'Webhook delivery failed')
+    };
+  }
+}
+
+async function computeOverviewPayload(ctx, windowKey, siteFilter, authMode) {
+  const [events, gcpData, overrides] = await Promise.all([
+    ctx.loadRecentEvents(2000),
+    loadLiveGcpData(ctx, windowKey),
+    loadControlOverrides(ctx)
+  ]);
+
+  const registry = loadBaselineRegistry(ctx.hubRoot);
+  const telemetryAgg = buildAdminTelemetry(events, windowKey, siteFilter);
+  const controlEval = evaluateControls(
+    registry,
+    overrides,
+    gcpData.cloudRunConfigs,
+    authMode,
+    gcpData.monitoringStatus,
+    gcpData.billingState
+  );
+  const limits = evaluateLimits({
+    windowKey,
+    spend: gcpData.spend,
+    telemetry: telemetryAgg.telemetry,
+    controls: controlEval.controls,
+    cloudRunConfigs: gcpData.cloudRunConfigs
+  });
+
+  // Prepend approaching-limit alerts (warning / critical) to controls.alerts
+  const limitAlerts = limits.items
+    .filter((item) => item.status === 'warning' || item.status === 'critical')
+    .map((item) => ({
+      severity: item.status === 'critical' ? 'critical' : 'warn',
+      project: item.project,
+      title: `Approaching limit: ${item.label} (${item.pct}%)`,
+      detail: `${item.current} / ${item.limit} ${item.unit} · ${item.etaText}`,
+      command: ''
+    }));
+  if (limitAlerts.length > 0) {
+    controlEval.controls.alerts = [...limitAlerts, ...(controlEval.controls.alerts || [])];
+  }
+
+  const criticalAlerts = (controlEval.controls.alerts || []).filter((a) => a.severity === 'critical').length;
+  const ag = getAntigravityConfig();
+
+  return {
+    generatedAt: new Date().toISOString(),
+    window: windowKey,
+    siteFilter,
+    authMode,
+    dataSources: {
+      telemetry: ctx.isCloudRun ? 'firestore' : 'local',
+      gcpMonitoring: gcpData.monitoringStatus,
+      cloudRun: gcpData.cloudRunStatus,
+      billingExport: 'not-configured',
+      antigravity: ag.available ? 'connected' : 'unavailable'
+    },
+    kpis: {
+      estSpendUsd: gcpData.spend.totalEstimatedUsd,
+      projected30dUsd: gcpData.spend.projected30dUsd,
+      totalEvents: telemetryAgg.kpis.totalEvents,
+      pageviews: telemetryAgg.kpis.pageviews,
+      customActions: telemetryAgg.kpis.customActions,
+      uniqueVisitors: telemetryAgg.kpis.uniqueVisitors,
+      activeSites: telemetryAgg.kpis.activeSites,
+      protectedProjects: controlEval.protectedProjects,
+      totalHostedProjects: controlEval.totalHostedProjects,
+      criticalAlerts,
+      approachingLimits: limits.summary.critical + limits.summary.warning,
+      highestLimitPct: limits.summary.highestPct
+    },
+    telemetry: telemetryAgg.telemetry,
+    spend: gcpData.spend,
+    limits,
+    controls: controlEval.controls
+  };
+}
+
 /* ---------- MAIN ROUTE HANDLER ---------- */
 export async function handleAdminApi(req, res, ctx) {
   const parsedUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -1475,8 +1993,14 @@ export async function handleAdminApi(req, res, ctx) {
     return true;
   }
 
+  const isCronCheck =
+    urlPath === '/api/admin/alerts/check' &&
+    req.method === 'POST' &&
+    isCronSecretAuthorized(req);
   const isWrite = req.method === 'POST' || req.method === 'PUT' || req.method === 'PATCH';
-  const auth = checkAuth(req, res, ctx, isWrite);
+  const auth = isCronCheck
+    ? { ok: true, authMode: 'cron-secret' }
+    : checkAuth(req, res, ctx, isWrite);
   if (!auth.ok) return true;
 
   // GET /api/admin/health
@@ -1511,59 +2035,97 @@ export async function handleAdminApi(req, res, ctx) {
     }
 
     try {
-      const [events, gcpData, overrides] = await Promise.all([
-        ctx.loadRecentEvents(2000),
-        loadLiveGcpData(ctx, windowKey),
-        loadControlOverrides(ctx)
-      ]);
-
-      const registry = loadBaselineRegistry(ctx.hubRoot);
-      const telemetryAgg = buildAdminTelemetry(events, windowKey, siteFilter);
-      const controlEval = evaluateControls(
-        registry,
-        overrides,
-        gcpData.cloudRunConfigs,
-        auth.authMode,
-        gcpData.monitoringStatus,
-        gcpData.billingState
-      );
-      const ag = getAntigravityConfig();
-
-      const payload = {
-        generatedAt: new Date().toISOString(),
-        window: windowKey,
-        siteFilter,
-        authMode: auth.authMode,
-        dataSources: {
-          telemetry: ctx.isCloudRun ? 'firestore' : 'local',
-          gcpMonitoring: gcpData.monitoringStatus,
-          cloudRun: gcpData.cloudRunStatus,
-          billingExport: 'not-configured',
-          antigravity: ag.available ? 'connected' : 'unavailable'
-        },
-        kpis: {
-          estSpendUsd: gcpData.spend.totalEstimatedUsd,
-          projected30dUsd: gcpData.spend.projected30dUsd,
-          totalEvents: telemetryAgg.kpis.totalEvents,
-          pageviews: telemetryAgg.kpis.pageviews,
-          customActions: telemetryAgg.kpis.customActions,
-          uniqueVisitors: telemetryAgg.kpis.uniqueVisitors,
-          activeSites: telemetryAgg.kpis.activeSites,
-          protectedProjects: controlEval.protectedProjects,
-          totalHostedProjects: controlEval.totalHostedProjects,
-          criticalAlerts: controlEval.criticalAlerts
-        },
-        telemetry: telemetryAgg.telemetry,
-        spend: gcpData.spend,
-        controls: controlEval.controls
-      };
-
+      const payload = await computeOverviewPayload(ctx, windowKey, siteFilter, auth.authMode);
       const json = JSON.stringify(payload);
       overviewCache.set(cacheKey, { json, expiresAt: Date.now() + 15_000 });
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
       res.end(json);
     } catch (err) {
       sendJson(res, 500, { error: err.message || 'Failed to build admin overview' });
+    }
+    return true;
+  }
+
+  // POST /api/admin/alerts/check
+  if (urlPath === '/api/admin/alerts/check' && req.method === 'POST') {
+    let body = {};
+    try {
+      const raw = await ctx.readBody(req, 16_384);
+      if (raw && raw.trim()) {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          sendJson(res, 400, { ok: false, error: 'Request body must be a JSON object.' });
+          return true;
+        }
+        body = parsed;
+      }
+    } catch {
+      sendJson(res, 400, { ok: false, error: 'Invalid JSON payload.' });
+      return true;
+    }
+
+    const isTest = Boolean(body.test);
+    const force = Boolean(body.force);
+    const windowKey = ['24h', '7d', '30d'].includes(body.window) ? body.window : '24h';
+
+    try {
+      const overview = await computeOverviewPayload(ctx, windowKey, 'all', auth.authMode);
+      const items = overview.limits?.items || [];
+      const approaching = items.filter((item) => item.pct >= LIMIT_THRESHOLDS.warnPct);
+      const now = Date.now();
+      const triggeredAt = new Date(now).toISOString();
+
+      let triggered = [];
+      let cooldownSkipped = 0;
+      let alertState = null;
+
+      if (isTest) {
+        triggered = items.slice(0, 3);
+      } else {
+        alertState = await loadAlertState(ctx);
+        for (const item of approaching) {
+          const prev = alertState.notified?.[item.id];
+          if (
+            !force &&
+            prev &&
+            prev.tier === item.status &&
+            Number.isFinite(prev.at) &&
+            now - prev.at < ALERT_COOLDOWN_MS
+          ) {
+            cooldownSkipped++;
+            continue;
+          }
+          triggered.push(item);
+        }
+      }
+
+      const webhookRes = await sendAlertWebhook(triggered, { isTest, triggeredAt });
+
+      // Persist cooldown state for non-test runs when alerts fired (unless webhook delivery failed)
+      if (!isTest && triggered.length > 0 && (!webhookRes.webhookConfigured || webhookRes.webhookSent)) {
+        const nextNotified = { ...(alertState?.notified || {}) };
+        for (const item of triggered) {
+          nextNotified[item.id] = { tier: item.status, at: now };
+        }
+        try {
+          await saveAlertState(ctx, { notified: nextNotified });
+        } catch {
+          // Non-fatal: alert evaluation still succeeded
+        }
+      }
+
+      sendJson(res, 200, {
+        ok: true,
+        evaluated: items.length,
+        approachingCount: approaching.length,
+        triggered,
+        webhookConfigured: webhookRes.webhookConfigured,
+        webhookSent: webhookRes.webhookSent,
+        webhookError: webhookRes.webhookError,
+        cooldownSkipped
+      });
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: err.message || 'Failed to evaluate limit alerts' });
     }
     return true;
   }

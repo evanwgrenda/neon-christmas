@@ -13,6 +13,7 @@
     loading: false,
     drawerSlug: null,
     saving: false,
+    checkingAlerts: false,
   };
 
   const els = {
@@ -86,6 +87,41 @@
     if (num > 0 && num < 0.1) return '<0.1%';
     if (num < 10) return `${num.toFixed(1)}%`;
     return `${Math.round(num)}%`;
+  }
+
+  function fmtLimitPct(n) {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num <= 0) return '0%';
+    if (num < 0.1) return '<0.1%';
+    if (num < 100) return `${num.toFixed(1)}%`;
+    return `${Math.round(num)}%`;
+  }
+
+  function fmtLimitValue(val, unit) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return '0';
+    const u = String(unit || '').toLowerCase();
+    if (u.startsWith('usd')) return fmtUsd(num);
+    if (num > 0 && num < 10 && !Number.isInteger(num)) return num.toFixed(1);
+    return fmtInt(num);
+  }
+
+  function limitCategoryLabel(category) {
+    const c = String(category || '').toLowerCase();
+    if (c === 'free-tier') return 'FREE TIER';
+    if (c === 'budget') return 'BUDGET';
+    if (c === 'user-cap') return 'USER CAP';
+    if (c === 'token-cap') return 'TOKEN CAP';
+    if (c === 'capacity') return 'CAPACITY';
+    return c ? c.toUpperCase() : 'LIMIT';
+  }
+
+  function limitStatusBadgeHtml(status) {
+    const s = String(status || 'safe').toLowerCase();
+    if (s === 'critical') return '<span class="badge badge-limit-critical">🔥 CRITICAL</span>';
+    if (s === 'warning') return '<span class="badge badge-limit-warning">⚠ APPROACHING</span>';
+    if (s === 'watch') return '<span class="badge badge-limit-watch">◐ WATCH</span>';
+    return '<span class="badge badge-limit-safe">✦ SAFE</span>';
   }
 
   function fmtTimeShort(iso) {
@@ -435,6 +471,94 @@
     }
   }
 
+  function isWriteDisabled() {
+    const mode = state.data?.authMode;
+    return mode === 'cloud-locked' || mode === 'cloud-readonly';
+  }
+
+  async function checkLimitAlerts(btn, options = {}) {
+    if (state.checkingAlerts || isWriteDisabled()) return;
+
+    const isTest = Boolean(options.test);
+    track('check_limit_alerts', isTest ? 'test' : 'manual');
+    state.checkingAlerts = true;
+
+    const buttons = document.querySelectorAll('[data-check-alerts]');
+    buttons.forEach((b) => {
+      b.disabled = true;
+    });
+    const origText = btn ? btn.textContent : '';
+    if (btn) btn.textContent = isTest ? 'Sending Test…' : 'Checking…';
+
+    try {
+      const res = await fetch('/api/admin/alerts/check', {
+        method: 'POST',
+        headers: authHeaders({
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        }),
+        body: JSON.stringify(isTest ? { test: true } : {}),
+      });
+
+      let body = null;
+      try {
+        body = await res.json();
+      } catch (_) {
+        body = null;
+      }
+
+      if (res.status === 401 && (body?.authRequired || body?.authMode === 'cloud-locked')) {
+        if (body?.authMode === 'cloud-locked') {
+          openAuthModal('', { cloudLocked: true, message: body?.error });
+        } else {
+          openAuthModal('Admin key required to run alert checks.');
+        }
+        return;
+      }
+
+      if (!res.ok || !body?.ok) {
+        throw new Error(body?.error || `Alert check failed (HTTP ${res.status})`);
+      }
+
+      const evaluated = Number(body.evaluated || 0);
+      const approaching = Number(body.approachingCount || 0);
+      const skipped = Number(body.cooldownSkipped || 0);
+
+      if (body.webhookError) {
+        showToast(`⚠ Checked ${fmtInt(evaluated)} limits — webhook error: ${body.webhookError}`);
+      } else if (isTest) {
+        if (body.webhookSent) {
+          showToast(`✦ Test alert sent to webhook (${fmtInt(evaluated)} limits evaluated)`);
+        } else if (!body.webhookConfigured) {
+          showToast(`✦ Evaluated ${fmtInt(evaluated)} limits (dashboard-only — no webhook configured)`);
+        } else {
+          showToast(`✦ Evaluated ${fmtInt(evaluated)} limits — test completed`);
+        }
+      } else if (approaching > 0) {
+        if (body.webhookSent) {
+          showToast(`⚠ ${fmtInt(approaching)} approaching limit${approaching === 1 ? '' : 's'} — webhook notified`);
+        } else if (skipped > 0) {
+          showToast(`◐ ${fmtInt(approaching)} approaching limit${approaching === 1 ? '' : 's'} (cooldown active, already notified)`);
+        } else if (!body.webhookConfigured) {
+          showToast(`⚠ ${fmtInt(approaching)} approaching limit${approaching === 1 ? '' : 's'} (dashboard-only mode)`);
+        } else {
+          showToast(`⚠ ${fmtInt(approaching)} approaching limit${approaching === 1 ? '' : 's'} across ${fmtInt(evaluated)} checked`);
+        }
+      } else {
+        showToast(`✦ All clear: ${fmtInt(evaluated)} limits checked — 0 approaching (≥75%)`);
+      }
+    } catch (err) {
+      showToast(`⚠ ${err.message || 'Failed to check alerts'}`);
+    } finally {
+      state.checkingAlerts = false;
+      const disabled = isWriteDisabled();
+      document.querySelectorAll('[data-check-alerts]').forEach((b) => {
+        b.disabled = disabled;
+      });
+      if (btn && origText) btn.textContent = origText;
+    }
+  }
+
   /* ---------- Renderers ---------- */
 
   function showError(msg) {
@@ -617,6 +741,18 @@
     const warnCount = alerts.filter((a) => a.severity === 'warn' || a.severity === 'warning').length;
     const activeAlertCount = criticalCount + warnCount;
 
+    const limitSummary = state.data.limits?.summary || {};
+    const approachingLimits = Number(
+      k.approachingLimits ?? (Number(limitSummary.critical || 0) + Number(limitSummary.warning || 0))
+    );
+    const highestLimitPct = Number(k.highestLimitPct ?? limitSummary.highestPct ?? 0);
+    const limitCriticalCount = Number(limitSummary.critical || 0);
+    const limitSubCls = limitCriticalCount > 0 ? 'is-critical' : approachingLimits > 0 ? 'is-warn' : '';
+    const limitSubText =
+      approachingLimits > 0
+        ? `⚠ ${fmtInt(approachingLimits)} limit${approachingLimits === 1 ? '' : 's'} ≥75% · Peak ${fmtLimitPct(highestLimitPct)}`
+        : `Peak limit: ${fmtLimitPct(highestLimitPct)}`;
+
     const protectedProjects = Number(k.protectedProjects || 0);
     const totalHosted = Number(k.totalHostedProjects || 0);
     const coveragePct = totalHosted > 0 ? Math.min(100, Math.round((protectedProjects / totalHosted) * 100)) : 0;
@@ -664,10 +800,10 @@
         </div>
       </div>
 
-      <div class="kpi-card clickable ${criticalCount > 0 ? 'kpi-alert-hot' : ''}" data-action="scroll-alerts" role="button" tabindex="0">
+      <div class="kpi-card clickable ${criticalCount > 0 || limitCriticalCount > 0 ? 'kpi-alert-hot' : ''}" data-action="scroll-alerts" role="button" tabindex="0">
         <div class="kpi-label">
           <span>ACTIVE ALERTS</span>
-          <span>${criticalCount > 0 ? '⚠' : '✦'}</span>
+          <span>${criticalCount > 0 || limitCriticalCount > 0 ? '⚠' : '✦'}</span>
         </div>
         <div class="kpi-value">${esc(fmtInt(activeAlertCount))}</div>
         <div class="kpi-sub">
@@ -675,6 +811,7 @@
           <span>·</span>
           <span><strong>${esc(fmtInt(warnCount))}</strong> warn</span>
         </div>
+        <div class="kpi-sub-limit ${limitSubCls}">${esc(limitSubText)}</div>
       </div>
     `;
   }
@@ -691,6 +828,8 @@
     const topAlerts = alerts.slice(0, 3);
 
     els.viewOverview.innerHTML = `
+      ${renderLimitsPanel('overviewLimitsPanel')}
+
       ${
         topAlerts.length > 0
           ? `
@@ -1244,6 +1383,8 @@
         }
       </section>
 
+      ${renderLimitsPanel('controlsLimitsPanel')}
+
       <section class="panel">
         <div class="panel-header">
           <div>
@@ -1312,6 +1453,140 @@
         <span class="empty-spark">✧</span>
         <span>${esc(text)}</span>
       </div>
+    `;
+  }
+
+  function renderLimitsPanel(panelId) {
+    const limits = state.data.limits || {};
+    const rawItems = Array.isArray(limits.items) ? limits.items : [];
+    const items = [...rawItems].sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
+    const summary = limits.summary || {};
+    const critical = Number(summary.critical ?? items.filter((i) => i.status === 'critical').length);
+    const warning = Number(summary.warning ?? items.filter((i) => i.status === 'warning').length);
+    const approachingTotal = critical + warning;
+    const webhookConfigured = Boolean(limits.webhookConfigured);
+    const writeDisabled = isWriteDisabled() || state.checkingAlerts;
+
+    let summaryPillHtml = '<span class="limits-summary-pill is-clear">✦ ALL CLEAR</span>';
+    if (critical > 0) {
+      summaryPillHtml = `<span class="limits-summary-pill is-critical">🔥 ${esc(fmtInt(critical))} CRITICAL (≥90%)</span>`;
+    } else if (warning > 0) {
+      summaryPillHtml = `<span class="limits-summary-pill is-warning">⚠ ${esc(fmtInt(warning))} APPROACHING (≥75%)</span>`;
+    }
+
+    const webhookPillHtml = webhookConfigured
+      ? '<span class="limits-webhook-pill is-active" title="NEON_ALERT_WEBHOOK_URL is configured for proactive push alerts"><span class="dot dot-ok"></span>Webhook Active</span>'
+      : '<span class="limits-webhook-pill" title="Set NEON_ALERT_WEBHOOK_URL to receive Slack, Discord, or ntfy push alerts"><span class="dot dot-muted"></span>Dashboard-Only</span>';
+
+    const checkBtnTitle = isWriteDisabled()
+      ? 'Disabled in read-only / cloud-locked mode — configure NEON_ADMIN_KEY to enable alert checks'
+      : 'Evaluate all limits now and trigger webhook alerts if ≥75%';
+
+    const webhookCmd =
+      'gcloud run services update neon-mission-control --region=us-central1 --project=neon-christmas-2026 --set-env-vars NEON_ALERT_WEBHOOK_URL=https://ntfy.sh/your-topic';
+
+    return `
+      <section class="panel limits-panel ${critical > 0 ? 'has-critical' : ''}" id="${esc(panelId)}">
+        <div class="panel-header">
+          <div>
+            <div class="section-eyebrow">LIMIT PROXIMITY &amp; HEADROOM</div>
+            <h2 class="section-title">Approaching Limits &amp; Headroom</h2>
+            <p class="section-desc">Live utilization across free tiers, monthly spend budgets, daily user/token caps, and Cloud Run concurrency ceilings.</p>
+          </div>
+          <div class="limits-header-actions">
+            ${summaryPillHtml}
+            ${webhookPillHtml}
+            ${
+              webhookConfigured
+                ? `<button type="button" class="btn btn-xs btn-subtle" data-check-alerts="test" title="${esc(
+                    isWriteDisabled() ? checkBtnTitle : 'Send a test summary of the top 3 limits to the configured webhook'
+                  )}" ${writeDisabled ? 'disabled' : ''}>Test Ping</button>`
+                : ''
+            }
+            <button type="button" class="btn btn-xs btn-primary" data-check-alerts="check" title="${esc(checkBtnTitle)}" ${
+              writeDisabled ? 'disabled' : ''
+            }>${state.checkingAlerts ? 'Checking…' : 'Check Alerts Now'}</button>
+          </div>
+        </div>
+
+        ${
+          items.length === 0
+            ? renderEmpty('No measurable free-tier, budget, or capacity limits reported for this window.')
+            : `
+          <div class="limits-list">
+            ${items
+              .map((item) => {
+                const pctNum = Math.max(0, Number(item.pct || 0));
+                const barWidth = pctNum > 0 ? Math.min(100, Math.max(1.5, pctNum)) : 0;
+                const status = String(item.status || (pctNum >= 90 ? 'critical' : pctNum >= 75 ? 'warning' : pctNum >= 50 ? 'watch' : 'safe')).toLowerCase();
+                const fillCls =
+                  status === 'critical'
+                    ? 'fill-critical'
+                    : status === 'warning'
+                    ? 'fill-warning'
+                    : status === 'watch'
+                    ? 'fill-watch'
+                    : 'fill-safe';
+                const pctCls = status === 'critical' ? 'is-critical' : status === 'warning' ? 'is-warning' : '';
+                const curText = fmtLimitValue(item.current, item.unit);
+                const limText = fmtLimitValue(item.limit, item.unit);
+                const unitText = item.unit ? ` ${item.unit}` : '';
+                return `
+                  <div class="limit-row limit-status-${esc(status)}">
+                    <div class="limit-row-head">
+                      <div class="limit-title-group">
+                        <span class="limit-label">${esc(item.label || item.id || 'Limit')}</span>
+                        ${item.project ? `<span class="badge badge-site">${esc(item.project)}</span>` : ''}
+                        <span class="limit-category-tag">${esc(limitCategoryLabel(item.category))}</span>
+                      </div>
+                      ${limitStatusBadgeHtml(status)}
+                    </div>
+                    <div class="limit-gauge-wrap">
+                      <div class="limit-gauge-rail" role="progressbar" aria-valuenow="${esc(Math.round(pctNum))}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(item.label || 'Limit utilization')}">
+                        <div class="limit-gauge-fill ${fillCls}" style="width:${barWidth.toFixed(1)}%"></div>
+                        <span class="limit-gauge-tick tick-50" style="left:50%" title="50% watch"></span>
+                        <span class="limit-gauge-tick tick-75" style="left:75%" title="75% approaching"></span>
+                        <span class="limit-gauge-tick tick-90" style="left:90%" title="90% critical"></span>
+                      </div>
+                      <div class="limit-readout-row">
+                        <span class="limit-usage-val"><strong>${esc(curText)}</strong> / ${esc(limText)}${esc(unitText)}</span>
+                        <span class="limit-pct-eta">
+                          <span class="limit-pct ${pctCls}">${esc(fmtLimitPct(pctNum))}</span>
+                          ${item.etaText ? `<span class="kicker-sep">·</span><span class="limit-eta">${esc(item.etaText)}</span>` : ''}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `
+        }
+
+        ${
+          !webhookConfigured
+            ? `
+          <details class="limit-webhook-tip">
+            <summary>
+              <span>✧ Dashboard-Only Alerts — expand for 1-line Slack / Discord / ntfy push webhook setup</span>
+              <span>▾</span>
+            </summary>
+            <div class="limit-webhook-tip-body">
+              <p>Enable proactive push alerts when any limit crosses 75% or 90% by setting <code>NEON_ALERT_WEBHOOK_URL</code> on Cloud Run (works with Slack, Discord, or ntfy.sh), plus an optional hourly Cloud Scheduler ping to <code>POST /api/admin/alerts/check</code>${
+                approachingTotal > 0 ? ` (${esc(fmtInt(approachingTotal))} currently ≥75%)` : ''
+              }:</p>
+              ${renderCmdBlock(webhookCmd, 'webhook alert setup', {
+                title: 'Configure NEON_ALERT_WEBHOOK_URL for proactive limit alerts',
+                project: 'neon-mission-control',
+                detail: 'Set --set-env-vars NEON_ALERT_WEBHOOK_URL=... and optionally add hourly Cloud Scheduler ping to POST /api/admin/alerts/check',
+              })}
+            </div>
+          </details>
+        `
+            : ''
+        }
+      </section>
     `;
   }
 
@@ -1977,6 +2252,12 @@
       const agBtn = e.target.closest('[data-ag-cmd]');
       if (agBtn) {
         runInAntigravity(agBtn);
+        return;
+      }
+
+      const checkAlertsBtn = e.target.closest('[data-check-alerts]');
+      if (checkAlertsBtn) {
+        checkLimitAlerts(checkAlertsBtn, { test: checkAlertsBtn.dataset.checkAlerts === 'test' });
         return;
       }
 
