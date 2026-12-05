@@ -48,6 +48,7 @@ Awesome open-source MCP servers, plugins, and Agent Skills built by other builde
 | Plugin / Skill | Builder | What It Does | Repo |
 | :--- | :--- | :--- | :--- |
 | **[Gemini Decisions MCP](https://github.com/osamuraiegg/gemini-decisions-mcp)** | [@osamuraiegg](https://github.com/osamuraiegg) | MCP server, Agent Skill, and Python toolkit for Google's Gemini Decisions API (`gemini-decision-1`) with strict multimodal MIME handling. | [github.com/osamuraiegg/gemini-decisions-mcp](https://github.com/osamuraiegg/gemini-decisions-mcp) |
+| **[Antigravity Community Plugin Marketplace](https://github.com/Domush/antigravity-community-marketplace)** | [@Domush](https://github.com/Domush) | Community Plugin Marketplace for Google Antigravity App — browse, audit, install, and update over 300 community-made plugins. | [github.com/Domush/antigravity-community-marketplace](https://github.com/Domush/antigravity-community-marketplace) |
 
 ### Factory Skills Bundled in This Hub (`neon-christmas`)
 

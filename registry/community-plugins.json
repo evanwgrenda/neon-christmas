@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:14:00-08:00",
+  "updatedAt": "2026-12-05T01:55:00-08:00",
   "plugins": [
     {
       "name": "gemini-decisions-mcp",
@@ -8,6 +8,14 @@
       "repoUrl": "https://github.com/osamuraiegg/gemini-decisions-mcp",
       "description": "MCP server, Agent Skill, and Python toolkit for Google Gemini Decisions API (gemini-decision-1) with strict multimodal MIME handling.",
       "tags": ["mcp", "agent-skill", "gemini-decision-1", "decisions-api", "python"]
+    },
+    {
+      "name": "antigravity-community-marketplace",
+      "displayName": "Antigravity Community Plugin Marketplace",
+      "author": "Domush",
+      "repoUrl": "https://github.com/Domush/antigravity-community-marketplace",
+      "description": "Community Plugin Marketplace: A plugin for Google Antigravity App. Browse, audit, install, and update over 300 community-made Antigravity App plugins.",
+      "tags": ["agy-plugin", "antigravity-plugin", "marketplace", "plugin-manager"]
     }
   ]
 }
