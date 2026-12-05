@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-04T21:14:46.175Z",
+  "generatedAt": "2026-12-05T07:07:21.368Z",
   "stats": {
     "litDaysCount": 4,
     "totalDays": 25,
     "percent": 16,
-    "shippedDropsCount": 8,
+    "shippedDropsCount": 9,
     "buildingDropsCount": 0,
     "bankedDropsCount": 0,
-    "vaultNotesCount": 23,
+    "vaultNotesCount": 24,
     "memoryLines": 49,
     "socialPacksCount": 7
   },
@@ -17,7 +17,7 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-04T10:05:00-08:00",
+    "updatedAt": "2026-12-04T23:06:00-08:00",
     "days": [
       {
         "day": 1,
@@ -57,10 +57,11 @@
         "day": 4,
         "date": "2026-12-04",
         "act": "Sprint",
-        "theme": "Native HTML Viewer MCP App",
+        "theme": "Native HTML Viewer MCP App & Swarm Prompt Architect",
         "status": "shipped",
         "dropIds": [
-          "neon-html-viewer"
+          "neon-html-viewer",
+          "neon-swarm-architect"
         ]
       },
       {
@@ -440,6 +441,32 @@
           "x": "",
           "instagram": ""
         }
+      },
+      {
+        "id": "neon-swarm-architect",
+        "slug": "neon-swarm-architect",
+        "day": 4,
+        "featured": false,
+        "status": "shipped",
+        "category": "factory-organ",
+        "title": "Neon Swarm Architect — /swarm Prompt & Playbook Skill",
+        "tagline": "Designs, audits, and generates high-throughput Antigravity /swarm prompts informed by 12-hour benchmark data: mode selection, Neon+Hydrogen model pairing, rebase-before-lock merges, and worker pacing.",
+        "repoName": "neon-swarm-architect",
+        "repoUrl": "https://github.com/evanwgrenda/neon-swarm-architect",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-swarm-architect",
+        "shipLog": "memory/ship-logs/day-04-neon-swarm-architect.md",
+        "shippedAt": "2026-12-04",
+        "highlights": [
+          "Evidence-backed mode selection (/goal vs /swarm vs /swarm + run_workflow) and Neon + Hydrogen model pairing (-35% cost)",
+          "Audits draft /swarm prompts for coordinator bottlenecks, merge races, and token waste",
+          "Enforces externalized issue state, rebase-before-lock merges, and zero-token monitoring"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
       }
     ],
     "backlog": []
@@ -461,9 +488,9 @@
         ]
       },
       "wikilinks": [],
-      "lines": 31,
-      "words": 237,
-      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (8)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
+      "lines": 32,
+      "words": 257,
+      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (9)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
     },
     {
       "id": "DECISIONS",
@@ -963,6 +990,31 @@
       "body": "# ✦ Day 04 — Native HTML Viewer (`neon-html-viewer`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-html-viewer\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-html-viewer`\n\n## What Shipped\n- **Native Click-to-View Antigravity MCP App:** Registers a native custom viewer for `.html` and `.htm` files via `com.google.antigravity/ui` `file` entrypoints — click any HTML file in Antigravity's tree, `Cmd+P`, or chat links to render it immediately in a side-panel tab.\n- **Preview, Split & Source Modes + In-Place Save (`Cmd+S`):** Edit source live side-by-side with debounced preview updates, switch responsive viewports (`Full`, `1280px`, `768px`, `390×844`), and toggle live `Watch` auto-refresh.\n- **Console & Error Drawer:** Captures `console.*`, uncaught exceptions, and CSP notices with one-click **Attach** to send errors straight to your next prompt.\n- **Zero-Dependency Runtime:** Single-file `ui/viewer.html` + pure Node.js MCP stdio server (`server/mcp-server.mjs`)."
     },
     {
+      "id": "ship-logs/day-04-neon-swarm-architect",
+      "path": "memory/ship-logs/day-04-neon-swarm-architect.md",
+      "folder": "ship-logs",
+      "title": "Day 04 — Neon Swarm Architect (`neon-swarm-architect`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "4",
+        "drop": "neon-swarm-architect",
+        "repo": "evanwgrenda/neon-swarm-architect",
+        "status": "shipped",
+        "shipped_at": "2026-12-04",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-04",
+          "swarm",
+          "skill"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 24,
+      "words": 91,
+      "body": "# ✦ Day 04 — Neon Swarm Architect (`neon-swarm-architect`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-swarm-architect\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-swarm-architect`\n\n## What Shipped\n- **Benchmark-Backed `/swarm` Prompt Skill (`swarm-prompt-architect`):** Inspects your repository first, then designs, audits, and generates high-throughput Antigravity `/swarm` prompts grounded in 12-hour multi-agent benchmark data.\n- **Evidence-Backed Defaults:** Recommends `/goal` vs `/swarm` vs `/swarm + run_workflow`, optimal **Gemini 4 Neon** (Coordinator/Reviewer) + **Gemini 4 Hydrogen** (Workers) pairing (-35% cost, highest code quality), externalized GitHub Issue state, rebase-before-lock merges (`land.sh`), and worker pool pacing to prevent coordinator stalls and merge races."
+    },
+    {
       "id": "ship-logs/drop-antigravity-chrome",
       "path": "memory/ship-logs/drop-antigravity-chrome.md",
       "folder": "ship-logs",
@@ -1067,9 +1119,9 @@
       "wikilinks": [
         "day-01-neon-christmas"
       ],
-      "lines": 68,
-      "words": 466,
-      "body": "# ✦ TASTE — Visual Constitution & Anti-Slop Rules\n\n> **Aesthetic:** Warm amber incandescent glass-tube neon mounted in a pitch-black void.\n> **Anti-Reference:** Never ship generic purple-to-cyan AI gradients, glassmorphic rainbow blobs, or cliché cyberpunk magenta.\n\n## 1. Color Tokens\n\n| Token | Hex | Role |\n| :--- | :--- | :--- |\n| `--bg-void` | `#070301` | Primary background (warm pitch-black, never sterile `#000000`) |\n| `--surface-wire` | `#160D08` | Cards, code blocks, mounted hardware surfaces |\n| `--neon-core` | `#FFF3D6` | Active headlines, icons, white-hot glass tube filament |\n| `--neon-amber` | `#FF7A1A` | Primary accent, links, active borders, progress states |\n| `--neon-ember` | `#B83800` | Ambient outer halation / outer glow layer |\n| `--text-body` | `#E8DDD2` | Primary readable warm parchment body copy |\n| `--text-muted` | `#8C7365` | Secondary copy, timestamps, unlit/locked nodes |\n\n## 2. Canonical Glow Utilities\n\n```css\n.neon-text {\n  color: #FFF3D6;\n  text-shadow:\n    0 0 6px rgba(255, 122, 26, 0.9),\n    0 0 18px rgba(255, 122, 26, 0.6),\n    0 0 40px rgba(184, 56, 0, 0.45);\n}\n\n.neon-border {\n  border: 1px solid rgba(255, 122, 26, 0.7);\n  box-shadow:\n    inset 0 0 8px rgba(255, 122, 26, 0.25),\n    0 0 16px rgba(255, 122, 26, 0.35);\n}\n```\n\n## 3. Typography & Motifs\n\n- **Display / UI Sans:** `Plus Jakarta Sans` or `Outfit` (weights `300`–`500` to preserve the continuous monoline glass-tube feel; avoid heavy bloated display fonts).\n- **Monospace:** `JetBrains Mono` for day counters (`DAY 01 / 25`), timestamps, CLI commands, and code blocks.\n- **Status Indicator:** Four-point star spark — `✧` (unlit / locked) → `✦` (lit / shipped).\n- **The 90% Quiet Void Rule:** Keep roughly 85–90% of every viewport or social slide dark and quiet so glowing headlines and primary actions pop like a physical neon sign in a dark room.\n\n## 4. Product & Engineering Anti-Slop Rules\n\n1. **No 2-Minute Clones:** Ban generic to-do lists, CRUD wrappers, and thin \"chat with X\" UIs.\n2. **Real Friction Only:** Every daily drop must either upgrade the autonomous factory or push into weird/physical/real-world execution.\n3. **Deterministic Over Fragile:** Prefer zero-build / zero-bloat scripts with strict validation gates over fragile 50-package boilerplates.\n4. **Honest Build-in-Public Voice:** Never hype or hide failures. Always publish what actually broke alongside what shipped.\n\n## 5. UI Corrections Log\n\n*(Appended automatically by `neon-ship` whenever a visual defect is caught and fixed.)*\n\n- **2026-12-01 (`[[day-01-neon-christmas]]`):** Never use harsh pure `#000000` or cool gray `#888` borders—always warm every shadow, border, and hairline into the amber/ember hue range (`rgba(255, 122, 26, ...)`).\n- **2026-12-01 (`[[day-01-neon-christmas]]`):** On `1080×1350` Instagram slides, keep display headlines weight `300` (glass-tube feel) but bump body copy to weight `400` (`#EFE5DA`) for crisp mobile legibility, and size monospace install commands at `<= 19px` with `overflow-wrap: anywhere` (never `word-break: break-all`) so repo slugs never orphan a single trailing character."
+      "lines": 69,
+      "words": 518,
+      "body": "# ✦ TASTE — Visual Constitution & Anti-Slop Rules\n\n> **Aesthetic:** Warm amber incandescent glass-tube neon mounted in a pitch-black void.\n> **Anti-Reference:** Never ship generic purple-to-cyan AI gradients, glassmorphic rainbow blobs, or cliché cyberpunk magenta.\n\n## 1. Color Tokens\n\n| Token | Hex | Role |\n| :--- | :--- | :--- |\n| `--bg-void` | `#070301` | Primary background (warm pitch-black, never sterile `#000000`) |\n| `--surface-wire` | `#160D08` | Cards, code blocks, mounted hardware surfaces |\n| `--neon-core` | `#FFF3D6` | Active headlines, icons, white-hot glass tube filament |\n| `--neon-amber` | `#FF7A1A` | Primary accent, links, active borders, progress states |\n| `--neon-ember` | `#B83800` | Ambient outer halation / outer glow layer |\n| `--text-body` | `#E8DDD2` | Primary readable warm parchment body copy |\n| `--text-muted` | `#8C7365` | Secondary copy, timestamps, unlit/locked nodes |\n\n## 2. Canonical Glow Utilities\n\n```css\n.neon-text {\n  color: #FFF3D6;\n  text-shadow:\n    0 0 6px rgba(255, 122, 26, 0.9),\n    0 0 18px rgba(255, 122, 26, 0.6),\n    0 0 40px rgba(184, 56, 0, 0.45);\n}\n\n.neon-border {\n  border: 1px solid rgba(255, 122, 26, 0.7);\n  box-shadow:\n    inset 0 0 8px rgba(255, 122, 26, 0.25),\n    0 0 16px rgba(255, 122, 26, 0.35);\n}\n```\n\n## 3. Typography & Motifs\n\n- **Display / UI Sans:** `Plus Jakarta Sans` or `Outfit` (weights `300`–`500` to preserve the continuous monoline glass-tube feel; avoid heavy bloated display fonts).\n- **Monospace:** `JetBrains Mono` for day counters (`DAY 01 / 25`), timestamps, CLI commands, and code blocks.\n- **Status Indicator:** Four-point star spark — `✧` (unlit / locked) → `✦` (lit / shipped).\n- **The 90% Quiet Void Rule:** Keep roughly 85–90% of every viewport or social slide dark and quiet so glowing headlines and primary actions pop like a physical neon sign in a dark room.\n\n## 4. Product & Engineering Anti-Slop Rules\n\n1. **No 2-Minute Clones:** Ban generic to-do lists, CRUD wrappers, and thin \"chat with X\" UIs.\n2. **Real Friction Only:** Every daily drop must either upgrade the autonomous factory or push into weird/physical/real-world execution.\n3. **Deterministic Over Fragile:** Prefer zero-build / zero-bloat scripts with strict validation gates over fragile 50-package boilerplates.\n4. **Honest Build-in-Public Voice:** Never hype or hide failures. Always publish what actually broke alongside what shipped.\n\n## 5. UI Corrections Log\n\n*(Appended automatically by `neon-ship` whenever a visual defect is caught and fixed.)*\n\n- **2026-12-01 (`[[day-01-neon-christmas]]`):** Never use harsh pure `#000000` or cool gray `#888` borders—always warm every shadow, border, and hairline into the amber/ember hue range (`rgba(255, 122, 26, ...)`).\n- **2026-12-01 (`[[day-01-neon-christmas]]`):** On `1080×1350` Instagram slides, keep display headlines weight `300` (glass-tube feel) but bump body copy to weight `400` (`#EFE5DA`) for crisp mobile legibility, and size monospace install commands at `<= 19px` with `overflow-wrap: anywhere` (never `word-break: break-all`) so repo slugs never orphan a single trailing character.\n- **2026-12-04 (CatLabs Carousel):** **Visual-first, fewest possible words.** Never make slides text-heavy or say the same point twice (e.g. a body paragraph PLUS 3 summary cards PLUS stage headers/footers). Communicate one crystal-clear message in the least amount of words and let bold photography or one clean minimalist visual do the heavy lifting."
     },
     {
       "id": "signals/comments",

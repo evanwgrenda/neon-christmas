@@ -12,7 +12,7 @@ tags:
 
 > Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)
 
-## ✦ Shipped (8)
+## ✦ Shipped (9)
 
 | Day | Slug | Repo / Live | Summary |
 | :---: | :--- | :--- | :--- |
@@ -24,6 +24,7 @@ tags:
 | 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |
 | 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |
 | 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |
+| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |
 
 ## ✧ Up Next (True Backlog)
 

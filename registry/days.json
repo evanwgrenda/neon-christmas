@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-04T10:05:00-08:00",
+  "updatedAt": "2026-12-04T23:06:00-08:00",
   "days": [
     {
       "day": 1,
@@ -44,10 +44,11 @@
       "day": 4,
       "date": "2026-12-04",
       "act": "Sprint",
-      "theme": "Native HTML Viewer MCP App",
+      "theme": "Native HTML Viewer MCP App & Swarm Prompt Architect",
       "status": "shipped",
       "dropIds": [
-        "neon-html-viewer"
+        "neon-html-viewer",
+        "neon-swarm-architect"
       ]
     },
     {
@@ -421,6 +422,32 @@
         "Native .html/.htm custom viewer inside Antigravity's side panel with Preview, Split & Source modes",
         "Responsive viewport presets (Full, Desktop, Tablet, Mobile), live Watch auto-refresh, and Cmd+S in-place save",
         "Console & runtime error drawer with one-click Attach to prompt — zero runtime dependencies"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-swarm-architect",
+      "slug": "neon-swarm-architect",
+      "day": 4,
+      "featured": false,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Neon Swarm Architect — /swarm Prompt & Playbook Skill",
+      "tagline": "Designs, audits, and generates high-throughput Antigravity /swarm prompts informed by 12-hour benchmark data: mode selection, Neon+Hydrogen model pairing, rebase-before-lock merges, and worker pacing.",
+      "repoName": "neon-swarm-architect",
+      "repoUrl": "https://github.com/evanwgrenda/neon-swarm-architect",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-swarm-architect",
+      "shipLog": "memory/ship-logs/day-04-neon-swarm-architect.md",
+      "shippedAt": "2026-12-04",
+      "highlights": [
+        "Evidence-backed mode selection (/goal vs /swarm vs /swarm + run_workflow) and Neon + Hydrogen model pairing (-35% cost)",
+        "Audits draft /swarm prompts for coordinator bottlenecks, merge races, and token waste",
+        "Enforces externalized issue state, rebase-before-lock merges, and zero-token monitoring"
       ],
       "posts": {
         "linkedin": "",
