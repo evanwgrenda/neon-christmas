@@ -26,6 +26,7 @@ Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity p
 
 | Skill / Plugin | What It Does | One-Command Install |
 | :--- | :--- | :--- |
+| **✦ [Neon Inbox Zero](https://github.com/evanwgrenda/neon-inbox-zero)** (`inbox-zero`) | **Full-screen & side-pane Gmail Command Center MCP App:** learns your rules once, scans 10,000+ emails with calibrated **`gemini-decision-1`** enrichment, executes safe bulk unsubscribes, and outputs prioritized To-Dos. | `agy plugin install https://github.com/evanwgrenda/neon-inbox-zero` |
 | **✦ [Neon Optimize](https://github.com/evanwgrenda/neon-optimize)** (`optimize-app`) | **Zero-dependency app optimization loop** for Gemini 4 Neon: interviews your repo, locks real baseline benchmarks & regression gates, supports **Solo, `/goal`, and `/swarm`** strategies, and generates a visual HTML improvement report. | `agy plugin install https://github.com/evanwgrenda/neon-optimize` |
 | **✦ [Neon Swarm Architect](https://github.com/evanwgrenda/neon-swarm-architect)** (`swarm-prompt-architect`) | **Benchmark-backed `/swarm` prompt designer & auditor:** picks `/goal` vs `/swarm` vs `run_workflow`, pairs **Gemini 4 Neon + Hydrogen** (-35% cost), and prevents coordinator stalls, merge races, and token waste. | `agy plugin install https://github.com/evanwgrenda/neon-swarm-architect` |
 | **✦ [Native HTML Viewer](https://github.com/evanwgrenda/neon-html-viewer)** (`html-viewer`) | **Native `.html` preview inside Antigravity:** click any HTML file for a side-panel MCP App preview with split source editing, responsive viewports, live watch, in-place save, and console capture. | `agy plugin install https://github.com/evanwgrenda/neon-html-viewer` |
@@ -73,7 +74,7 @@ Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-
 > `✦` Lit / Shipped · `◐` Building · `✧` Open *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `4 / 25` days lit (16%) · `9` shipped
+**Progress:** `5 / 25` days lit (20%) · `10` shipped
 
 | Day | Status | Drops | Links |
 | :---: | :---: | :--- | :--- |
@@ -81,7 +82,8 @@ Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-
 | 02 | `✦ LIVE ×2` | **3D Town Portfolio Builder** + **Antigravity Chrome Plugin** | [neon-3d-town-portfolio](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [Live](https://grenda.ai) · [Log](./memory/ship-logs/day-02-3d-town-portfolio.md)<br />[neon-antigravity-chrome](https://github.com/evanwgrenda/neon-antigravity-chrome) · [Log](./memory/ship-logs/drop-antigravity-chrome.md) |
 | 03 | `✦ LIVE ×3` | **GCP Secret Manager — Zero-Touch API Keys** + **Neon Live Avatar** + **Neon Optimize — Guided App Optimization Loop** | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md)<br />[neon-optimize](https://github.com/evanwgrenda/neon-optimize) · [Log](./memory/ship-logs/day-03-neon-optimize.md) |
 | 04 | `✦ LIVE ×2` | **Native HTML Viewer (Antigravity MCP App)** + **Neon Swarm Architect — /swarm Prompt & Playbook Skill** | [neon-html-viewer](https://github.com/evanwgrenda/neon-html-viewer) · [Log](./memory/ship-logs/day-04-neon-html-viewer.md)<br />[neon-swarm-architect](https://github.com/evanwgrenda/neon-swarm-architect) · [Log](./memory/ship-logs/day-04-neon-swarm-architect.md) |
-| 05–25 | `✧ OPEN` | *21 open sprint slots* | — |
+| 05 | `✦ LIVE` | **Neon Inbox Zero (Antigravity MCP App)** | [neon-inbox-zero](https://github.com/evanwgrenda/neon-inbox-zero) · [Log](./memory/ship-logs/day-05-neon-inbox-zero.md) |
+| 06–25 | `✧ OPEN` | *20 open sprint slots* | — |
 <!-- NEON_SWITCHBOARD_END -->
 
 ---

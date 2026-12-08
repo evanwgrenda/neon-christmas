@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T07:07:21.368Z",
+  "generatedAt": "2026-12-08T06:50:40.291Z",
   "stats": {
-    "litDaysCount": 4,
+    "litDaysCount": 5,
     "totalDays": 25,
-    "percent": 16,
-    "shippedDropsCount": 9,
+    "percent": 20,
+    "shippedDropsCount": 10,
     "buildingDropsCount": 0,
     "bankedDropsCount": 0,
-    "vaultNotesCount": 24,
+    "vaultNotesCount": 25,
     "memoryLines": 49,
     "socialPacksCount": 7
   },
@@ -17,7 +17,7 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-04T23:06:00-08:00",
+    "updatedAt": "2026-12-07T22:50:00-08:00",
     "days": [
       {
         "day": 1,
@@ -68,9 +68,11 @@
         "day": 5,
         "date": "2026-12-05",
         "act": "Sprint",
-        "theme": "Open slot",
-        "status": "unlit",
-        "dropIds": []
+        "theme": "Neon Inbox Zero — Antigravity MCP App + Gemini Decisions API",
+        "status": "shipped",
+        "dropIds": [
+          "neon-inbox-zero"
+        ]
       },
       {
         "day": 6,
@@ -467,6 +469,32 @@
           "x": "",
           "instagram": ""
         }
+      },
+      {
+        "id": "neon-inbox-zero",
+        "slug": "neon-inbox-zero",
+        "day": 5,
+        "featured": true,
+        "status": "shipped",
+        "category": "factory-organ",
+        "title": "Neon Inbox Zero (Antigravity MCP App)",
+        "tagline": "Full-screen & side-pane Antigravity MCP App that learns your inbox rules once, scans 10,000+ emails with calibrated gemini-decision-1 enrichment, safely bulk-unsubscribes, and builds a prioritized To-Do list.",
+        "repoName": "neon-inbox-zero",
+        "repoUrl": "https://github.com/evanwgrenda/neon-inbox-zero",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-inbox-zero",
+        "shipLog": "memory/ship-logs/day-05-neon-inbox-zero.md",
+        "shippedAt": "2026-12-07",
+        "highlights": [
+          "Full-screen Command Center & side-pane MCP App with 4 bulk grouping modes across 10,000+ emails",
+          "Calibrated gemini-decision-1 enrichment (0 output tokens) with >=0.92 safe-unsub & >=0.85 confidence gating",
+          "2-step RFC 8058 auto-unsubscribe + AGY Unsub fallback and prioritized P0/P1/P2 TODOS.md + REPORT.html export"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
       }
     ],
     "backlog": []
@@ -488,9 +516,9 @@
         ]
       },
       "wikilinks": [],
-      "lines": 32,
-      "words": 257,
-      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (9)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
+      "lines": 33,
+      "words": 282,
+      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (10)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 29-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |\n| 05 | `neon-inbox-zero` | [Repo](https://github.com/evanwgrenda/neon-inbox-zero) | Full-screen & side-pane Antigravity MCP App scanning 10,000+ emails with calibrated `gemini-decision-1` enrichment, bulk unsubscribes & To-Dos |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
     },
     {
       "id": "DECISIONS",
@@ -1013,6 +1041,31 @@
       "lines": 24,
       "words": 91,
       "body": "# ✦ Day 04 — Neon Swarm Architect (`neon-swarm-architect`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-swarm-architect\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-swarm-architect`\n\n## What Shipped\n- **Benchmark-Backed `/swarm` Prompt Skill (`swarm-prompt-architect`):** Inspects your repository first, then designs, audits, and generates high-throughput Antigravity `/swarm` prompts grounded in 12-hour multi-agent benchmark data.\n- **Evidence-Backed Defaults:** Recommends `/goal` vs `/swarm` vs `/swarm + run_workflow`, optimal **Gemini 4 Neon** (Coordinator/Reviewer) + **Gemini 4 Hydrogen** (Workers) pairing (-35% cost, highest code quality), externalized GitHub Issue state, rebase-before-lock merges (`land.sh`), and worker pool pacing to prevent coordinator stalls and merge races."
+    },
+    {
+      "id": "ship-logs/day-05-neon-inbox-zero",
+      "path": "memory/ship-logs/day-05-neon-inbox-zero.md",
+      "folder": "ship-logs",
+      "title": "Day 05 — Neon Inbox Zero (`neon-inbox-zero`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "5",
+        "drop": "neon-inbox-zero",
+        "repo": "evanwgrenda/neon-inbox-zero",
+        "status": "shipped",
+        "shipped_at": "2026-12-07",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-05",
+          "mcp-app",
+          "gemini-decisions-api"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 25,
+      "words": 128,
+      "body": "# ✦ Day 05 — Neon Inbox Zero (`neon-inbox-zero`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-inbox-zero\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-inbox-zero`\n\n## What Shipped\n- **Full-Screen (`global`) & Side-Pane (`aux_pane`) Antigravity MCP App:** Learns your inbox rules once (`Setup`), scans 10,000+ Gmail messages into 4 bulk grouping modes (`By Category`, `Top Volume`, `Unsub Method`, `AI Confidence`), and exposes a sticky **Bulk Decision Bar**.\n- **Calibrated `gemini-decision-1` Enrichment (0 Output Tokens):** Combines deterministic RFC 2369 / RFC 8058 parsing with sender-deduplicated Gemini Decisions API classification (`>= 0.92` safe-unsubscribe probability & `>= 0.85` confidence gating; VIPs, banking, security, and travel protected).\n- **2-Step Safe Unsubscribe Engine & `AGY Unsub ⚡`:** Runs concurrent RFC 8058 one-click POSTs, queues web-form/CAPTCHA senders with one-click fallback + `ledger.jsonl`, and exports prioritized `P0`/`P1`/`P2` To-Dos to `TODOS.md` & `REPORT.html`."
     },
     {
       "id": "ship-logs/drop-antigravity-chrome",

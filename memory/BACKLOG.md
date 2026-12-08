@@ -12,7 +12,7 @@ tags:
 
 > Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)
 
-## ✦ Shipped (9)
+## ✦ Shipped (10)
 
 | Day | Slug | Repo / Live | Summary |
 | :---: | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ tags:
 | 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |
 | 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |
 | 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |
+| 05 | `neon-inbox-zero` | [Repo](https://github.com/evanwgrenda/neon-inbox-zero) | Full-screen & side-pane Antigravity MCP App scanning 10,000+ emails with calibrated `gemini-decision-1` enrichment, bulk unsubscribes & To-Dos |
 
 ## ✧ Up Next (True Backlog)
 

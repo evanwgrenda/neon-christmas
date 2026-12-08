@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-04T23:06:00-08:00",
+  "updatedAt": "2026-12-07T22:50:00-08:00",
   "days": [
     {
       "day": 1,
@@ -55,9 +55,11 @@
       "day": 5,
       "date": "2026-12-05",
       "act": "Sprint",
-      "theme": "Open slot",
-      "status": "unlit",
-      "dropIds": []
+      "theme": "Neon Inbox Zero — Antigravity MCP App + Gemini Decisions API",
+      "status": "shipped",
+      "dropIds": [
+        "neon-inbox-zero"
+      ]
     },
     {
       "day": 6,
@@ -448,6 +450,32 @@
         "Evidence-backed mode selection (/goal vs /swarm vs /swarm + run_workflow) and Neon + Hydrogen model pairing (-35% cost)",
         "Audits draft /swarm prompts for coordinator bottlenecks, merge races, and token waste",
         "Enforces externalized issue state, rebase-before-lock merges, and zero-token monitoring"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-inbox-zero",
+      "slug": "neon-inbox-zero",
+      "day": 5,
+      "featured": true,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Neon Inbox Zero (Antigravity MCP App)",
+      "tagline": "Full-screen & side-pane Antigravity MCP App that learns your inbox rules once, scans 10,000+ emails with calibrated gemini-decision-1 enrichment, safely bulk-unsubscribes, and builds a prioritized To-Do list.",
+      "repoName": "neon-inbox-zero",
+      "repoUrl": "https://github.com/evanwgrenda/neon-inbox-zero",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-inbox-zero",
+      "shipLog": "memory/ship-logs/day-05-neon-inbox-zero.md",
+      "shippedAt": "2026-12-07",
+      "highlights": [
+        "Full-screen Command Center & side-pane MCP App with 4 bulk grouping modes across 10,000+ emails",
+        "Calibrated gemini-decision-1 enrichment (0 output tokens) with >=0.92 safe-unsub & >=0.85 confidence gating",
+        "2-step RFC 8058 auto-unsubscribe + AGY Unsub fallback and prioritized P0/P1/P2 TODOS.md + REPORT.html export"
       ],
       "posts": {
         "linkedin": "",
