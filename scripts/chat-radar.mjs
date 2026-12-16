@@ -123,7 +123,7 @@ async function fetchTopLevelConversations() {
   if (!addr || !csrf) return null;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 2000);
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch(`http://${addr}/product.v1.ConversationService/ListConversations`, {
       method: 'POST',
@@ -237,13 +237,13 @@ async function runSync({ hours = 48, dryRun = false, maxChats = 30 } = {}) {
   });
 
   const liveList = await fetchTopLevelConversations();
-  if (liveList && Object.keys(liveList).length > 0) {
-    state.knownTopLevel = liveList;
+  const liveFetchSucceeded = Boolean(liveList && Object.keys(liveList).length > 0);
+  if (liveFetchSucceeded) {
+    state.knownTopLevel = { ...state.knownTopLevel, ...liveList };
   }
 
   const cutoffMs = Date.now() - hours * 3600 * 1000;
-  const knownIds = new Set(Object.keys(state.knownTopLevel));
-  const useKnownFilter = knownIds.size > 0;
+  const liveIds = liveFetchSucceeded ? new Set(Object.keys(liveList)) : null;
 
   if (!fs.existsSync(brainDir)) {
     return { updates: [], markdown: 'NO_CHANGES', state };
@@ -254,7 +254,7 @@ async function runSync({ hours = 48, dryRun = false, maxChats = 30 } = {}) {
     if (!entry.isDirectory()) continue;
     const convId = entry.name;
     if (convId === hubId) continue;
-    if (useKnownFilter && !knownIds.has(convId)) continue;
+    if (liveIds && !liveIds.has(convId)) continue;
 
     const transcriptPath = path.join(brainDir, convId, '.system_generated', 'logs', 'transcript.jsonl');
     if (!fs.existsSync(transcriptPath)) continue;
