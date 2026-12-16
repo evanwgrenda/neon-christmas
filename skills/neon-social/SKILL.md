@@ -36,6 +36,7 @@ Never write social assets into `memory/ship-logs/*-social/`, `drops/<repo>/socia
 - **LinkedIn:** Converts `**bold**` to Unicode Sans-Serif Bold (no stray Markdown), enforces a `<= 210` char hook above the `...more` fold, and places repo URLs in `linkedin-first-comment.txt`.
 - **X / Twitter:** Enforces `<= 280` chars per tweet, keeps Tweet 1 **URL-free** (protecting reach and avoiding X's higher ~\$0.20 URL-tweet API cost), and places repo links in the closing reply.
 - **Instagram:** Renders `1080×1350` (4:5 portrait) warm-amber incandescent neon JPEGs + `1200×628` hero PNG via local headless Chrome + `sips`.
+  - **Visual-First Brevity Gate (Mandatory):** Keep every slide radically clear in the **fewest possible words** and let the photo or single clean visual carry the screen. Target **1 headline + 1 crisp short line** per slide—never duplicate the same point across a paragraph, extra sub-cards, stage headers, and footer taglines, and strip decorative badges/pills/text-heavy progress bars so every slide breathes cleanly on mobile.
 
 ## Commands
 

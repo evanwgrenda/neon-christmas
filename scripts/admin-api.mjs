@@ -68,7 +68,7 @@ function sendJson(res, statusCode, payload, extraHeaders = {}) {
   res.end(JSON.stringify(payload));
 }
 
-function checkSameOrigin(req, res) {
+function checkSameOrigin(req, res, ctx) {
   const rawOrigin = req.headers.origin;
   if (rawOrigin !== undefined && String(rawOrigin).trim() !== '') {
     const origin = String(rawOrigin).trim().toLowerCase();
@@ -81,8 +81,17 @@ function checkSameOrigin(req, res) {
 
   const secFetchSite = String(req.headers['sec-fetch-site'] || '').trim().toLowerCase();
   if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
-    sendJson(res, 403, { error: 'Cross-site requests are forbidden on /api/admin' });
-    return false;
+    const localToken = String(req.headers['x-neon-local-token'] || '').trim();
+    const allowEmbeddedLocalIframe =
+      secFetchSite === 'cross-site' &&
+      Boolean(ctx) &&
+      !ctx.isCloudRun &&
+      isLocalRequest(req) &&
+      safeKeyEqual(localToken, LOCAL_SESSION_TOKEN);
+    if (!allowEmbeddedLocalIframe) {
+      sendJson(res, 403, { error: 'Cross-site requests are forbidden on /api/admin' });
+      return false;
+    }
   }
 
   return true;
@@ -1973,7 +1982,7 @@ export async function handleAdminApi(req, res, ctx) {
     return false;
   }
 
-  if (!checkSameOrigin(req, res)) {
+  if (!checkSameOrigin(req, res, ctx)) {
     return true;
   }
 

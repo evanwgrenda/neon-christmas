@@ -26,6 +26,8 @@ Every drop in **Neon Christmas** ships as a plug-and-play **Google Antigravity p
 
 | Skill / Plugin | What It Does | One-Command Install |
 | :--- | :--- | :--- |
+| **✦ [Antigravity Tutor](https://github.com/evanwgrenda/antigravity-tutor)** (`antigravity-tutor`) | **Hands-on Socratic tutor for mastering Google Antigravity:** read-only local setup inspection, live Artifact skill maps, safe sandbox labs, and SM-2 spaced review across skills, hooks, MCP, `/swarm`, and SDK. | `agy plugin install https://github.com/evanwgrenda/antigravity-tutor` |
+| **✦ [AGY Socratic Tutor](https://github.com/evanwgrenda/AGY-socratic-tutor)** (`agy-socratic-tutor`) | **Socratic tutor for mastering any topic:** strict 1-question-at-a-time coaching, diagnostic placement, deterministic SM-2 spaced repetition, anti-inflation 0–5 mastery gates, and live Artifact skill maps. | `agy plugin install https://github.com/evanwgrenda/AGY-socratic-tutor` |
 | **✦ [Neon Inbox Zero](https://github.com/evanwgrenda/neon-inbox-zero)** (`inbox-zero`) | **Full-screen & side-pane Gmail Command Center MCP App:** learns your rules once, scans 10,000+ emails with calibrated **`gemini-decision-1`** enrichment, executes safe bulk unsubscribes, and outputs prioritized To-Dos. | `agy plugin install https://github.com/evanwgrenda/neon-inbox-zero` |
 | **✦ [Neon Optimize](https://github.com/evanwgrenda/neon-optimize)** (`optimize-app`) | **Zero-dependency app optimization loop** for Gemini 4 Neon: interviews your repo, locks real baseline benchmarks & regression gates, supports **Solo, `/goal`, and `/swarm`** strategies, and generates a visual HTML improvement report. | `agy plugin install https://github.com/evanwgrenda/neon-optimize` |
 | **✦ [Neon Swarm Architect](https://github.com/evanwgrenda/neon-swarm-architect)** (`swarm-prompt-architect`) | **Benchmark-backed `/swarm` prompt designer & auditor:** picks `/goal` vs `/swarm` vs `run_workflow`, pairs **Gemini 4 Neon + Hydrogen** (-35% cost), and prevents coordinator stalls, merge races, and token waste. | `agy plugin install https://github.com/evanwgrenda/neon-swarm-architect` |
@@ -62,6 +64,7 @@ agy plugin install https://github.com/evanwgrenda/neon-christmas
 | [`neon-genesis`](./skills/neon-genesis/SKILL.md) | Anti-Slop Gate, spec author, and clean standalone drop scaffolder |
 | [`neon-ship`](./skills/neon-ship/SKILL.md) | Plugin validator, GitHub publisher, Obsidian vault evolver, and Hub syncer |
 | [`neon-social`](./skills/neon-social/SKILL.md) | LinkedIn fold formatter, X thread builder, and `1080×1350` Instagram neon carousel renderer |
+| [`neon-demo-video`](./skills/neon-demo-video/SKILL.md) | Interactive interviewer & deterministic 60fps product demo MP4 studio for X, Reels, Shorts, and LinkedIn |
 | [`neon-fork-ready`](./skills/neon-fork-ready/SKILL.md) | Upgrades any repo with a tailored 60-second interactive Setup Interviewer before publishing |
 | [`setup-neon-studio`](./skills/setup-neon-studio/SKILL.md) | Built-in onboarding interviewer for anyone who clones or forks this hub |
 
@@ -74,7 +77,7 @@ Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-
 > `✦` Lit / Shipped · `◐` Building · `✧` Open *(auto-synced via `npm run sync`)*
 
 <!-- NEON_SWITCHBOARD_START -->
-**Progress:** `5 / 25` days lit (20%) · `10` shipped
+**Progress:** `6 / 25` days lit (24%) · `12` shipped
 
 | Day | Status | Drops | Links |
 | :---: | :---: | :--- | :--- |
@@ -83,7 +86,8 @@ Also includes **`hooks.json`** (`SessionStart` Second Brain digest + opt-in hub-
 | 03 | `✦ LIVE ×3` | **GCP Secret Manager — Zero-Touch API Keys** + **Neon Live Avatar** + **Neon Optimize — Guided App Optimization Loop** | [neon-gcp-secret-manager](https://github.com/evanwgrenda/neon-gcp-secret-manager) · [Log](./memory/ship-logs/day-03-gcp-secret-manager.md)<br />[neon-live-avatar](https://github.com/evanwgrenda/neon-live-avatar) · [Live](https://avatar.grenda.ai) · [Log](./memory/ship-logs/day-03-live-avatar.md)<br />[neon-optimize](https://github.com/evanwgrenda/neon-optimize) · [Log](./memory/ship-logs/day-03-neon-optimize.md) |
 | 04 | `✦ LIVE ×2` | **Native HTML Viewer (Antigravity MCP App)** + **Neon Swarm Architect — /swarm Prompt & Playbook Skill** | [neon-html-viewer](https://github.com/evanwgrenda/neon-html-viewer) · [Log](./memory/ship-logs/day-04-neon-html-viewer.md)<br />[neon-swarm-architect](https://github.com/evanwgrenda/neon-swarm-architect) · [Log](./memory/ship-logs/day-04-neon-swarm-architect.md) |
 | 05 | `✦ LIVE` | **Neon Inbox Zero (Antigravity MCP App)** | [neon-inbox-zero](https://github.com/evanwgrenda/neon-inbox-zero) · [Log](./memory/ship-logs/day-05-neon-inbox-zero.md) |
-| 06–25 | `✧ OPEN` | *20 open sprint slots* | — |
+| 06 | `✦ LIVE ×2` | **Antigravity Tutor — Hands-On AGY Mastery Plugin** + **AGY Socratic Tutor — Master Any Topic** | [antigravity-tutor](https://github.com/evanwgrenda/antigravity-tutor) · [Log](./memory/ship-logs/day-06-antigravity-tutor.md)<br />[AGY-socratic-tutor](https://github.com/evanwgrenda/AGY-socratic-tutor) · [Log](./memory/ship-logs/day-06-agy-socratic-tutor.md) |
+| 07–25 | `✧ OPEN` | *19 open sprint slots* | — |
 <!-- NEON_SWITCHBOARD_END -->
 
 ---

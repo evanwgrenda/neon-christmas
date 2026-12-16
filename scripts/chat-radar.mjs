@@ -132,7 +132,7 @@ async function fetchTopLevelConversations() {
         'Connect-Protocol-Version': '1',
         'x-antigravity-csrf-token': csrf
       },
-      body: JSON.stringify({ pageSize: 60, parentConversationId: '', includeArchived: false }),
+      body: JSON.stringify({ pageSize: 60, includeArchived: false }),
       signal: controller.signal
     });
     if (!res.ok) return null;

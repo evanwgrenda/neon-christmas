@@ -65,3 +65,4 @@ tags:
 
 - **2026-12-01 (`[[day-01-neon-christmas]]`):** Never use harsh pure `#000000` or cool gray `#888` borders—always warm every shadow, border, and hairline into the amber/ember hue range (`rgba(255, 122, 26, ...)`).
 - **2026-12-01 (`[[day-01-neon-christmas]]`):** On `1080×1350` Instagram slides, keep display headlines weight `300` (glass-tube feel) but bump body copy to weight `400` (`#EFE5DA`) for crisp mobile legibility, and size monospace install commands at `<= 19px` with `overflow-wrap: anywhere` (never `word-break: break-all`) so repo slugs never orphan a single trailing character.
+- **2026-12-04 (CatLabs Carousel):** **Visual-first, fewest possible words.** Never make slides text-heavy or say the same point twice (e.g. a body paragraph PLUS 3 summary cards PLUS stage headers/footers). Communicate one crystal-clear message in the least amount of words and let bold photography or one clean minimalist visual do the heavy lifting.

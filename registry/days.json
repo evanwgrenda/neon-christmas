@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-07T22:50:00-08:00",
+  "updatedAt": "2026-12-15T18:06:00-08:00",
   "days": [
     {
       "day": 1,
@@ -65,9 +65,12 @@
       "day": 6,
       "date": "2026-12-06",
       "act": "Sprint",
-      "theme": "Open slot",
-      "status": "unlit",
-      "dropIds": []
+      "theme": "Antigravity Tutor & AGY Socratic Tutor Plugins",
+      "status": "shipped",
+      "dropIds": [
+        "antigravity-tutor",
+        "agy-socratic-tutor"
+      ]
     },
     {
       "day": 7,
@@ -476,6 +479,58 @@
         "Full-screen Command Center & side-pane MCP App with 4 bulk grouping modes across 10,000+ emails",
         "Calibrated gemini-decision-1 enrichment (0 output tokens) with >=0.92 safe-unsub & >=0.85 confidence gating",
         "2-step RFC 8058 auto-unsubscribe + AGY Unsub fallback and prioritized P0/P1/P2 TODOS.md + REPORT.html export"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "antigravity-tutor",
+      "slug": "antigravity-tutor",
+      "day": 6,
+      "featured": true,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Antigravity Tutor — Hands-On AGY Mastery Plugin",
+      "tagline": "Structured Socratic tutor built for mastering Google Antigravity: read-only setup inspection, diagnostic placement, live Artifact skill maps, safe sandbox labs, and SM-2 spaced repetition.",
+      "repoName": "antigravity-tutor",
+      "repoUrl": "https://github.com/evanwgrenda/antigravity-tutor",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/antigravity-tutor",
+      "shipLog": "memory/ship-logs/day-06-antigravity-tutor.md",
+      "shippedAt": "2026-12-14",
+      "highlights": [
+        "Teaches Antigravity workflows, skills, rules, hooks, plugins, MCP, /swarm, browser & generative UI, and IDE/CLI/SDK",
+        "Inspects your real local AGY setup read-only and maintains a live Artifact skill map",
+        "Runs safe sandboxed labs with diagnostic placement and SM-2 spaced review"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "agy-socratic-tutor",
+      "slug": "agy-socratic-tutor",
+      "day": 6,
+      "featured": false,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "AGY Socratic Tutor — Master Any Topic",
+      "tagline": "General-purpose Socratic tutoring plugin for Google Antigravity with strict 1-question-at-a-time coaching, deterministic SM-2 spaced repetition, anti-inflation mastery gates, and live Artifact skill maps.",
+      "repoName": "AGY-socratic-tutor",
+      "repoUrl": "https://github.com/evanwgrenda/AGY-socratic-tutor",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/AGY-socratic-tutor",
+      "shipLog": "memory/ship-logs/day-06-agy-socratic-tutor.md",
+      "shippedAt": "2026-12-14",
+      "highlights": [
+        "Strict one-question-at-a-time Socratic coaching across any technical, academic, or practical topic",
+        "Pure-stdlib Python state tracker (tutor_state.py, 10/10 tests) with deterministic SM-2 intervals and 0–5 mastery gates",
+        "Live Markdown Artifact skill maps and interactive visualizers"
       ],
       "posts": {
         "linkedin": "",
