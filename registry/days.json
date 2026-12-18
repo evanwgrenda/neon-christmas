@@ -4,7 +4,7 @@
   "owner": "evanwgrenda",
   "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
   "startDate": "2026-12-01",
-  "updatedAt": "2026-12-15T18:06:00-08:00",
+  "updatedAt": "2026-12-17T17:04:00-08:00",
   "days": [
     {
       "day": 1,
@@ -44,11 +44,12 @@
       "day": 4,
       "date": "2026-12-04",
       "act": "Sprint",
-      "theme": "Native HTML Viewer MCP App & Swarm Prompt Architect",
+      "theme": "Native HTML Viewer, Swarm Prompt Architect & Neon Design Studio",
       "status": "shipped",
       "dropIds": [
         "neon-html-viewer",
-        "neon-swarm-architect"
+        "neon-swarm-architect",
+        "neon-design-studio"
       ]
     },
     {
@@ -76,17 +77,21 @@
       "day": 7,
       "date": "2026-12-07",
       "act": "Sprint",
-      "theme": "Open slot",
-      "status": "unlit",
-      "dropIds": []
+      "theme": "gLense — Gemini Live Duplex 1 Screen Coach & Computer Use",
+      "status": "shipped",
+      "dropIds": [
+        "glense"
+      ]
     },
     {
       "day": 8,
       "date": "2026-12-08",
       "act": "Sprint",
-      "theme": "Open slot",
-      "status": "unlit",
-      "dropIds": []
+      "theme": "Neon iMessage — Native macOS iMessage Plugin for Antigravity",
+      "status": "shipped",
+      "dropIds": [
+        "neon-imessage"
+      ]
     },
     {
       "day": 9,
@@ -531,6 +536,84 @@
         "Strict one-question-at-a-time Socratic coaching across any technical, academic, or practical topic",
         "Pure-stdlib Python state tracker (tutor_state.py, 10/10 tests) with deterministic SM-2 intervals and 0–5 mastery gates",
         "Live Markdown Artifact skill maps and interactive visualizers"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-design-studio",
+      "slug": "neon-design-studio",
+      "day": 4,
+      "featured": false,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Neon Design Studio — 4-Skill Antigravity Design Suite",
+      "tagline": "4-skill design suite: DESIGN.md architect & extractor, Google frontend craft + modern CSS, live WCAG a11y visual audit, and Nano Banana + Veo 3.1 media director.",
+      "repoName": "neon-design-studio",
+      "repoUrl": "https://github.com/evanwgrenda/neon-design-studio",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-design-studio",
+      "shipLog": "memory/ship-logs/day-04-neon-design-studio.md",
+      "shippedAt": "2026-12-04",
+      "highlights": [
+        "Author or reverse-engineer DESIGN.md design systems from source code or live websites",
+        "Modern CSS craft (view transitions, scroll-driven animations, container queries) + live a11y visual audit",
+        "Nano Banana & Veo 3.1 generative media prompt direction"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "glense",
+      "slug": "glense",
+      "day": 7,
+      "featured": true,
+      "status": "shipped",
+      "category": "experiment",
+      "title": "gLense — Gemini Live Duplex 1 Screen Coach",
+      "tagline": "Always-on-top Gemini Live voice & screen-sharing coach with live UI highlights, screen picker, and 21–64 ms native macOS computer-use grounding (gemini-live-duplex-1).",
+      "repoName": "gLense",
+      "repoUrl": "https://github.com/evanwgrenda/gLense",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/gLense",
+      "shipLog": "memory/ship-logs/day-07-glense.md",
+      "shippedAt": "2026-12-16",
+      "highlights": [
+        "Real-time voice + screen coaching powered by gemini-live-duplex-1 with live on-screen target highlights",
+        "Hybrid 2-tier computer use grounding: 21–64 ms pixel-exact macOS AXUIElement Tier 1 lookup + vision fallback",
+        "Screen picker, close HUD controls, and auto-saved local session transcripts"
+      ],
+      "posts": {
+        "linkedin": "",
+        "x": "",
+        "instagram": ""
+      }
+    },
+    {
+      "id": "neon-imessage",
+      "slug": "neon-imessage",
+      "day": 8,
+      "featured": true,
+      "status": "shipped",
+      "category": "factory-organ",
+      "title": "Neon iMessage — Native macOS Antigravity Plugin",
+      "tagline": "Connect macOS iMessage directly to Antigravity: triage unread threads, search chat.db with macOS Contacts names, send texts & attachments, and handle allowlisted inbound replies.",
+      "repoName": "neon-imessage",
+      "repoUrl": "https://github.com/evanwgrenda/neon-imessage",
+      "liveUrl": "",
+      "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-imessage",
+      "shipLog": "memory/ship-logs/day-08-neon-imessage.md",
+      "shippedAt": "2026-12-17",
+      "highlights": [
+        "Full unread inbox triage, chat.db search resolved with macOS Contacts names, and safe image attachment reading",
+        "Least-privilege Sidecar watcher for real-time allowlisted inbound replies with strict anti-injection guardrails",
+        "Guided setup & permissions diagnostics via imessage-configure"
       ],
       "posts": {
         "linkedin": "",

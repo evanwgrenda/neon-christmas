@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-16T02:06:52.597Z",
+  "generatedAt": "2026-12-18T01:08:43.091Z",
   "stats": {
-    "litDaysCount": 6,
+    "litDaysCount": 8,
     "totalDays": 25,
-    "percent": 24,
-    "shippedDropsCount": 12,
+    "percent": 32,
+    "shippedDropsCount": 15,
     "buildingDropsCount": 0,
     "bankedDropsCount": 0,
-    "vaultNotesCount": 27,
+    "vaultNotesCount": 30,
     "memoryLines": 49,
     "socialPacksCount": 7
   },
@@ -17,7 +17,7 @@
     "owner": "evanwgrenda",
     "hubRepo": "https://github.com/evanwgrenda/neon-christmas",
     "startDate": "2026-12-01",
-    "updatedAt": "2026-12-15T18:06:00-08:00",
+    "updatedAt": "2026-12-17T17:04:00-08:00",
     "days": [
       {
         "day": 1,
@@ -57,11 +57,12 @@
         "day": 4,
         "date": "2026-12-04",
         "act": "Sprint",
-        "theme": "Native HTML Viewer MCP App & Swarm Prompt Architect",
+        "theme": "Native HTML Viewer, Swarm Prompt Architect & Neon Design Studio",
         "status": "shipped",
         "dropIds": [
           "neon-html-viewer",
-          "neon-swarm-architect"
+          "neon-swarm-architect",
+          "neon-design-studio"
         ]
       },
       {
@@ -89,17 +90,21 @@
         "day": 7,
         "date": "2026-12-07",
         "act": "Sprint",
-        "theme": "Open slot",
-        "status": "unlit",
-        "dropIds": []
+        "theme": "gLense — Gemini Live Duplex 1 Screen Coach & Computer Use",
+        "status": "shipped",
+        "dropIds": [
+          "glense"
+        ]
       },
       {
         "day": 8,
         "date": "2026-12-08",
         "act": "Sprint",
-        "theme": "Open slot",
-        "status": "unlit",
-        "dropIds": []
+        "theme": "Neon iMessage — Native macOS iMessage Plugin for Antigravity",
+        "status": "shipped",
+        "dropIds": [
+          "neon-imessage"
+        ]
       },
       {
         "day": 9,
@@ -550,6 +555,84 @@
           "x": "",
           "instagram": ""
         }
+      },
+      {
+        "id": "neon-design-studio",
+        "slug": "neon-design-studio",
+        "day": 4,
+        "featured": false,
+        "status": "shipped",
+        "category": "factory-organ",
+        "title": "Neon Design Studio — 4-Skill Antigravity Design Suite",
+        "tagline": "4-skill design suite: DESIGN.md architect & extractor, Google frontend craft + modern CSS, live WCAG a11y visual audit, and Nano Banana + Veo 3.1 media director.",
+        "repoName": "neon-design-studio",
+        "repoUrl": "https://github.com/evanwgrenda/neon-design-studio",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-design-studio",
+        "shipLog": "memory/ship-logs/day-04-neon-design-studio.md",
+        "shippedAt": "2026-12-04",
+        "highlights": [
+          "Author or reverse-engineer DESIGN.md design systems from source code or live websites",
+          "Modern CSS craft (view transitions, scroll-driven animations, container queries) + live a11y visual audit",
+          "Nano Banana & Veo 3.1 generative media prompt direction"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
+      },
+      {
+        "id": "glense",
+        "slug": "glense",
+        "day": 7,
+        "featured": true,
+        "status": "shipped",
+        "category": "experiment",
+        "title": "gLense — Gemini Live Duplex 1 Screen Coach",
+        "tagline": "Always-on-top Gemini Live voice & screen-sharing coach with live UI highlights, screen picker, and 21–64 ms native macOS computer-use grounding (gemini-live-duplex-1).",
+        "repoName": "gLense",
+        "repoUrl": "https://github.com/evanwgrenda/gLense",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/gLense",
+        "shipLog": "memory/ship-logs/day-07-glense.md",
+        "shippedAt": "2026-12-16",
+        "highlights": [
+          "Real-time voice + screen coaching powered by gemini-live-duplex-1 with live on-screen target highlights",
+          "Hybrid 2-tier computer use grounding: 21–64 ms pixel-exact macOS AXUIElement Tier 1 lookup + vision fallback",
+          "Screen picker, close HUD controls, and auto-saved local session transcripts"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
+      },
+      {
+        "id": "neon-imessage",
+        "slug": "neon-imessage",
+        "day": 8,
+        "featured": true,
+        "status": "shipped",
+        "category": "factory-organ",
+        "title": "Neon iMessage — Native macOS Antigravity Plugin",
+        "tagline": "Connect macOS iMessage directly to Antigravity: triage unread threads, search chat.db with macOS Contacts names, send texts & attachments, and handle allowlisted inbound replies.",
+        "repoName": "neon-imessage",
+        "repoUrl": "https://github.com/evanwgrenda/neon-imessage",
+        "liveUrl": "",
+        "installCmd": "agy plugin install https://github.com/evanwgrenda/neon-imessage",
+        "shipLog": "memory/ship-logs/day-08-neon-imessage.md",
+        "shippedAt": "2026-12-17",
+        "highlights": [
+          "Full unread inbox triage, chat.db search resolved with macOS Contacts names, and safe image attachment reading",
+          "Least-privilege Sidecar watcher for real-time allowlisted inbound replies with strict anti-injection guardrails",
+          "Guided setup & permissions diagnostics via imessage-configure"
+        ],
+        "posts": {
+          "linkedin": "",
+          "x": "",
+          "instagram": ""
+        }
       }
     ],
     "backlog": []
@@ -564,16 +647,16 @@
         "type": "backlog",
         "title": "True Build Queue",
         "status": "live",
-        "updated": "2026-12-15",
+        "updated": "2026-12-17",
         "tags": [
           "neon-christmas",
           "backlog"
         ]
       },
       "wikilinks": [],
-      "lines": 35,
-      "words": 329,
-      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (12)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 30-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |\n| 05 | `neon-inbox-zero` | [Repo](https://github.com/evanwgrenda/neon-inbox-zero) | Full-screen & side-pane Antigravity MCP App scanning 10,000+ emails with calibrated `gemini-decision-1` enrichment, bulk unsubscribes & To-Dos |\n| 06 | `antigravity-tutor` | [Repo](https://github.com/evanwgrenda/antigravity-tutor) | Structured, hands-on Socratic tutor for mastering Google Antigravity (setup inspection, sandbox labs, Artifact skill maps, SM-2) |\n| 06 | `agy-socratic-tutor` | [Repo](https://github.com/evanwgrenda/AGY-socratic-tutor) | General-purpose Socratic tutoring plugin for any topic (1-question-at-a-time coaching, deterministic SM-2 spaced repetition, anti-inflation gates) |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
+      "lines": 38,
+      "words": 411,
+      "body": "# ✦ BACKLOG — True Build Queue\n\n> Status key: `✦` Shipped · `◐` Building · `✧` Up Next (Unscheduled)\n\n## ✦ Shipped (15)\n\n| Day | Slug | Repo / Live | Summary |\n| :---: | :--- | :--- | :--- |\n| 01 | `neon-christmas` | [Repo](https://github.com/evanwgrenda/neon-christmas) · [neon.grenda.ai](https://neon.grenda.ai) | Master Hub, Obsidian Second Brain, Mission Control, First-Party Telemetry & Cost Controls |\n| 01 | `la-flood-tracker` | [Repo](https://github.com/evanwgrenda/neon-la-flood-tracker) · [larain.grenda.ai](https://larain.grenda.ai) | LA Rain — Live 3D Weather & Flood Observatory (NOAA MRMS, HRRR, USGS river gauges) |\n| 02 | `3d-town-portfolio` | [Repo](https://github.com/evanwgrenda/neon-3d-town-portfolio) · [grenda.ai](https://grenda.ai) | Interactive 3D isometric city portfolio & reusable `/swarm` builder skill |\n| 02 | `antigravity-chrome` | [Repo](https://github.com/evanwgrenda/neon-antigravity-chrome) | Zero-dependency live Chrome plugin, local MCP bridge & 30-tool MV3 extension |\n| 03 | `gcp-secret-manager` | [Repo](https://github.com/evanwgrenda/neon-gcp-secret-manager) | Zero-touch API keys via GCP Secret Manager runtime fallback & zero-echo `.env` hydration |\n| 03 | `live-avatar` | [Repo](https://github.com/evanwgrenda/neon-live-avatar) · [avatar.grenda.ai](https://avatar.grenda.ai) | Real-time Gemini 4 Live talking-head avatar grounded dynamically in portfolio data |\n| 03 | `neon-optimize` | [Repo](https://github.com/evanwgrenda/neon-optimize) | Zero-dependency interview-driven app optimization skill with `/goal`, `/swarm`, and HTML reports |\n| 04 | `neon-html-viewer` | [Repo](https://github.com/evanwgrenda/neon-html-viewer) | Native Antigravity MCP App viewer for `.html`/`.htm` files with split editing, responsive frames & console capture |\n| 04 | `neon-swarm-architect` | [Repo](https://github.com/evanwgrenda/neon-swarm-architect) | Benchmark-backed `/swarm` prompt designer & auditor (`swarm-prompt-architect`, Neon+Hydrogen pairing & merge gates) |\n| 04 | `neon-design-studio` | [Repo](https://github.com/evanwgrenda/neon-design-studio) | 4-skill Antigravity design suite (`DESIGN.md` architect, Google frontend craft, live a11y audit, Nano Banana + Veo 3.1 media director) |\n| 05 | `neon-inbox-zero` | [Repo](https://github.com/evanwgrenda/neon-inbox-zero) | Full-screen & side-pane Antigravity MCP App scanning 10,000+ emails with calibrated `gemini-decision-1` enrichment, bulk unsubscribes & To-Dos |\n| 06 | `antigravity-tutor` | [Repo](https://github.com/evanwgrenda/antigravity-tutor) | Structured, hands-on Socratic tutor for mastering Google Antigravity (setup inspection, sandbox labs, Artifact skill maps, SM-2) |\n| 06 | `agy-socratic-tutor` | [Repo](https://github.com/evanwgrenda/AGY-socratic-tutor) | General-purpose Socratic tutoring plugin for any topic (1-question-at-a-time coaching, deterministic SM-2 spaced repetition, anti-inflation gates) |\n| 07 | `glense` | [Repo](https://github.com/evanwgrenda/gLense) | Always-on-top **Gemini Live Duplex 1** voice & screen-sharing coach with live UI highlights and 21–64 ms native macOS computer-use grounding |\n| 08 | `neon-imessage` | [Repo](https://github.com/evanwgrenda/neon-imessage) | Native macOS iMessage plugin for Antigravity — inbox triage, `chat.db` + Contacts search, AppleScript send, and allowlisted Sidecar watcher |\n\n## ✧ Up Next (True Backlog)\n\n*(Open — add real next builds to `registry/days.json` under `backlog[]` and sync via `npm run sync`.)*"
     },
     {
       "id": "DECISIONS",
@@ -1048,6 +1131,31 @@
       "body": "# ✦ Day 03 — Neon Optimize (`neon-optimize`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-optimize\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-optimize`\n\n## What Shipped\n- **Zero-dependency Antigravity plugin & Agent Skill (v1.2.0):** Interviews you about any GitHub repo or local app, auto-detects stack and tests, locks exact baseline metrics, and runs verified keep/revert optimization loops.\n- **Supports Solo, `/goal`, and Goal-Driven `/swarm` Strategies:** Lets Gemini 4 Neon do the heavy lifting while enforcing real regression gates and generating a visual HTML improvement report.\n- **Pure Node.js built-ins:** Zero `package.json`, zero `node_modules`, zero `npm install`."
     },
     {
+      "id": "ship-logs/day-04-neon-design-studio",
+      "path": "memory/ship-logs/day-04-neon-design-studio.md",
+      "folder": "ship-logs",
+      "title": "Day 04 — Neon Design Studio (`neon-design-studio`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "4",
+        "drop": "neon-design-studio",
+        "repo": "evanwgrenda/neon-design-studio",
+        "status": "shipped",
+        "shipped_at": "2026-12-04",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-04",
+          "design",
+          "skills"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 27,
+      "words": 92,
+      "body": "# ✦ Day 04 — Neon Design Studio (`neon-design-studio`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-design-studio\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-design-studio`\n\n## What Shipped\n- **4-Skill Antigravity Design Suite:**\n  - `design-system-architect` — Author or reverse-engineer `DESIGN.md` design systems from source code or live URLs.\n  - `frontend-design-craft` — Google frontend craft principles + modern web platform CSS (view transitions, scroll-driven animations, container queries, anchor positioning).\n  - `a11y-visual-audit` — WCAG AA contrast, 48×48 tap target, keyboard focus, and responsive visual polish audits.\n  - `generative-media-director` — Studio-grade prompting for Nano Banana (Gemini Image) and Veo 3.1 video pipelines."
+    },
+    {
       "id": "ship-logs/day-04-neon-html-viewer",
       "path": "memory/ship-logs/day-04-neon-html-viewer.md",
       "folder": "ship-logs",
@@ -1171,6 +1279,56 @@
       "lines": 24,
       "words": 87,
       "body": "# ✦ Day 06 — Antigravity Tutor (`antigravity-tutor`)\n\n- **Repo:** https://github.com/evanwgrenda/antigravity-tutor\n- **Install:** `agy plugin install https://github.com/evanwgrenda/antigravity-tutor`\n\n## What Shipped\n- **Hands-On Socratic Tutor for Google Antigravity (AGY):** Structured, one-question-at-a-time coaching built natively for the Antigravity harness — covering workflows, slash commands, skills, rules, hooks, plugins, MCP servers, `/swarm`, browser & generative UI, and IDE/CLI/SDK surfaces.\n- **Harness-Native Learning Loop:** Inspects the user's real AGY setup (read-only), maintains a persistent learner profile and live Markdown Artifact skill map, runs safe sandboxed labs, and uses SM-2 spaced repetition."
+    },
+    {
+      "id": "ship-logs/day-07-glense",
+      "path": "memory/ship-logs/day-07-glense.md",
+      "folder": "ship-logs",
+      "title": "Day 07 — gLense (`evanwgrenda/gLense`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "7",
+        "drop": "glense",
+        "repo": "evanwgrenda/gLense",
+        "status": "shipped",
+        "shipped_at": "2026-12-16",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-07",
+          "gemini-live-duplex-1",
+          "computer-use"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 25,
+      "words": 99,
+      "body": "# ✦ Day 07 — gLense (`evanwgrenda/gLense`)\n\n- **Repo:** https://github.com/evanwgrenda/gLense\n- **Install:** `agy plugin install https://github.com/evanwgrenda/gLense`\n\n## What Shipped\n- **Always-On-Top Gemini Live Duplex 1 Coach:** Sees your screen, listens, talks back in real time, and overlays live visual target highlights to coach you through Antigravity, Google Cloud Console, AI Studio, and Firebase.\n- **Hybrid 2-Tier Computer Use Grounding (`793f6c8`):** Pairs **21–64 ms** pixel-exact native macOS `AXUIElement` Tier 1 lookup with vision fallback, screen picker, close HUD control, and automatic session transcript logging (`~/.glense/transcripts/latest.md`).\n- **Zero-Touch Secrets:** Hydrates `GEMINI_API_KEY` safely from GCP Secret Manager (`chmod 600` local `.env`, gitignored)."
+    },
+    {
+      "id": "ship-logs/day-08-neon-imessage",
+      "path": "memory/ship-logs/day-08-neon-imessage.md",
+      "folder": "ship-logs",
+      "title": "Day 08 — Neon iMessage (`neon-imessage`)",
+      "meta": {
+        "type": "ship-log",
+        "day": "8",
+        "drop": "neon-imessage",
+        "repo": "evanwgrenda/neon-imessage",
+        "status": "shipped",
+        "shipped_at": "2026-12-17",
+        "tags": [
+          "neon-christmas",
+          "ship-log",
+          "day-08",
+          "imessage",
+          "macos"
+        ]
+      },
+      "wikilinks": [],
+      "lines": 25,
+      "words": 87,
+      "body": "# ✦ Day 08 — Neon iMessage (`neon-imessage`)\n\n- **Repo:** https://github.com/evanwgrenda/neon-imessage\n- **Install:** `agy plugin install https://github.com/evanwgrenda/neon-imessage`\n\n## What Shipped\n- **Native macOS iMessage Plugin for Google Antigravity:** Triage unread messages, search `chat.db` history resolved with macOS Contacts names (4,500+ contacts), read image attachments safely, and send texts/attachments via AppleScript.\n- **Least-Privilege Inbound Channel Watcher:** Real-time Sidecar watcher with allowlist-pinned `channel_*` tools, confirmation guardrails for non-self contacts, and zero-signature default replies.\n- **Guided Setup (`imessage-configure`):** Verifies Full Disk Access, Messages Automation, contact scope, and group GUIDs cleanly."
     },
     {
       "id": "ship-logs/drop-antigravity-chrome",

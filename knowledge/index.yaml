@@ -6,7 +6,7 @@ version: 1
 project: "neon-christmas"
 title: "Neon Christmas — Master Hub"
 summary: "25-day autonomous AI software factory: Antigravity plugin hub, Mission Control, first-party telemetry, and Obsidian Second Brain."
-updated: "2026-12-15"
+updated: "2026-12-17"
 
 categories:
   architecture:
@@ -43,6 +43,6 @@ categories:
     description: "Current shipped drops, open slots, and per-drop ship logs."
     files:
       - path: ../memory/BACKLOG.md
-        summary: "True build queue: 12 shipped drops (Days 01–06) and open sprint slots."
+        summary: "True build queue: 15 shipped drops (Days 01–08) and open sprint slots."
       - path: ../memory/HOME.md
         summary: "Obsidian vault entry map linking all ship logs and idea seeds."
